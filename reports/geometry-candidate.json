@@ -1,0 +1,6056 @@
+[
+  {
+    "id": "bracket-default",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 238.36460011079907,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 144501.75835017866,
+      "bboxMm": {
+        "x": 120.0,
+        "y": 80.0,
+        "z": 98.0
+      },
+      "viewportBBoxMm": {
+        "x": 120.0,
+        "y": 98.0,
+        "z": 80.0
+      },
+      "units": "mm",
+      "areaMm2": 41491.83724821764,
+      "centerOfMassMm": {
+        "x": -25.97669505275574,
+        "y": 1.0668337445204571e-15,
+        "z": 25.401493782474816
+      },
+      "cadBoundsMm": {
+        "min": [
+          -60.0,
+          -40.0,
+          0.0
+        ],
+        "max": [
+          60.0,
+          40.0,
+          98.0
+        ]
+      },
+      "buildMs": 227.762,
+      "vertices": 1112,
+      "triangles": 1084,
+      "tolerance": 0.01,
+      "designHash": "42ceb0350e8ca4459e8b3abe439d2328038b82297a57ff062f34116a2ec240f0",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 120.0,
+      "y": 98.0,
+      "z": 80.0
+    },
+    "meshMetrics": {
+      "volumeMm3": 144505.64739737747,
+      "minimumTriangleAreaMm2": 0.011042272857655883,
+      "volumeRelativeError": 2.6913493947858725e-05
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 144501.75835017228,
+      "bboxMm": {
+        "x": 120.0,
+        "y": 80.0,
+        "z": 98.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "base material",
+        "pointMm": [
+          59.0,
+          0,
+          4.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "upright material",
+        "pointMm": [
+          -56.0,
+          0,
+          53.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 1",
+        "pointMm": [
+          -40.0,
+          -20.0,
+          4.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 2",
+        "pointMm": [
+          40.0,
+          -20.0,
+          4.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 3",
+        "pointMm": [
+          -40.0,
+          20.0,
+          4.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 4",
+        "pointMm": [
+          40.0,
+          20.0,
+          4.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 81119,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 54284
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "bracket-four-ribs-fillet3",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 281.63819992914796,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 157163.84131567998,
+      "bboxMm": {
+        "x": 120.0,
+        "y": 80.0,
+        "z": 98.0
+      },
+      "viewportBBoxMm": {
+        "x": 120.0,
+        "y": 98.0,
+        "z": 80.0
+      },
+      "units": "mm",
+      "areaMm2": 44348.79051088855,
+      "centerOfMassMm": {
+        "x": -27.262559748280047,
+        "y": 8.448904362940107e-16,
+        "z": 25.397489435692577
+      },
+      "cadBoundsMm": {
+        "min": [
+          -60.0,
+          -40.0,
+          0.0
+        ],
+        "max": [
+          60.0,
+          40.0,
+          98.0
+        ]
+      },
+      "buildMs": 273.696,
+      "vertices": 1474,
+      "triangles": 1424,
+      "tolerance": 0.01,
+      "designHash": "123659bf5250817d52e2dde712f4a4892a64441f9d3c5f359ddba30b6ea05ee8",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 120.0,
+      "y": 98.0,
+      "z": 80.0
+    },
+    "meshMetrics": {
+      "volumeMm3": 157168.39154905363,
+      "minimumTriangleAreaMm2": 0.004247813893467567,
+      "volumeRelativeError": 2.89521644136431e-05
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 157163.8413156723,
+      "bboxMm": {
+        "x": 120.0,
+        "y": 80.0,
+        "z": 98.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "base material",
+        "pointMm": [
+          59.0,
+          0,
+          4.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "upright material",
+        "pointMm": [
+          -56.0,
+          0,
+          53.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 1",
+        "pointMm": [
+          -40.0,
+          -20.0,
+          4.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 2",
+        "pointMm": [
+          40.0,
+          -20.0,
+          4.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 3",
+        "pointMm": [
+          -40.0,
+          20.0,
+          4.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 4",
+        "pointMm": [
+          40.0,
+          20.0,
+          4.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 120197,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 71284
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "bracket-inner-fillet2",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 150.88590001687407,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 131955.39846484095,
+      "bboxMm": {
+        "x": 120.0,
+        "y": 80.0,
+        "z": 98.0
+      },
+      "viewportBBoxMm": {
+        "x": 120.0,
+        "y": 98.0,
+        "z": 80.0
+      },
+      "units": "mm",
+      "areaMm2": 38550.03534541077,
+      "centerOfMassMm": {
+        "x": -24.471452730391327,
+        "y": 2.2055808853086307e-16,
+        "z": 25.391359517676033
+      },
+      "cadBoundsMm": {
+        "min": [
+          -60.0,
+          -40.0,
+          0.0
+        ],
+        "max": [
+          60.0,
+          40.0,
+          98.0
+        ]
+      },
+      "buildMs": 143.871,
+      "vertices": 1118,
+      "triangles": 1108,
+      "tolerance": 0.01,
+      "designHash": "d17b2e1317df6e553a0e1287ff8cd3634d09a27e213f0d8b9258a693c33d7cf2",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 120.0,
+      "y": 98.0,
+      "z": 80.0
+    },
+    "meshMetrics": {
+      "volumeMm3": 131959.9663865416,
+      "minimumTriangleAreaMm2": 0.7390066807495117,
+      "volumeRelativeError": 3.461716423729081e-05
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 131955.3984648405,
+      "bboxMm": {
+        "x": 120.0,
+        "y": 80.0,
+        "z": 98.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "base material",
+        "pointMm": [
+          59.0,
+          0,
+          4.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "upright material",
+        "pointMm": [
+          -56.0,
+          0,
+          53.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 1",
+        "pointMm": [
+          -40.0,
+          -20.0,
+          4.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 2",
+        "pointMm": [
+          40.0,
+          -20.0,
+          4.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 3",
+        "pointMm": [
+          -40.0,
+          20.0,
+          4.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 4",
+        "pointMm": [
+          40.0,
+          20.0,
+          4.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 43514,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 55484
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "bracket-large",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 252.26019998081028,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 460078.49322294584,
+      "bboxMm": {
+        "x": 180.0,
+        "y": 120.0,
+        "z": 132.0
+      },
+      "viewportBBoxMm": {
+        "x": 180.0,
+        "y": 132.0,
+        "z": 120.0
+      },
+      "units": "mm",
+      "areaMm2": 91090.75230772367,
+      "centerOfMassMm": {
+        "x": -36.246869725525734,
+        "y": -5.060672191452427e-16,
+        "z": 32.92828253990108
+      },
+      "cadBoundsMm": {
+        "min": [
+          -90.0,
+          -60.0,
+          0.0
+        ],
+        "max": [
+          90.0,
+          60.0,
+          132.0
+        ]
+      },
+      "buildMs": 243.113,
+      "vertices": 1146,
+      "triangles": 1112,
+      "tolerance": 0.01,
+      "designHash": "f5fac1520376c07261845fd7579abdca8beae93b5689a8f575bf34b965125d14",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 180.0,
+      "y": 132.0,
+      "z": 120.0
+    },
+    "meshMetrics": {
+      "volumeMm3": 460086.94319882384,
+      "minimumTriangleAreaMm2": 0.013632685118312476,
+      "volumeRelativeError": 1.8366378786381462e-05
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 460078.4932229461,
+      "bboxMm": {
+        "x": 180.0,
+        "y": 120.0,
+        "z": 132.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "base material",
+        "pointMm": [
+          89.0,
+          0,
+          6.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "upright material",
+        "pointMm": [
+          -84.0,
+          0,
+          72.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 1",
+        "pointMm": [
+          -60.0,
+          -30.0,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 2",
+        "pointMm": [
+          60.0,
+          -30.0,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 3",
+        "pointMm": [
+          -60.0,
+          30.0,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 4",
+        "pointMm": [
+          60.0,
+          30.0,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 107574,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 55684
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "bracket-no-holes",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 50.702199805527925,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 134400.0,
+      "bboxMm": {
+        "x": 120.0,
+        "y": 80.0,
+        "z": 98.0
+      },
+      "viewportBBoxMm": {
+        "x": 120.0,
+        "y": 98.0,
+        "z": 80.0
+      },
+      "units": "mm",
+      "areaMm2": 38240.0,
+      "centerOfMassMm": {
+        "x": -24.00000000000001,
+        "y": 0.0,
+        "z": 24.999999999999993
+      },
+      "cadBoundsMm": {
+        "min": [
+          -60.0,
+          -40.0,
+          0.0
+        ],
+        "max": [
+          60.0,
+          40.0,
+          98.0
+        ]
+      },
+      "buildMs": 46.526,
+      "vertices": 36,
+      "triangles": 20,
+      "tolerance": 0.01,
+      "designHash": "333df9f16eec35921dd50e73f95ac4c9ece9a187796ac3571e2706e803966f07",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 120.0,
+      "y": 98.0,
+      "z": 80.0
+    },
+    "meshMetrics": {
+      "volumeMm3": 134400.0,
+      "minimumTriangleAreaMm2": 320.0,
+      "volumeRelativeError": 0.0
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 134400.0,
+      "bboxMm": {
+        "x": 120.0,
+        "y": 80.0,
+        "z": 98.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "base material",
+        "pointMm": [
+          59.0,
+          0,
+          4.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "upright material",
+        "pointMm": [
+          -56.0,
+          0,
+          53.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 1",
+        "pointMm": [
+          -40.0,
+          -20.0,
+          4.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 2",
+        "pointMm": [
+          40.0,
+          -20.0,
+          4.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 3",
+        "pointMm": [
+          -40.0,
+          20.0,
+          4.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 4",
+        "pointMm": [
+          40.0,
+          20.0,
+          4.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 22147,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 1084
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "bracket-no-rib",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 128.38919996283948,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 132791.504561362,
+      "bboxMm": {
+        "x": 120.0,
+        "y": 80.0,
+        "z": 98.0
+      },
+      "viewportBBoxMm": {
+        "x": 120.0,
+        "y": 98.0,
+        "z": 80.0
+      },
+      "units": "mm",
+      "areaMm2": 38642.12385965949,
+      "centerOfMassMm": {
+        "x": -24.29071054398268,
+        "y": 1.8766377345369115e-15,
+        "z": 25.254371725984846
+      },
+      "cadBoundsMm": {
+        "min": [
+          -60.0,
+          -40.0,
+          0.0
+        ],
+        "max": [
+          60.0,
+          40.0,
+          98.0
+        ]
+      },
+      "buildMs": 120.147,
+      "vertices": 1052,
+      "triangles": 1044,
+      "tolerance": 0.01,
+      "designHash": "e7bcfa0914aff4a5880b2eb024ceb70fa274f89215ff8c66d52dca3b7fa9d85e",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 120.0,
+      "y": 98.0,
+      "z": 80.0
+    },
+    "meshMetrics": {
+      "volumeMm3": 132794.1697701031,
+      "minimumTriangleAreaMm2": 1.3937994078366116,
+      "volumeRelativeError": 2.007062688155339e-05
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 132791.50456136183,
+      "bboxMm": {
+        "x": 120.0,
+        "y": 80.0,
+        "z": 98.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "base material",
+        "pointMm": [
+          59.0,
+          0,
+          4.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "upright material",
+        "pointMm": [
+          -56.0,
+          0,
+          53.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 1",
+        "pointMm": [
+          -35.0,
+          -17.5,
+          4.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 2",
+        "pointMm": [
+          35.0,
+          -17.5,
+          4.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 3",
+        "pointMm": [
+          -35.0,
+          17.5,
+          4.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 4",
+        "pointMm": [
+          35.0,
+          17.5,
+          4.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 38912,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 52284
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "bracket-single-hole",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 69.8447001632303,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 133771.68146928202,
+      "bboxMm": {
+        "x": 120.0,
+        "y": 80.0,
+        "z": 98.0
+      },
+      "viewportBBoxMm": {
+        "x": 120.0,
+        "y": 98.0,
+        "z": 80.0
+      },
+      "units": "mm",
+      "areaMm2": 38334.24777960769,
+      "centerOfMassMm": {
+        "x": -23.924848844082177,
+        "y": 0.09393894489727835,
+        "z": 25.09863589214214
+      },
+      "cadBoundsMm": {
+        "min": [
+          -60.0,
+          -40.0,
+          0.0
+        ],
+        "max": [
+          60.0,
+          40.0,
+          98.0
+        ]
+      },
+      "buildMs": 65.095,
+      "vertices": 290,
+      "triangles": 276,
+      "tolerance": 0.01,
+      "designHash": "b468628b07143ccb8644561928da34210523b83b394b500d4c5d3c1ae4e2ef88",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 120.0,
+      "y": 98.0,
+      "z": 80.0
+    },
+    "meshMetrics": {
+      "volumeMm3": 133772.72256644632,
+      "minimumTriangleAreaMm2": 0.6991788631733671,
+      "volumeRelativeError": 7.782642431228159e-06
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 133771.6814692821,
+      "bboxMm": {
+        "x": 120.0,
+        "y": 80.0,
+        "z": 98.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "base material",
+        "pointMm": [
+          59.0,
+          0,
+          4.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "upright material",
+        "pointMm": [
+          -56.0,
+          0,
+          53.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 1",
+        "pointMm": [
+          -40.0,
+          -20.0,
+          4.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 2",
+        "pointMm": [
+          40.0,
+          -20.0,
+          4.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 3",
+        "pointMm": [
+          -40.0,
+          20.0,
+          4.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 4",
+        "pointMm": [
+          40.0,
+          20.0,
+          4.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 26335,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 13884
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "bracket-small",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 148.03380006924272,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 52244.810618039846,
+      "bboxMm": {
+        "x": 80.0,
+        "y": 60.0,
+        "z": 66.0
+      },
+      "viewportBBoxMm": {
+        "x": 80.0,
+        "y": 66.0,
+        "z": 60.0
+      },
+      "units": "mm",
+      "areaMm2": 20020.86856211584,
+      "centerOfMassMm": {
+        "x": -16.613508658256436,
+        "y": -9.05232958694313e-16,
+        "z": 17.345877672525507
+      },
+      "cadBoundsMm": {
+        "min": [
+          -40.0,
+          -30.0,
+          0.0
+        ],
+        "max": [
+          40.0,
+          30.0,
+          66.0
+        ]
+      },
+      "buildMs": 141.655,
+      "vertices": 1070,
+      "triangles": 1056,
+      "tolerance": 0.01,
+      "designHash": "92604bf2d9f9125c19e28a0d54de643293b425adafc01911f52d9e6c06e26455",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 80.0,
+      "y": 66.0,
+      "z": 60.0
+    },
+    "meshMetrics": {
+      "volumeMm3": 52245.9350029773,
+      "minimumTriangleAreaMm2": 0.7289430551016999,
+      "volumeRelativeError": 2.152146642222016e-05
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 52244.81061804122,
+      "bboxMm": {
+        "x": 80.0,
+        "y": 60.0,
+        "z": 66.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "base material",
+        "pointMm": [
+          39.0,
+          0,
+          3.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "upright material",
+        "pointMm": [
+          -37.0,
+          0,
+          36.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 1",
+        "pointMm": [
+          -20.0,
+          -15.0,
+          3.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 2",
+        "pointMm": [
+          20.0,
+          -15.0,
+          3.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 3",
+        "pointMm": [
+          -20.0,
+          15.0,
+          3.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 4",
+        "pointMm": [
+          20.0,
+          15.0,
+          3.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 50814,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 52884
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "bracket-two-holes",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 87.85849995911121,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 133143.36293856404,
+      "bboxMm": {
+        "x": 120.0,
+        "y": 80.0,
+        "z": 98.0
+      },
+      "viewportBBoxMm": {
+        "x": 120.0,
+        "y": 98.0,
+        "z": 80.0
+      },
+      "units": "mm",
+      "areaMm2": 38428.495559215386,
+      "centerOfMassMm": {
+        "x": -24.22651740806922,
+        "y": 0.18876450672434805,
+        "z": 25.198202732060583
+      },
+      "cadBoundsMm": {
+        "min": [
+          -60.0,
+          -40.0,
+          0.0
+        ],
+        "max": [
+          60.0,
+          40.0,
+          98.0
+        ]
+      },
+      "buildMs": 81.918,
+      "vertices": 544,
+      "triangles": 532,
+      "tolerance": 0.01,
+      "designHash": "0a833d1bc931cfee068da271733bdf2a1abf71d5696205b5b45bf67eb888cdb9",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 120.0,
+      "y": 98.0,
+      "z": 80.0
+    },
+    "meshMetrics": {
+      "volumeMm3": 133145.44513289275,
+      "minimumTriangleAreaMm2": 0.6991788631733671,
+      "volumeRelativeError": 1.5638739196307817e-05
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 133143.36293856383,
+      "bboxMm": {
+        "x": 120.0,
+        "y": 80.0,
+        "z": 98.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "base material",
+        "pointMm": [
+          59.0,
+          0,
+          4.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "upright material",
+        "pointMm": [
+          -56.0,
+          0,
+          53.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 1",
+        "pointMm": [
+          -40.0,
+          -20.0,
+          4.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 2",
+        "pointMm": [
+          40.0,
+          -20.0,
+          4.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 3",
+        "pointMm": [
+          -40.0,
+          20.0,
+          4.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 4",
+        "pointMm": [
+          40.0,
+          20.0,
+          4.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 30525,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 26684
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "bracket-wide-shallow",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 208.03099987097085,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 89437.48795262355,
+      "bboxMm": {
+        "x": 400.0,
+        "y": 50.0,
+        "z": 44.0
+      },
+      "viewportBBoxMm": {
+        "x": 400.0,
+        "y": 44.0,
+        "z": 50.0
+      },
+      "units": "mm",
+      "areaMm2": 48462.478589656166,
+      "centerOfMassMm": {
+        "x": -21.759106805711,
+        "y": 8.008130528281137e-16,
+        "z": 4.169683665195621
+      },
+      "cadBoundsMm": {
+        "min": [
+          -200.0,
+          -25.0,
+          0.0
+        ],
+        "max": [
+          200.0,
+          25.0,
+          44.0
+        ]
+      },
+      "buildMs": 200.616,
+      "vertices": 1286,
+      "triangles": 1260,
+      "tolerance": 0.01,
+      "designHash": "605e45c20fc4552f1997d1d36f6b0b1a3aa6f3e11c6ef2a288162000c4b9ad1b",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 400.0,
+      "y": 44.0,
+      "z": 50.0
+    },
+    "meshMetrics": {
+      "volumeMm3": 89438.42922077735,
+      "minimumTriangleAreaMm2": 0.001887917285983815,
+      "volumeRelativeError": 1.0524313409913557e-05
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 89437.48795262193,
+      "bboxMm": {
+        "x": 400.0,
+        "y": 50.0,
+        "z": 44.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "base material",
+        "pointMm": [
+          199.0,
+          0,
+          2.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "upright material",
+        "pointMm": [
+          -198.0,
+          0,
+          24.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 1",
+        "pointMm": [
+          -150.0,
+          -12.5,
+          2.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 2",
+        "pointMm": [
+          150.0,
+          -12.5,
+          2.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 3",
+        "pointMm": [
+          -150.0,
+          12.5,
+          2.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "rectangular bore 4",
+        "pointMm": [
+          150.0,
+          12.5,
+          2.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 76520,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 63084
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "flange-default",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 310.63369987532496,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 169361.96357258433,
+      "bboxMm": {
+        "x": 60.0,
+        "y": 60.0,
+        "z": 180.0
+      },
+      "viewportBBoxMm": {
+        "x": 60.0,
+        "y": 180.0,
+        "z": 60.0
+      },
+      "units": "mm",
+      "areaMm2": 31937.215508947775,
+      "centerOfMassMm": {
+        "x": 8.592197989089955e-17,
+        "y": -0.1165157330316154,
+        "z": 90.0
+      },
+      "cadBoundsMm": {
+        "min": [
+          -30.0,
+          -30.0,
+          0.0
+        ],
+        "max": [
+          30.0,
+          30.0,
+          180.0
+        ]
+      },
+      "buildMs": 296.679,
+      "vertices": 3854,
+      "triangles": 3860,
+      "tolerance": 0.01,
+      "designHash": "fbd9d0f2f93d0e52db6f86b3dd2c96e09a89e441d7f8c7bd1f29e1d360e0a230",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 59.96270763656767,
+      "y": 180.0,
+      "z": 59.981350920048975
+    },
+    "meshMetrics": {
+      "volumeMm3": 169081.37864364055,
+      "minimumTriangleAreaMm2": 0.6821316762871794,
+      "volumeRelativeError": 0.0016567175003466695
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 169361.96357258927,
+      "bboxMm": {
+        "x": 60.0,
+        "y": 60.0,
+        "z": 180.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "shaft center",
+        "pointMm": [
+          0,
+          0,
+          90.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "near-end shaft core",
+        "pointMm": [
+          0,
+          0,
+          6.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "keyway midsection",
+        "pointMm": [
+          0,
+          13.0,
+          90.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 1 at z 6.0",
+        "pointMm": [
+          22.5,
+          0.0,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 2 at z 6.0",
+        "pointMm": [
+          11.250000000000002,
+          19.48557158514987,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 3 at z 6.0",
+        "pointMm": [
+          -11.249999999999995,
+          19.48557158514987,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 4 at z 6.0",
+        "pointMm": [
+          -22.5,
+          2.7554552980815448e-15,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 5 at z 6.0",
+        "pointMm": [
+          -11.25000000000001,
+          -19.485571585149867,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 6 at z 6.0",
+        "pointMm": [
+          11.250000000000002,
+          -19.48557158514987,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 1 at z 174.0",
+        "pointMm": [
+          22.5,
+          0.0,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 2 at z 174.0",
+        "pointMm": [
+          11.250000000000002,
+          19.48557158514987,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 3 at z 174.0",
+        "pointMm": [
+          -11.249999999999995,
+          19.48557158514987,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 4 at z 174.0",
+        "pointMm": [
+          -22.5,
+          2.7554552980815448e-15,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 5 at z 174.0",
+        "pointMm": [
+          -11.25000000000001,
+          -19.485571585149867,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 6 at z 174.0",
+        "pointMm": [
+          11.250000000000002,
+          -19.48557158514987,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 90303,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 193084
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "flange-eight-holes",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 414.97409995645285,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 166949.22041462734,
+      "bboxMm": {
+        "x": 60.0,
+        "y": 60.0,
+        "z": 180.0
+      },
+      "viewportBBoxMm": {
+        "x": 60.0,
+        "y": 180.0,
+        "z": 60.0
+      },
+      "units": "mm",
+      "areaMm2": 32741.46322826676,
+      "centerOfMassMm": {
+        "x": -1.0459646490514702e-15,
+        "y": -0.11819961353712582,
+        "z": 89.99999999999999
+      },
+      "cadBoundsMm": {
+        "min": [
+          -30.0,
+          -30.0,
+          0.0
+        ],
+        "max": [
+          30.0,
+          30.0,
+          180.0
+        ]
+      },
+      "buildMs": 393.151,
+      "vertices": 4870,
+      "triangles": 4884,
+      "tolerance": 0.01,
+      "designHash": "4ff01c1ba308881470f879140eecb3801e454fdf823263463b3f02fa0e8423d1",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 59.96270763656767,
+      "y": 180.0,
+      "z": 59.981350920048975
+    },
+    "meshMetrics": {
+      "volumeMm3": 166672.63329879488,
+      "minimumTriangleAreaMm2": 0.6667305534711199,
+      "volumeRelativeError": 0.0016567140304431492
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 166949.2204146325,
+      "bboxMm": {
+        "x": 60.0,
+        "y": 60.0,
+        "z": 180.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "shaft center",
+        "pointMm": [
+          0,
+          0,
+          90.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "near-end shaft core",
+        "pointMm": [
+          0,
+          0,
+          6.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "keyway midsection",
+        "pointMm": [
+          0,
+          13.0,
+          90.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 1 at z 6.0",
+        "pointMm": [
+          22.5,
+          0.0,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 2 at z 6.0",
+        "pointMm": [
+          15.90990257669732,
+          15.90990257669732,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 3 at z 6.0",
+        "pointMm": [
+          1.3777276490407724e-15,
+          22.5,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 4 at z 6.0",
+        "pointMm": [
+          -15.909902576697318,
+          15.90990257669732,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 5 at z 6.0",
+        "pointMm": [
+          -22.5,
+          2.7554552980815448e-15,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 6 at z 6.0",
+        "pointMm": [
+          -15.909902576697323,
+          -15.909902576697318,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 7 at z 6.0",
+        "pointMm": [
+          -4.133182947122317e-15,
+          -22.5,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 8 at z 6.0",
+        "pointMm": [
+          15.909902576697315,
+          -15.909902576697323,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 1 at z 174.0",
+        "pointMm": [
+          22.5,
+          0.0,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 2 at z 174.0",
+        "pointMm": [
+          15.90990257669732,
+          15.90990257669732,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 3 at z 174.0",
+        "pointMm": [
+          1.3777276490407724e-15,
+          22.5,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 4 at z 174.0",
+        "pointMm": [
+          -15.909902576697318,
+          15.90990257669732,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 5 at z 174.0",
+        "pointMm": [
+          -22.5,
+          2.7554552980815448e-15,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 6 at z 174.0",
+        "pointMm": [
+          -15.909902576697323,
+          -15.909902576697318,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 7 at z 174.0",
+        "pointMm": [
+          -4.133182947122317e-15,
+          -22.5,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 8 at z 174.0",
+        "pointMm": [
+          15.909902576697315,
+          -15.909902576697323,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 111870,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 244284
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "flange-four-holes",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 243.23239992372692,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 171774.7067305413,
+      "bboxMm": {
+        "x": 60.0,
+        "y": 60.0,
+        "z": 180.0
+      },
+      "viewportBBoxMm": {
+        "x": 60.0,
+        "y": 180.0,
+        "z": 60.0
+      },
+      "units": "mm",
+      "areaMm2": 31132.96778962879,
+      "centerOfMassMm": {
+        "x": -1.842553902382562e-15,
+        "y": -0.11487915601153631,
+        "z": 90.00000000000003
+      },
+      "cadBoundsMm": {
+        "min": [
+          -30.0,
+          -30.0,
+          0.0
+        ],
+        "max": [
+          30.0,
+          30.0,
+          180.0
+        ]
+      },
+      "buildMs": 231.989,
+      "vertices": 2838,
+      "triangles": 2836,
+      "tolerance": 0.01,
+      "designHash": "0595735051a9bedf18b4010b24c75358007f36b8b48788511618ccbefbb3db78",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 59.96270763656767,
+      "y": 180.0,
+      "z": 59.981350920048975
+    },
+    "meshMetrics": {
+      "volumeMm3": 171490.1239884869,
+      "minimumTriangleAreaMm2": 0.6815418666322126,
+      "volumeRelativeError": 0.0016567208727697705
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 171774.706730546,
+      "bboxMm": {
+        "x": 60.0,
+        "y": 60.0,
+        "z": 180.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "shaft center",
+        "pointMm": [
+          0,
+          0,
+          90.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "near-end shaft core",
+        "pointMm": [
+          0,
+          0,
+          6.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "keyway midsection",
+        "pointMm": [
+          0,
+          13.0,
+          90.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 1 at z 6.0",
+        "pointMm": [
+          22.5,
+          0.0,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 2 at z 6.0",
+        "pointMm": [
+          1.3777276490407724e-15,
+          22.5,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 3 at z 6.0",
+        "pointMm": [
+          -22.5,
+          2.7554552980815448e-15,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 4 at z 6.0",
+        "pointMm": [
+          -4.133182947122317e-15,
+          -22.5,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 1 at z 174.0",
+        "pointMm": [
+          22.5,
+          0.0,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 2 at z 174.0",
+        "pointMm": [
+          1.3777276490407724e-15,
+          22.5,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 3 at z 174.0",
+        "pointMm": [
+          -22.5,
+          2.7554552980815448e-15,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 4 at z 174.0",
+        "pointMm": [
+          -4.133182947122317e-15,
+          -22.5,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 69335,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 141884
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "flange-long",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 408.01779995672405,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 421792.68262515817,
+      "bboxMm": {
+        "x": 80.0,
+        "y": 80.0,
+        "z": 250.0
+      },
+      "viewportBBoxMm": {
+        "x": 80.0,
+        "y": 250.0,
+        "z": 80.0
+      },
+      "units": "mm",
+      "areaMm2": 57348.57572890255,
+      "centerOfMassMm": {
+        "x": -2.6220121944095473e-15,
+        "y": -0.13829859012791887,
+        "z": 124.99999999999999
+      },
+      "cadBoundsMm": {
+        "min": [
+          -40.0,
+          -40.0,
+          0.0
+        ],
+        "max": [
+          40.0,
+          40.0,
+          250.0
+        ]
+      },
+      "buildMs": 392.149,
+      "vertices": 3854,
+      "triangles": 3860,
+      "tolerance": 0.01,
+      "designHash": "cbffc39f0675918df855113eaef6d468fca0df5d375b986f53e1f91b78383f75",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 79.9502768487569,
+      "y": 250.0,
+      "z": 79.9751345600653
+    },
+    "meshMetrics": {
+      "volumeMm3": 421105.656321095,
+      "minimumTriangleAreaMm2": 1.1356378514635888,
+      "volumeRelativeError": 0.001628824615418248
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 421792.68262517266,
+      "bboxMm": {
+        "x": 80.0,
+        "y": 80.0,
+        "z": 250.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "shaft center",
+        "pointMm": [
+          0,
+          0,
+          125.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "near-end shaft core",
+        "pointMm": [
+          0,
+          0,
+          8.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "keyway midsection",
+        "pointMm": [
+          0,
+          17.5,
+          125.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 1 at z 8.0",
+        "pointMm": [
+          30.0,
+          0.0,
+          8.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 2 at z 8.0",
+        "pointMm": [
+          15.000000000000004,
+          25.980762113533157,
+          8.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 3 at z 8.0",
+        "pointMm": [
+          -14.999999999999993,
+          25.98076211353316,
+          8.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 4 at z 8.0",
+        "pointMm": [
+          -30.0,
+          3.67394039744206e-15,
+          8.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 5 at z 8.0",
+        "pointMm": [
+          -15.000000000000014,
+          -25.980762113533153,
+          8.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 6 at z 8.0",
+        "pointMm": [
+          15.000000000000004,
+          -25.980762113533157,
+          8.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 1 at z 242.0",
+        "pointMm": [
+          30.0,
+          0.0,
+          242.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 2 at z 242.0",
+        "pointMm": [
+          15.000000000000004,
+          25.980762113533157,
+          242.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 3 at z 242.0",
+        "pointMm": [
+          -14.999999999999993,
+          25.98076211353316,
+          242.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 4 at z 242.0",
+        "pointMm": [
+          -30.0,
+          3.67394039744206e-15,
+          242.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 5 at z 242.0",
+        "pointMm": [
+          -15.000000000000014,
+          -25.980762113533153,
+          242.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 6 at z 242.0",
+        "pointMm": [
+          15.000000000000004,
+          -25.980762113533157,
+          242.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 89967,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 193084
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "flange-no-holes",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 123.24009998701513,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 176600.19304645524,
+      "bboxMm": {
+        "x": 60.0,
+        "y": 60.0,
+        "z": 180.0
+      },
+      "viewportBBoxMm": {
+        "x": 60.0,
+        "y": 180.0,
+        "z": 60.0
+      },
+      "units": "mm",
+      "areaMm2": 29524.47235099082,
+      "centerOfMassMm": {
+        "x": -3.296013436302173e-16,
+        "y": -0.11174015720437096,
+        "z": 90.0
+      },
+      "cadBoundsMm": {
+        "min": [
+          -30.0,
+          -30.0,
+          0.0
+        ],
+        "max": [
+          30.0,
+          30.0,
+          180.0
+        ]
+      },
+      "buildMs": 113.644,
+      "vertices": 806,
+      "triangles": 788,
+      "tolerance": 0.01,
+      "designHash": "b86f3abf2b3ef1c3bb2f86ace5c716eff8431fa6bd8735cf1b374ad625fe7ef8",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 59.96270763656767,
+      "y": 180.0,
+      "z": 59.981350920048975
+    },
+    "meshMetrics": {
+      "volumeMm3": 176307.61467817906,
+      "minimumTriangleAreaMm2": 0.44529749650603606,
+      "volumeRelativeError": 0.0016567273411712486
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 176600.19304645862,
+      "bboxMm": {
+        "x": 60.0,
+        "y": 60.0,
+        "z": 180.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "shaft center",
+        "pointMm": [
+          0,
+          0,
+          90.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "near-end shaft core",
+        "pointMm": [
+          0,
+          0,
+          6.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "keyway midsection",
+        "pointMm": [
+          0,
+          13.0,
+          90.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 1 at z 6.0",
+        "pointMm": [
+          22.5,
+          0.0,
+          6.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "circular bore 1 at z 174.0",
+        "pointMm": [
+          22.5,
+          0.0,
+          174.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 29808,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 39484
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "flange-one-hole",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 247.4706000648439,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 175393.82146747678,
+      "bboxMm": {
+        "x": 60.0,
+        "y": 60.0,
+        "z": 180.0
+      },
+      "viewportBBoxMm": {
+        "x": 60.0,
+        "y": 180.0,
+        "z": 60.0
+      },
+      "units": "mm",
+      "areaMm2": 29926.59621065032,
+      "centerOfMassMm": {
+        "x": -0.154756651630683,
+        "y": -0.11250871420799718,
+        "z": 90.0
+      },
+      "cadBoundsMm": {
+        "min": [
+          -30.0,
+          -30.0,
+          0.0
+        ],
+        "max": [
+          30.0,
+          30.0,
+          180.0
+        ]
+      },
+      "buildMs": 236.391,
+      "vertices": 1314,
+      "triangles": 1300,
+      "tolerance": 0.01,
+      "designHash": "036f754e290a1a55dbb4e126b4dfa38fd87049653a9ef980f0d56941766e4885",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 59.96270763656767,
+      "y": 180.0,
+      "z": 59.981350920048975
+    },
+    "meshMetrics": {
+      "volumeMm3": 175103.2420057559,
+      "minimumTriangleAreaMm2": 0.6821316762871807,
+      "volumeRelativeError": 0.0016567257574393551
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 175393.8214674786,
+      "bboxMm": {
+        "x": 60.0,
+        "y": 60.0,
+        "z": 180.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "shaft center",
+        "pointMm": [
+          0,
+          0,
+          90.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "near-end shaft core",
+        "pointMm": [
+          0,
+          0,
+          6.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "keyway midsection",
+        "pointMm": [
+          0,
+          13.0,
+          90.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 1 at z 6.0",
+        "pointMm": [
+          22.5,
+          0.0,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "opposite uncut flange at z 6.0",
+        "pointMm": [
+          -22.5,
+          0,
+          6.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "circular bore 1 at z 174.0",
+        "pointMm": [
+          22.5,
+          0.0,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "opposite uncut flange at z 174.0",
+        "pointMm": [
+          -22.5,
+          0,
+          174.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 39497,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 65084
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "flange-short",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 423.66089997813106,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 119333.60142946319,
+      "bboxMm": {
+        "x": 70.0,
+        "y": 70.0,
+        "z": 120.0
+      },
+      "viewportBBoxMm": {
+        "x": 70.0,
+        "y": 120.0,
+        "z": 70.0
+      },
+      "units": "mm",
+      "areaMm2": 28716.779347779808,
+      "centerOfMassMm": {
+        "x": 3.7802376420024355e-15,
+        "y": -0.06335181298009063,
+        "z": 59.99999999999999
+      },
+      "cadBoundsMm": {
+        "min": [
+          -35.0,
+          -35.0,
+          0.0
+        ],
+        "max": [
+          35.0,
+          35.0,
+          120.0
+        ]
+      },
+      "buildMs": 406.99,
+      "vertices": 3850,
+      "triangles": 3856,
+      "tolerance": 0.01,
+      "designHash": "75bc262c258eaa3c0f011fbbc20a5be1e0cc239f0c00cf12cd619455016a77d5",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 69.95649224266228,
+      "y": 120.0,
+      "z": 69.97824274005714
+    },
+    "meshMetrics": {
+      "volumeMm3": 119137.28898050298,
+      "minimumTriangleAreaMm2": 1.4214689008140364,
+      "volumeRelativeError": 0.0016450726920886843
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 119333.60142946673,
+      "bboxMm": {
+        "x": 70.0,
+        "y": 70.0,
+        "z": 120.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "shaft center",
+        "pointMm": [
+          0,
+          0,
+          60.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "near-end shaft core",
+        "pointMm": [
+          0,
+          0,
+          5.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "keyway midsection",
+        "pointMm": [
+          0,
+          11.0,
+          60.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 1 at z 5.0",
+        "pointMm": [
+          23.75,
+          0.0,
+          5.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 2 at z 5.0",
+        "pointMm": [
+          11.875000000000002,
+          20.568103339880416,
+          5.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 3 at z 5.0",
+        "pointMm": [
+          -11.874999999999995,
+          20.56810333988042,
+          5.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 4 at z 5.0",
+        "pointMm": [
+          -23.75,
+          2.9085361479749637e-15,
+          5.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 5 at z 5.0",
+        "pointMm": [
+          -11.87500000000001,
+          -20.568103339880413,
+          5.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 6 at z 5.0",
+        "pointMm": [
+          11.875000000000002,
+          -20.568103339880416,
+          5.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 1 at z 115.0",
+        "pointMm": [
+          23.75,
+          0.0,
+          115.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 2 at z 115.0",
+        "pointMm": [
+          11.875000000000002,
+          20.568103339880416,
+          115.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 3 at z 115.0",
+        "pointMm": [
+          -11.874999999999995,
+          20.56810333988042,
+          115.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 4 at z 115.0",
+        "pointMm": [
+          -23.75,
+          2.9085361479749637e-15,
+          115.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 5 at z 115.0",
+        "pointMm": [
+          -11.87500000000001,
+          -20.568103339880413,
+          115.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 6 at z 115.0",
+        "pointMm": [
+          11.875000000000002,
+          -20.568103339880416,
+          115.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 90503,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 192884
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "flange-sixteen-holes-small-bore",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 1046.9432000536472,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 173885.8569937538,
+      "bboxMm": {
+        "x": 60.0,
+        "y": 60.0,
+        "z": 180.0
+      },
+      "viewportBBoxMm": {
+        "x": 60.0,
+        "y": 180.0,
+        "z": 60.0
+      },
+      "units": "mm",
+      "areaMm2": 32691.197745809375,
+      "centerOfMassMm": {
+        "x": 1.5795844738844443e-15,
+        "y": -0.11348440680855615,
+        "z": 89.99999999999982
+      },
+      "cadBoundsMm": {
+        "min": [
+          -30.0,
+          -30.0,
+          0.0
+        ],
+        "max": [
+          30.0,
+          30.0,
+          180.0
+        ]
+      },
+      "buildMs": 1010.204,
+      "vertices": 8934,
+      "triangles": 8980,
+      "tolerance": 0.01,
+      "designHash": "dcd481ecb84ab31d40abf5e446ec9425190e9c113238b0dd60d98e8264e6e52b",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 59.96270763656767,
+      "y": 180.0,
+      "z": 59.981350920048975
+    },
+    "meshMetrics": {
+      "volumeMm3": 173597.77616522586,
+      "minimumTriangleAreaMm2": 0.1211005326491792,
+      "volumeRelativeError": 0.0016567237468789499
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 173885.85699375963,
+      "bboxMm": {
+        "x": 60.0,
+        "y": 60.0,
+        "z": 180.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "shaft center",
+        "pointMm": [
+          0,
+          0,
+          90.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "near-end shaft core",
+        "pointMm": [
+          0,
+          0,
+          6.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "keyway midsection",
+        "pointMm": [
+          0,
+          13.0,
+          90.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 1 at z 6.0",
+        "pointMm": [
+          22.5,
+          0.0,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 2 at z 6.0",
+        "pointMm": [
+          20.78728948150395,
+          8.61037722821452,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 3 at z 6.0",
+        "pointMm": [
+          15.90990257669732,
+          15.90990257669732,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 4 at z 6.0",
+        "pointMm": [
+          8.61037722821452,
+          20.78728948150395,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 5 at z 6.0",
+        "pointMm": [
+          1.3777276490407724e-15,
+          22.5,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 6 at z 6.0",
+        "pointMm": [
+          -8.610377228214519,
+          20.78728948150395,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 7 at z 6.0",
+        "pointMm": [
+          -15.909902576697318,
+          15.90990257669732,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 8 at z 6.0",
+        "pointMm": [
+          -20.78728948150395,
+          8.610377228214523,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 9 at z 6.0",
+        "pointMm": [
+          -22.5,
+          2.7554552980815448e-15,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 10 at z 6.0",
+        "pointMm": [
+          -20.787289481503954,
+          -8.610377228214517,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 11 at z 6.0",
+        "pointMm": [
+          -15.909902576697323,
+          -15.909902576697318,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 12 at z 6.0",
+        "pointMm": [
+          -8.610377228214533,
+          -20.787289481503947,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 13 at z 6.0",
+        "pointMm": [
+          -4.133182947122317e-15,
+          -22.5,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 14 at z 6.0",
+        "pointMm": [
+          8.610377228214524,
+          -20.78728948150395,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 15 at z 6.0",
+        "pointMm": [
+          15.909902576697315,
+          -15.909902576697323,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 16 at z 6.0",
+        "pointMm": [
+          20.787289481503947,
+          -8.610377228214533,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 1 at z 174.0",
+        "pointMm": [
+          22.5,
+          0.0,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 2 at z 174.0",
+        "pointMm": [
+          20.78728948150395,
+          8.61037722821452,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 3 at z 174.0",
+        "pointMm": [
+          15.90990257669732,
+          15.90990257669732,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 4 at z 174.0",
+        "pointMm": [
+          8.61037722821452,
+          20.78728948150395,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 5 at z 174.0",
+        "pointMm": [
+          1.3777276490407724e-15,
+          22.5,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 6 at z 174.0",
+        "pointMm": [
+          -8.610377228214519,
+          20.78728948150395,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 7 at z 174.0",
+        "pointMm": [
+          -15.909902576697318,
+          15.90990257669732,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 8 at z 174.0",
+        "pointMm": [
+          -20.78728948150395,
+          8.610377228214523,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 9 at z 174.0",
+        "pointMm": [
+          -22.5,
+          2.7554552980815448e-15,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 10 at z 174.0",
+        "pointMm": [
+          -20.787289481503954,
+          -8.610377228214517,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 11 at z 174.0",
+        "pointMm": [
+          -15.909902576697323,
+          -15.909902576697318,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 12 at z 174.0",
+        "pointMm": [
+          -8.610377228214533,
+          -20.787289481503947,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 13 at z 174.0",
+        "pointMm": [
+          -4.133182947122317e-15,
+          -22.5,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 14 at z 174.0",
+        "pointMm": [
+          8.610377228214524,
+          -20.78728948150395,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 15 at z 174.0",
+        "pointMm": [
+          15.909902576697315,
+          -15.909902576697323,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 16 at z 174.0",
+        "pointMm": [
+          20.787289481503947,
+          -8.610377228214533,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 196906,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 449084
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "flange-slender-long-key",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 401.37189999222755,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 239776.8824365062,
+      "bboxMm": {
+        "x": 50.0,
+        "y": 50.0,
+        "z": 700.0
+      },
+      "viewportBBoxMm": {
+        "x": 50.0,
+        "y": 700.0,
+        "z": 50.0
+      },
+      "units": "mm",
+      "areaMm2": 55909.369438839225,
+      "centerOfMassMm": {
+        "x": -7.737898552868549e-15,
+        "y": -0.17349462374053704,
+        "z": 350.0000000000003
+      },
+      "cadBoundsMm": {
+        "min": [
+          -25.0,
+          -25.0,
+          0.0
+        ],
+        "max": [
+          25.0,
+          25.0,
+          700.0
+        ]
+      },
+      "buildMs": 384.881,
+      "vertices": 3850,
+      "triangles": 3856,
+      "tolerance": 0.01,
+      "designHash": "3ea4be6c81fbc77c5f42db2a93ee1723efd72c3634424faa9baf1a0cdfc9133d",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 49.968923030473064,
+      "y": 700.0,
+      "z": 49.98445910004081
+    },
+    "meshMetrics": {
+      "volumeMm3": 239395.81897254605,
+      "minimumTriangleAreaMm2": 0.6068225046839427,
+      "volumeRelativeError": 0.0015892418822362534
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 239776.88243652252,
+      "bboxMm": {
+        "x": 50.0,
+        "y": 50.0,
+        "z": 700.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "shaft center",
+        "pointMm": [
+          0,
+          0,
+          350.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "near-end shaft core",
+        "pointMm": [
+          0,
+          0,
+          4.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "keyway midsection",
+        "pointMm": [
+          0,
+          9.0,
+          350.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 1 at z 4.0",
+        "pointMm": [
+          17.5,
+          0.0,
+          4.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 2 at z 4.0",
+        "pointMm": [
+          8.750000000000002,
+          15.155444566227676,
+          4.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 3 at z 4.0",
+        "pointMm": [
+          -8.749999999999996,
+          15.155444566227677,
+          4.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 4 at z 4.0",
+        "pointMm": [
+          -17.5,
+          2.1431318985078682e-15,
+          4.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 5 at z 4.0",
+        "pointMm": [
+          -8.750000000000007,
+          -15.155444566227674,
+          4.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 6 at z 4.0",
+        "pointMm": [
+          8.750000000000002,
+          -15.155444566227676,
+          4.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 1 at z 696.0",
+        "pointMm": [
+          17.5,
+          0.0,
+          696.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 2 at z 696.0",
+        "pointMm": [
+          8.750000000000002,
+          15.155444566227676,
+          696.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 3 at z 696.0",
+        "pointMm": [
+          -8.749999999999996,
+          15.155444566227677,
+          696.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 4 at z 696.0",
+        "pointMm": [
+          -17.5,
+          2.1431318985078682e-15,
+          696.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 5 at z 696.0",
+        "pointMm": [
+          -8.750000000000007,
+          -15.155444566227674,
+          696.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 6 at z 696.0",
+        "pointMm": [
+          8.750000000000002,
+          -15.155444566227676,
+          696.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 90258,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 192884
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "flange-twelve-holes-small-bore",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 708.8615999091417,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 172981.07830951983,
+      "bboxMm": {
+        "x": 60.0,
+        "y": 60.0,
+        "z": 180.0
+      },
+      "viewportBBoxMm": {
+        "x": 60.0,
+        "y": 180.0,
+        "z": 60.0
+      },
+      "units": "mm",
+      "areaMm2": 32540.40129843706,
+      "centerOfMassMm": {
+        "x": 1.4826911035959868e-15,
+        "y": -0.11407798775553957,
+        "z": 90.00000000000013
+      },
+      "cadBoundsMm": {
+        "min": [
+          -30.0,
+          -30.0,
+          0.0
+        ],
+        "max": [
+          30.0,
+          30.0,
+          180.0
+        ]
+      },
+      "buildMs": 677.305,
+      "vertices": 6902,
+      "triangles": 6932,
+      "tolerance": 0.01,
+      "designHash": "e53b159555a7e2d941173b4c4fb4f6c307388c5135c2865fa51f9e396e5758cf",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 59.96270763656767,
+      "y": 180.0,
+      "z": 59.981350920048975
+    },
+    "meshMetrics": {
+      "volumeMm3": 172694.49666090985,
+      "minimumTriangleAreaMm2": 0.27151017389091514,
+      "volumeRelativeError": 0.0016567225237039559
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 172981.07830952568,
+      "bboxMm": {
+        "x": 60.0,
+        "y": 60.0,
+        "z": 180.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "shaft center",
+        "pointMm": [
+          0,
+          0,
+          90.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "near-end shaft core",
+        "pointMm": [
+          0,
+          0,
+          6.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "keyway midsection",
+        "pointMm": [
+          0,
+          13.0,
+          90.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 1 at z 6.0",
+        "pointMm": [
+          22.5,
+          0.0,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 2 at z 6.0",
+        "pointMm": [
+          19.48557158514987,
+          11.249999999999998,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 3 at z 6.0",
+        "pointMm": [
+          11.250000000000002,
+          19.48557158514987,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 4 at z 6.0",
+        "pointMm": [
+          1.3777276490407724e-15,
+          22.5,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 5 at z 6.0",
+        "pointMm": [
+          -11.249999999999995,
+          19.48557158514987,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 6 at z 6.0",
+        "pointMm": [
+          -19.48557158514987,
+          11.249999999999998,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 7 at z 6.0",
+        "pointMm": [
+          -22.5,
+          2.7554552980815448e-15,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 8 at z 6.0",
+        "pointMm": [
+          -19.485571585149874,
+          -11.249999999999993,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 9 at z 6.0",
+        "pointMm": [
+          -11.25000000000001,
+          -19.485571585149867,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 10 at z 6.0",
+        "pointMm": [
+          -4.133182947122317e-15,
+          -22.5,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 11 at z 6.0",
+        "pointMm": [
+          11.250000000000002,
+          -19.48557158514987,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 12 at z 6.0",
+        "pointMm": [
+          19.485571585149863,
+          -11.25000000000001,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 1 at z 174.0",
+        "pointMm": [
+          22.5,
+          0.0,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 2 at z 174.0",
+        "pointMm": [
+          19.48557158514987,
+          11.249999999999998,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 3 at z 174.0",
+        "pointMm": [
+          11.250000000000002,
+          19.48557158514987,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 4 at z 174.0",
+        "pointMm": [
+          1.3777276490407724e-15,
+          22.5,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 5 at z 174.0",
+        "pointMm": [
+          -11.249999999999995,
+          19.48557158514987,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 6 at z 174.0",
+        "pointMm": [
+          -19.48557158514987,
+          11.249999999999998,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 7 at z 174.0",
+        "pointMm": [
+          -22.5,
+          2.7554552980815448e-15,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 8 at z 174.0",
+        "pointMm": [
+          -19.485571585149874,
+          -11.249999999999993,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 9 at z 174.0",
+        "pointMm": [
+          -11.25000000000001,
+          -19.485571585149867,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 10 at z 174.0",
+        "pointMm": [
+          -4.133182947122317e-15,
+          -22.5,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 11 at z 174.0",
+        "pointMm": [
+          11.250000000000002,
+          -19.48557158514987,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "circular bore 12 at z 174.0",
+        "pointMm": [
+          19.485571585149863,
+          -11.25000000000001,
+          174.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 151817,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 346684
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "gearbox-default",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 421.7048999853432,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 356534.58295967506,
+      "bboxMm": {
+        "x": 160.0,
+        "y": 120.0,
+        "z": 80.0
+      },
+      "viewportBBoxMm": {
+        "x": 160.0,
+        "y": 80.0,
+        "z": 120.0
+      },
+      "units": "mm",
+      "areaMm2": 120716.84314976439,
+      "centerOfMassMm": {
+        "x": -1.7193267029142173e-15,
+        "y": 1.3203878502693683e-15,
+        "z": 29.766347424838063
+      },
+      "cadBoundsMm": {
+        "min": [
+          -80.0,
+          -60.0,
+          0.0
+        ],
+        "max": [
+          80.0,
+          60.0,
+          80.0
+        ]
+      },
+      "buildMs": 408.573,
+      "vertices": 2672,
+      "triangles": 2620,
+      "tolerance": 0.01,
+      "designHash": "978b003a2b170647cca7b2e092dcf254866b6242f8363dc23fbeee4a64159747",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 160.0,
+      "y": 80.0,
+      "z": 120.0
+    },
+    "meshMetrics": {
+      "volumeMm3": 356534.3275413597,
+      "minimumTriangleAreaMm2": 0.003914383841046646,
+      "volumeRelativeError": 7.163914177270393e-07
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 356534.5829596774,
+      "bboxMm": {
+        "x": 160.0,
+        "y": 120.0,
+        "z": 80.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "closed cavity floor",
+        "pointMm": [
+          0,
+          0,
+          3.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "top cavity center",
+        "pointMm": [
+          0,
+          0,
+          79.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "side wall",
+        "pointMm": [
+          77.0,
+          0,
+          40.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "mount bore 1-1",
+        "pointMm": [
+          -65.0,
+          -45.0,
+          4.5
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 1-2",
+        "pointMm": [
+          -65.0,
+          45.0,
+          4.5
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 2-1",
+        "pointMm": [
+          65.0,
+          -45.0,
+          4.5
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 2-2",
+        "pointMm": [
+          65.0,
+          45.0,
+          4.5
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 156979,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 131084
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "gearbox-large",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 445.96770009957254,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 737402.8972264576,
+      "bboxMm": {
+        "x": 200.0,
+        "y": 150.0,
+        "z": 100.0
+      },
+      "viewportBBoxMm": {
+        "x": 200.0,
+        "y": 100.0,
+        "z": 150.0
+      },
+      "units": "mm",
+      "areaMm2": 188311.032381947,
+      "centerOfMassMm": {
+        "x": -1.6625902374416642e-15,
+        "y": 1.1595991330922902e-14,
+        "z": 37.413233113711684
+      },
+      "cadBoundsMm": {
+        "min": [
+          -100.0,
+          -75.0,
+          0.0
+        ],
+        "max": [
+          100.0,
+          75.0,
+          100.0
+        ]
+      },
+      "buildMs": 432.299,
+      "vertices": 2672,
+      "triangles": 2620,
+      "tolerance": 0.01,
+      "designHash": "c25e33f089c0239831fa147bbc0ca3c0a872dba4818d343fd13ff0a090f2fb8e",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 200.0,
+      "y": 100.0,
+      "z": 150.0
+    },
+    "meshMetrics": {
+      "volumeMm3": 737402.4624711118,
+      "minimumTriangleAreaMm2": 0.003914383841045199,
+      "volumeRelativeError": 5.895764004205768e-07
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 737402.8972264662,
+      "bboxMm": {
+        "x": 200.0,
+        "y": 150.0,
+        "z": 100.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "closed cavity floor",
+        "pointMm": [
+          0,
+          0,
+          4.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "top cavity center",
+        "pointMm": [
+          0,
+          0,
+          99.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "side wall",
+        "pointMm": [
+          96.0,
+          0,
+          50.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "mount bore 1-1",
+        "pointMm": [
+          -82.0,
+          -57.0,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 1-2",
+        "pointMm": [
+          -82.0,
+          57.0,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 2-1",
+        "pointMm": [
+          82.0,
+          -57.0,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 2-2",
+        "pointMm": [
+          82.0,
+          57.0,
+          6.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 157252,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 131084
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "gearbox-near-solid-wall",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 953.9991999045014,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 450694.513684086,
+      "bboxMm": {
+        "x": 100.0,
+        "y": 80.0,
+        "z": 60.0
+      },
+      "viewportBBoxMm": {
+        "x": 100.0,
+        "y": 60.0,
+        "z": 80.0
+      },
+      "units": "mm",
+      "areaMm2": 44352.42438608415,
+      "centerOfMassMm": {
+        "x": 1.6406216851791678e-15,
+        "y": 1.8989237463143872e-15,
+        "z": 29.285463845335865
+      },
+      "cadBoundsMm": {
+        "min": [
+          -50.0,
+          -40.0,
+          0.0
+        ],
+        "max": [
+          50.0,
+          40.0,
+          60.0
+        ]
+      },
+      "buildMs": 821.092,
+      "vertices": 1616,
+      "triangles": 1580,
+      "tolerance": 0.01,
+      "designHash": "2ecc92319396bebec89b890d1a9e623ea691c81d4b0f1a01103bf1d82fc32d6f",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 100.0,
+      "y": 60.0,
+      "z": 80.0
+    },
+    "meshMetrics": {
+      "volumeMm3": 450702.5286690421,
+      "minimumTriangleAreaMm2": 0.0018879172859847977,
+      "volumeRelativeError": 1.7783631068883367e-05
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 450694.5136840864,
+      "bboxMm": {
+        "x": 100.0,
+        "y": 80.0,
+        "z": 60.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "closed cavity floor",
+        "pointMm": [
+          0,
+          0,
+          15.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "top cavity center",
+        "pointMm": [
+          0,
+          0,
+          59.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "side wall",
+        "pointMm": [
+          35.0,
+          0,
+          30.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "mount bore 1-1",
+        "pointMm": [
+          -41.0,
+          -31.0,
+          22.5
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 1-2",
+        "pointMm": [
+          -41.0,
+          31.0,
+          22.5
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 2-1",
+        "pointMm": [
+          41.0,
+          -31.0,
+          22.5
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 2-2",
+        "pointMm": [
+          41.0,
+          31.0,
+          22.5
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 88470,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 79084
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "gearbox-no-fillet",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 603.0234000645578,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 356482.594646684,
+      "bboxMm": {
+        "x": 160.0,
+        "y": 120.0,
+        "z": 80.0
+      },
+      "viewportBBoxMm": {
+        "x": 160.0,
+        "y": 80.0,
+        "z": 120.0
+      },
+      "units": "mm",
+      "areaMm2": 121601.05856256306,
+      "centerOfMassMm": {
+        "x": 6.7762577028565945e-15,
+        "y": 1.836937329087631e-16,
+        "z": 29.76900953756994
+      },
+      "cadBoundsMm": {
+        "min": [
+          -80.0,
+          -60.0,
+          0.0
+        ],
+        "max": [
+          80.0,
+          60.0,
+          80.0
+        ]
+      },
+      "buildMs": 583.269,
+      "vertices": 1584,
+      "triangles": 1564,
+      "tolerance": 0.01,
+      "designHash": "6da2597adc123f13e5e5af645f8a5df64bb4b122f66bc16d890c8622fe79d6e8",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 160.0,
+      "y": 80.0,
+      "z": 120.0
+    },
+    "meshMetrics": {
+      "volumeMm3": 356481.0383497375,
+      "minimumTriangleAreaMm2": 0.37745086130924,
+      "volumeRelativeError": 4.365702477231884e-06
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 356482.594646684,
+      "bboxMm": {
+        "x": 160.0,
+        "y": 120.0,
+        "z": 80.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "closed cavity floor",
+        "pointMm": [
+          0,
+          0,
+          3.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "top cavity center",
+        "pointMm": [
+          0,
+          0,
+          79.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "side wall",
+        "pointMm": [
+          77.0,
+          0,
+          40.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "mount bore 1-1",
+        "pointMm": [
+          -65.0,
+          -45.0,
+          4.5
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 1-2",
+        "pointMm": [
+          -65.0,
+          45.0,
+          4.5
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 2-1",
+        "pointMm": [
+          65.0,
+          -45.0,
+          4.5
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 2-2",
+        "pointMm": [
+          65.0,
+          45.0,
+          4.5
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 91053,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 78284
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "gearbox-small",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 992.6869000773877,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 177212.6176326675,
+      "bboxMm": {
+        "x": 120.0,
+        "y": 100.0,
+        "z": 60.0
+      },
+      "viewportBBoxMm": {
+        "x": 120.0,
+        "y": 60.0,
+        "z": 100.0
+      },
+      "units": "mm",
+      "areaMm2": 72310.75931018221,
+      "centerOfMassMm": {
+        "x": 4.5420175031637535e-15,
+        "y": 7.773393515808832e-15,
+        "z": 22.1106612174841
+      },
+      "cadBoundsMm": {
+        "min": [
+          -60.0,
+          -50.0,
+          0.0
+        ],
+        "max": [
+          60.0,
+          50.0,
+          60.0
+        ]
+      },
+      "buildMs": 960.65,
+      "vertices": 2688,
+      "triangles": 2636,
+      "tolerance": 0.01,
+      "designHash": "7f2f24387224294667aaafc4c9a6ea91ccf62f30088aff96f0bd366e18a1bb20",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 120.0,
+      "y": 60.0,
+      "z": 100.0
+    },
+    "meshMetrics": {
+      "volumeMm3": 177212.54819346158,
+      "minimumTriangleAreaMm2": 0.0018098427912728796,
+      "volumeRelativeError": 3.9184120662928023e-07
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 177212.61763267155,
+      "bboxMm": {
+        "x": 120.0,
+        "y": 100.0,
+        "z": 60.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "closed cavity floor",
+        "pointMm": [
+          0,
+          0,
+          2.5
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "top cavity center",
+        "pointMm": [
+          0,
+          0,
+          59.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "side wall",
+        "pointMm": [
+          57.5,
+          0,
+          30.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "mount bore 1-1",
+        "pointMm": [
+          -48.0,
+          -38.0,
+          3.75
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 1-2",
+        "pointMm": [
+          -48.0,
+          38.0,
+          3.75
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 2-1",
+        "pointMm": [
+          48.0,
+          -38.0,
+          3.75
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 2-2",
+        "pointMm": [
+          48.0,
+          38.0,
+          3.75
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 157452,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 131884
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "gearbox-tall-narrow",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 973.9494000095874,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 384978.29063616344,
+      "bboxMm": {
+        "x": 100.0,
+        "y": 80.0,
+        "z": 260.0
+      },
+      "viewportBBoxMm": {
+        "x": 100.0,
+        "y": 260.0,
+        "z": 80.0
+      },
+      "units": "mm",
+      "areaMm2": 191985.09252916073,
+      "centerOfMassMm": {
+        "x": 2.7239130534122647e-15,
+        "y": -5.831069150078748e-15,
+        "z": 120.9595526745411
+      },
+      "cadBoundsMm": {
+        "min": [
+          -50.0,
+          -40.0,
+          0.0
+        ],
+        "max": [
+          50.0,
+          40.0,
+          260.0
+        ]
+      },
+      "buildMs": 948.142,
+      "vertices": 2624,
+      "triangles": 2572,
+      "tolerance": 0.01,
+      "designHash": "5d9d3789635e5aff0d524fd6f96b28e6ea8c6466d103b74781d492f64e15c868",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 100.0,
+      "y": 260.0,
+      "z": 80.0
+    },
+    "meshMetrics": {
+      "volumeMm3": 384978.3195540921,
+      "minimumTriangleAreaMm2": 0.001832988739452767,
+      "volumeRelativeError": 7.511573856790696e-08
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 384978.29063616577,
+      "bboxMm": {
+        "x": 100.0,
+        "y": 80.0,
+        "z": 260.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "closed cavity floor",
+        "pointMm": [
+          0,
+          0,
+          2.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "top cavity center",
+        "pointMm": [
+          0,
+          0,
+          259.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "side wall",
+        "pointMm": [
+          48.0,
+          0,
+          130.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "mount bore 1-1",
+        "pointMm": [
+          -41.0,
+          -31.0,
+          3.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 1-2",
+        "pointMm": [
+          -41.0,
+          31.0,
+          3.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 2-1",
+        "pointMm": [
+          41.0,
+          -31.0,
+          3.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 2-2",
+        "pointMm": [
+          41.0,
+          31.0,
+          3.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 157413,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 128684
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "gearbox-thick-wall",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 613.493800163269,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 773497.2346833366,
+      "bboxMm": {
+        "x": 160.0,
+        "y": 120.0,
+        "z": 80.0
+      },
+      "viewportBBoxMm": {
+        "x": 160.0,
+        "y": 80.0,
+        "z": 120.0
+      },
+      "units": "mm",
+      "areaMm2": 114331.45988221678,
+      "centerOfMassMm": {
+        "x": -7.299500056930163e-15,
+        "y": -4.515154674389792e-16,
+        "z": 32.7482892088861
+      },
+      "cadBoundsMm": {
+        "min": [
+          -80.0,
+          -60.0,
+          0.0
+        ],
+        "max": [
+          80.0,
+          60.0,
+          80.0
+        ]
+      },
+      "buildMs": 597.008,
+      "vertices": 1416,
+      "triangles": 1380,
+      "tolerance": 0.01,
+      "designHash": "01b439d3abc7f6c5c56f94dd741d2dfc6e1783ea05cce4aaccdcd3c00434efac",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 160.0,
+      "y": 80.0,
+      "z": 120.0
+    },
+    "meshMetrics": {
+      "volumeMm3": 773498.6546683586,
+      "minimumTriangleAreaMm2": 0.245338371637085,
+      "volumeRelativeError": 1.8357984468140128e-06
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 773497.2346833337,
+      "bboxMm": {
+        "x": 160.0,
+        "y": 120.0,
+        "z": 80.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "closed cavity floor",
+        "pointMm": [
+          0,
+          0,
+          7.5
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "top cavity center",
+        "pointMm": [
+          0,
+          0,
+          79.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "side wall",
+        "pointMm": [
+          72.5,
+          0,
+          40.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "mount bore 1-1",
+        "pointMm": [
+          -65.0,
+          -45.0,
+          11.25
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 1-2",
+        "pointMm": [
+          -65.0,
+          45.0,
+          11.25
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 2-1",
+        "pointMm": [
+          65.0,
+          -45.0,
+          11.25
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 2-2",
+        "pointMm": [
+          65.0,
+          45.0,
+          11.25
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 118010,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 69084
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "gearbox-thin-wall",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 726.0844998527318,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 125066.93921649459,
+      "bboxMm": {
+        "x": 160.0,
+        "y": 120.0,
+        "z": 80.0
+      },
+      "viewportBBoxMm": {
+        "x": 160.0,
+        "y": 80.0,
+        "z": 120.0
+      },
+      "units": "mm",
+      "areaMm2": 125669.81197314376,
+      "centerOfMassMm": {
+        "x": -4.9362765846119135e-14,
+        "y": -6.572490832604961e-14,
+        "z": 28.550459957021854
+      },
+      "cadBoundsMm": {
+        "min": [
+          -80.0,
+          -60.0,
+          0.0
+        ],
+        "max": [
+          80.0,
+          60.0,
+          80.0
+        ]
+      },
+      "buildMs": 700.976,
+      "vertices": 1744,
+      "triangles": 1708,
+      "tolerance": 0.01,
+      "designHash": "89a9bc577fc3212a31b8758113d4c35d9c10a5b4e43eacd10f7a3e355eb798c1",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 160.0,
+      "y": 80.0,
+      "z": 120.0
+    },
+    "meshMetrics": {
+      "volumeMm3": 125066.59299570892,
+      "minimumTriangleAreaMm2": 0.07471534527901302,
+      "volumeRelativeError": 2.768283831311398e-06
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 125066.93921649638,
+      "bboxMm": {
+        "x": 160.0,
+        "y": 120.0,
+        "z": 80.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "closed cavity floor",
+        "pointMm": [
+          0,
+          0,
+          1.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "top cavity center",
+        "pointMm": [
+          0,
+          0,
+          79.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "side wall",
+        "pointMm": [
+          79.0,
+          0,
+          40.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "mount bore 1-1",
+        "pointMm": [
+          -71.0,
+          -51.0,
+          1.5
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 1-2",
+        "pointMm": [
+          -71.0,
+          51.0,
+          1.5
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 2-1",
+        "pointMm": [
+          71.0,
+          -51.0,
+          1.5
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 2-2",
+        "pointMm": [
+          71.0,
+          51.0,
+          1.5
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 124644,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 85484
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "gearbox-tiny-fillets",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 917.4071000888944,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 356485.5378271883,
+      "bboxMm": {
+        "x": 160.0,
+        "y": 120.0,
+        "z": 80.0
+      },
+      "viewportBBoxMm": {
+        "x": 160.0,
+        "y": 80.0,
+        "z": 120.0
+      },
+      "units": "mm",
+      "areaMm2": 121451.04498392034,
+      "centerOfMassMm": {
+        "x": -3.45137264209258e-14,
+        "y": 1.4171035952769462e-15,
+        "z": 29.76884193619825
+      },
+      "cadBoundsMm": {
+        "min": [
+          -80.0,
+          -60.0,
+          0.0
+        ],
+        "max": [
+          80.0,
+          60.0,
+          80.0
+        ]
+      },
+      "buildMs": 890.749,
+      "vertices": 2816,
+      "triangles": 2764,
+      "tolerance": 0.01,
+      "designHash": "d28c25829c318f4d7e3abb36a6166ca8bd2f24a1313f86c26e6aa5b95ad4cf7e",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 160.0,
+      "y": 80.0,
+      "z": 120.0
+    },
+    "meshMetrics": {
+      "volumeMm3": 356484.374575033,
+      "minimumTriangleAreaMm2": 0.00011659084769199567,
+      "volumeRelativeError": 3.2631117727429615e-06
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 356485.53782719193,
+      "bboxMm": {
+        "x": 160.0,
+        "y": 120.0,
+        "z": 80.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "closed cavity floor",
+        "pointMm": [
+          0,
+          0,
+          3.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "top cavity center",
+        "pointMm": [
+          0,
+          0,
+          79.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "side wall",
+        "pointMm": [
+          77.0,
+          0,
+          40.0
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "mount bore 1-1",
+        "pointMm": [
+          -65.0,
+          -45.0,
+          4.5
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 1-2",
+        "pointMm": [
+          -65.0,
+          45.0,
+          4.5
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 2-1",
+        "pointMm": [
+          65.0,
+          -45.0,
+          4.5
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 2-2",
+        "pointMm": [
+          65.0,
+          45.0,
+          4.5
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 157561,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 138284
+      }
+    },
+    "passed": true
+  },
+  {
+    "id": "gearbox-wide-flat",
+    "repeat": 0,
+    "httpStatus": 200,
+    "wallMs": 908.4013001993299,
+    "errors": [],
+    "stats": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 394712.6176326676,
+      "bboxMm": {
+        "x": 400.0,
+        "y": 120.0,
+        "z": 35.0
+      },
+      "viewportBBoxMm": {
+        "x": 400.0,
+        "y": 35.0,
+        "z": 120.0
+      },
+      "units": "mm",
+      "areaMm2": 162482.44077946426,
+      "centerOfMassMm": {
+        "x": 5.272919036690342e-14,
+        "y": 1.6643695997855982e-15,
+        "z": 9.309401290432277
+      },
+      "cadBoundsMm": {
+        "min": [
+          -200.0,
+          -60.0,
+          0.0
+        ],
+        "max": [
+          200.0,
+          60.0,
+          35.0
+        ]
+      },
+      "buildMs": 880.968,
+      "vertices": 2688,
+      "triangles": 2636,
+      "tolerance": 0.01,
+      "designHash": "12fc83853c74ac32bd523d7c7e50a32186679ed79ae1cb85c35193c4fda75105",
+      "meshLinearToleranceMm": 0.1,
+      "meshAngularToleranceRad": 0.2
+    },
+    "status": "ok",
+    "diagnostics": [
+      {
+        "code": "TEMPLATE_STAGE_EXECUTION",
+        "severity": "info",
+        "featureId": null,
+        "operation": "build",
+        "field": null,
+        "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+        "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+      }
+    ],
+    "meshBBoxMm": {
+      "x": 400.0,
+      "y": 35.0,
+      "z": 120.0
+    },
+    "meshMetrics": {
+      "volumeMm3": 394712.54819346365,
+      "minimumTriangleAreaMm2": 0.001809842791269745,
+      "volumeRelativeError": 1.7592344617845384e-07
+    },
+    "stepRoundtrip": {
+      "valid": true,
+      "solidCount": 1,
+      "volumeMm3": 394712.6176326869,
+      "bboxMm": {
+        "x": 400.0,
+        "y": 120.0,
+        "z": 35.0
+      }
+    },
+    "materialProbes": [
+      {
+        "label": "closed cavity floor",
+        "pointMm": [
+          0,
+          0,
+          2.5
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "top cavity center",
+        "pointMm": [
+          0,
+          0,
+          34.0
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "side wall",
+        "pointMm": [
+          197.5,
+          0,
+          17.5
+        ],
+        "inside": true,
+        "actualInside": true,
+        "passed": true
+      },
+      {
+        "label": "mount bore 1-1",
+        "pointMm": [
+          -188.0,
+          -48.0,
+          3.75
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 1-2",
+        "pointMm": [
+          -188.0,
+          48.0,
+          3.75
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 2-1",
+        "pointMm": [
+          188.0,
+          -48.0,
+          3.75
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      },
+      {
+        "label": "mount bore 2-2",
+        "pointMm": [
+          188.0,
+          48.0,
+          3.75
+        ],
+        "inside": false,
+        "actualInside": false,
+        "passed": true
+      }
+    ],
+    "exports": {
+      "step": {
+        "httpStatus": 200,
+        "bytes": 157612,
+        "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+      },
+      "stl": {
+        "httpStatus": 200,
+        "bytes": 131884
+      }
+    },
+    "passed": true
+  }
+]

@@ -1,0 +1,732 @@
+{
+  "kind": "HTTP integration audit; browser unavailable",
+  "base": "http://127.0.0.1:8000",
+  "passed": true,
+  "cases": [
+    {
+      "case": "health",
+      "passed": true,
+      "data": {
+        "ok": true,
+        "service": "aegis-cad",
+        "version": "0.2.0",
+        "engine": "cadquery-occt",
+        "cadquery": true,
+        "versions": {
+          "cadquery": "2.8.0",
+          "occt": "7.9.3.1",
+          "python": "3.12.2"
+        },
+        "capabilities": {
+          "templates": [
+            "bracket",
+            "flange",
+            "gearbox",
+            "box"
+          ],
+          "documentSchema": "1.0",
+          "geometrySource": "B-Rep",
+          "generalFeatureExecution": false
+        }
+      }
+    },
+    {
+      "case": "bracket-plan",
+      "passed": true,
+      "httpStatus": 200,
+      "model": {
+        "width": 120.0,
+        "depth": 80.0,
+        "height": 8.0,
+        "wallHeight": 90.0,
+        "wallThickness": 8.0,
+        "radius": 6.0,
+        "holeDiameter": 10.0,
+        "holeCount": 4,
+        "spacingX": 80.0,
+        "spacingY": 40.0,
+        "ribCount": 2
+      },
+      "actions": [
+        {
+          "op": "create_sketch",
+          "id": "bc7f5fc4-996f-56f6-b843-4defae93a424",
+          "state": null,
+          "label": "底板矩形轮廓（模板参数）",
+          "params": {
+            "profile": "rectangle",
+            "width": 120.0,
+            "depth": 80.0
+          }
+        },
+        {
+          "op": "extrude",
+          "id": "932d2a1c-0b38-5c7b-921d-6edf2846eb3d",
+          "state": null,
+          "label": "拉伸底板",
+          "params": {
+            "distance": 8.0
+          }
+        },
+        {
+          "op": "extrude_wall",
+          "id": "1f71fbc6-5f98-5153-a9f5-3a81d2becc1d",
+          "state": null,
+          "label": "融合立板",
+          "params": {
+            "wallHeight": 90.0,
+            "thickness": 8.0
+          }
+        },
+        {
+          "op": "rib",
+          "id": "4c71c383-6efc-5fa1-914c-772e051bcd01",
+          "state": null,
+          "label": "融合三角加强筋",
+          "params": {
+            "count": 2
+          }
+        },
+        {
+          "op": "fillet",
+          "id": "34b38b95-d955-54b2-8d02-09c8f4cef53c",
+          "state": null,
+          "label": "底板边缘圆角",
+          "params": {
+            "radius": 6.0
+          }
+        },
+        {
+          "op": "hole_wizard",
+          "id": "8187a8b6-0e5d-57e7-8c65-484b178c36ef",
+          "state": null,
+          "label": "底板通孔阵列",
+          "params": {
+            "diameter": 10.0,
+            "count": 4,
+            "spacingX": 80.0,
+            "spacingY": 40.0,
+            "depth": "through"
+          }
+        }
+      ],
+      "cors": "http://127.0.0.1:4173"
+    },
+    {
+      "case": "bracket-build",
+      "passed": true,
+      "httpStatus": 200,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 144996.20098171092,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        },
+        "viewportBBoxMm": {
+          "x": 120.0,
+          "y": 98.0,
+          "z": 80.0
+        },
+        "units": "mm",
+        "areaMm2": 41311.5717054715,
+        "centerOfMassMm": {
+          "x": -26.060865365546412,
+          "y": -7.189900803254257e-16,
+          "z": 25.346724177923527
+        },
+        "cadBoundsMm": {
+          "min": [
+            -60.0,
+            -40.0,
+            0.0
+          ],
+          "max": [
+            60.0,
+            40.0,
+            98.0
+          ]
+        },
+        "buildMs": 559.598,
+        "vertices": 1310,
+        "triangles": 1276,
+        "tolerance": 0.01,
+        "designHash": "52f0f4e0293713805859fd97170421d4df62710597ef06ad2b3fa7a7cb183819",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2
+      },
+      "featureStates": [
+        {
+          "id": "bc7f5fc4-996f-56f6-b843-4defae93a424",
+          "op": "create_sketch",
+          "state": "succeeded",
+          "kind": "metadata",
+          "kernelExecution": "template-stage"
+        },
+        {
+          "id": "932d2a1c-0b38-5c7b-921d-6edf2846eb3d",
+          "op": "extrude",
+          "state": "succeeded",
+          "kind": "geometry",
+          "kernelExecution": "template-stage"
+        },
+        {
+          "id": "1f71fbc6-5f98-5153-a9f5-3a81d2becc1d",
+          "op": "extrude_wall",
+          "state": "succeeded",
+          "kind": "geometry",
+          "kernelExecution": "template-stage"
+        },
+        {
+          "id": "4c71c383-6efc-5fa1-914c-772e051bcd01",
+          "op": "rib",
+          "state": "succeeded",
+          "kind": "geometry",
+          "kernelExecution": "template-stage"
+        },
+        {
+          "id": "34b38b95-d955-54b2-8d02-09c8f4cef53c",
+          "op": "fillet",
+          "state": "succeeded",
+          "kind": "geometry",
+          "kernelExecution": "template-stage"
+        },
+        {
+          "id": "8187a8b6-0e5d-57e7-8c65-484b178c36ef",
+          "op": "hole_wizard",
+          "state": "succeeded",
+          "kind": "geometry",
+          "kernelExecution": "template-stage"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "TEMPLATE_STAGE_EXECUTION",
+          "severity": "info",
+          "featureId": null,
+          "operation": "build",
+          "field": null,
+          "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+          "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+        }
+      ]
+    },
+    {
+      "case": "bracket-step-export",
+      "passed": true,
+      "httpStatus": 200,
+      "bytes": 93697,
+      "contentType": "model/step",
+      "disposition": "attachment; filename=\"6e52bfb04e96.step\""
+    },
+    {
+      "case": "bracket-stl-export",
+      "passed": true,
+      "httpStatus": 200,
+      "bytes": 63884,
+      "contentType": "model/stl",
+      "disposition": "attachment; filename=\"6e52bfb04e96.stl\""
+    },
+    {
+      "case": "bracket-save-open-roundtrip",
+      "passed": true,
+      "httpStatus": 200
+    },
+    {
+      "case": "bracket-parameter-rebuild",
+      "passed": true,
+      "httpStatus": 200,
+      "model": {
+        "width": 130.0,
+        "depth": 80.0,
+        "height": 8.0,
+        "wallHeight": 90.0,
+        "wallThickness": 8.0,
+        "radius": 6.0,
+        "holeDiameter": 10.0,
+        "holeCount": 4,
+        "spacingX": 80.0,
+        "spacingY": 40.0,
+        "ribCount": 2
+      }
+    },
+    {
+      "case": "flange-plan",
+      "passed": true,
+      "httpStatus": 200,
+      "model": {
+        "shaftLength": 180.0,
+        "shaftDiameter": 30.0,
+        "flangeDiameter": 60.0,
+        "flangeThickness": 12.0,
+        "holeDiameter": 8.0,
+        "holeCount": 6,
+        "pitchDiameter": 45.0,
+        "keyWidth": 8.0,
+        "keyDepth": 4.0,
+        "keyLength": 50.0
+      },
+      "actions": [
+        {
+          "op": "revolve",
+          "id": "e6cc78eb-ad52-5b19-ba45-c1e21a2a44d2",
+          "state": null,
+          "label": "生成轴体",
+          "params": {
+            "diameter": 30.0,
+            "length": 180.0
+          }
+        },
+        {
+          "op": "flange",
+          "id": "3096958e-59d5-549b-9b9e-83cb11de29d6",
+          "state": null,
+          "label": "融合两端法兰",
+          "params": {
+            "diameter": 60.0,
+            "thickness": 12.0
+          }
+        },
+        {
+          "op": "hole_wizard",
+          "id": "5c6fcd75-3247-588a-a81f-602ff1b09059",
+          "state": null,
+          "label": "两端法兰圆周通孔",
+          "params": {
+            "diameter": 8.0,
+            "count": 6,
+            "pitchDiameter": 45.0,
+            "pattern": "circular"
+          }
+        },
+        {
+          "op": "keyway",
+          "id": "f2c5bba1-447c-5a01-a0b7-20966edaa8f1",
+          "state": null,
+          "label": "切除键槽",
+          "params": {
+            "width": 8.0,
+            "depth": 4.0,
+            "length": 50.0
+          }
+        }
+      ],
+      "cors": "http://127.0.0.1:4173"
+    },
+    {
+      "case": "flange-build",
+      "passed": true,
+      "httpStatus": 200,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 169361.96357258433,
+        "bboxMm": {
+          "x": 60.0,
+          "y": 60.0,
+          "z": 180.0
+        },
+        "viewportBBoxMm": {
+          "x": 60.0,
+          "y": 180.0,
+          "z": 60.0
+        },
+        "units": "mm",
+        "areaMm2": 31937.215508947775,
+        "centerOfMassMm": {
+          "x": 8.592197989089955e-17,
+          "y": -0.1165157330316154,
+          "z": 90.0
+        },
+        "cadBoundsMm": {
+          "min": [
+            -30.0,
+            -30.0,
+            0.0
+          ],
+          "max": [
+            30.0,
+            30.0,
+            180.0
+          ]
+        },
+        "buildMs": 895.032,
+        "vertices": 3854,
+        "triangles": 3860,
+        "tolerance": 0.01,
+        "designHash": "fbd9d0f2f93d0e52db6f86b3dd2c96e09a89e441d7f8c7bd1f29e1d360e0a230",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2
+      },
+      "featureStates": [
+        {
+          "id": "e6cc78eb-ad52-5b19-ba45-c1e21a2a44d2",
+          "op": "revolve",
+          "state": "succeeded",
+          "kind": "geometry",
+          "kernelExecution": "template-stage"
+        },
+        {
+          "id": "3096958e-59d5-549b-9b9e-83cb11de29d6",
+          "op": "flange",
+          "state": "succeeded",
+          "kind": "geometry",
+          "kernelExecution": "template-stage"
+        },
+        {
+          "id": "5c6fcd75-3247-588a-a81f-602ff1b09059",
+          "op": "hole_wizard",
+          "state": "succeeded",
+          "kind": "geometry",
+          "kernelExecution": "template-stage"
+        },
+        {
+          "id": "f2c5bba1-447c-5a01-a0b7-20966edaa8f1",
+          "op": "keyway",
+          "state": "succeeded",
+          "kind": "geometry",
+          "kernelExecution": "template-stage"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "TEMPLATE_STAGE_EXECUTION",
+          "severity": "info",
+          "featureId": null,
+          "operation": "build",
+          "field": null,
+          "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+          "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+        }
+      ]
+    },
+    {
+      "case": "flange-step-export",
+      "passed": true,
+      "httpStatus": 200,
+      "bytes": 90303,
+      "contentType": "model/step",
+      "disposition": "attachment; filename=\"81d8796271b4.step\""
+    },
+    {
+      "case": "flange-stl-export",
+      "passed": true,
+      "httpStatus": 200,
+      "bytes": 193084,
+      "contentType": "model/stl",
+      "disposition": "attachment; filename=\"81d8796271b4.stl\""
+    },
+    {
+      "case": "flange-save-open-roundtrip",
+      "passed": true,
+      "httpStatus": 200
+    },
+    {
+      "case": "flange-parameter-rebuild",
+      "passed": true,
+      "httpStatus": 200,
+      "model": {
+        "shaftLength": 190.0,
+        "shaftDiameter": 30.0,
+        "flangeDiameter": 60.0,
+        "flangeThickness": 12.0,
+        "holeDiameter": 8.0,
+        "holeCount": 6,
+        "pitchDiameter": 45.0,
+        "keyWidth": 8.0,
+        "keyDepth": 4.0,
+        "keyLength": 50.0
+      }
+    },
+    {
+      "case": "gearbox-plan",
+      "passed": true,
+      "httpStatus": 200,
+      "model": {
+        "width": 160.0,
+        "depth": 120.0,
+        "height": 80.0,
+        "wallThicknessBox": 6.0,
+        "radius": 3.0,
+        "holeDiameter": 10.0
+      },
+      "actions": [
+        {
+          "op": "create_sketch",
+          "id": "f2b82c93-d77f-5c7a-b7f9-182ad7d880fe",
+          "state": null,
+          "label": "壳体矩形轮廓（模板参数）",
+          "params": {
+            "profile": "rectangle",
+            "width": 160.0,
+            "depth": 120.0
+          }
+        },
+        {
+          "op": "extrude",
+          "id": "bd5894b8-70e4-55eb-a349-397655e2bfad",
+          "state": null,
+          "label": "拉伸壳体包络",
+          "params": {
+            "distance": 80.0
+          }
+        },
+        {
+          "op": "shell",
+          "id": "bcf6811b-7ef7-5ae8-8513-e0e4151dc364",
+          "state": null,
+          "label": "切出顶部开口内腔",
+          "params": {
+            "thickness": 6.0
+          }
+        },
+        {
+          "op": "boss",
+          "id": "494d68b2-4a99-5d3b-bc75-985df7955ec3",
+          "state": null,
+          "label": "融合四个安装座并打通孔",
+          "params": {
+            "count": 4,
+            "diameter": 10.0
+          }
+        },
+        {
+          "op": "fillet",
+          "id": "78c9f465-a917-55e3-a393-d48eca2c267d",
+          "state": null,
+          "label": "壳体竖直边圆角",
+          "params": {
+            "radius": 3.0
+          }
+        }
+      ],
+      "cors": "http://127.0.0.1:4173"
+    },
+    {
+      "case": "gearbox-build",
+      "passed": true,
+      "httpStatus": 200,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 356534.58295967506,
+        "bboxMm": {
+          "x": 160.0,
+          "y": 120.0,
+          "z": 80.0
+        },
+        "viewportBBoxMm": {
+          "x": 160.0,
+          "y": 80.0,
+          "z": 120.0
+        },
+        "units": "mm",
+        "areaMm2": 120716.84314976439,
+        "centerOfMassMm": {
+          "x": -1.7193267029142173e-15,
+          "y": 1.3203878502693683e-15,
+          "z": 29.766347424838063
+        },
+        "cadBoundsMm": {
+          "min": [
+            -80.0,
+            -60.0,
+            0.0
+          ],
+          "max": [
+            80.0,
+            60.0,
+            80.0
+          ]
+        },
+        "buildMs": 1166.562,
+        "vertices": 2672,
+        "triangles": 2620,
+        "tolerance": 0.01,
+        "designHash": "978b003a2b170647cca7b2e092dcf254866b6242f8363dc23fbeee4a64159747",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2
+      },
+      "featureStates": [
+        {
+          "id": "f2b82c93-d77f-5c7a-b7f9-182ad7d880fe",
+          "op": "create_sketch",
+          "state": "succeeded",
+          "kind": "metadata",
+          "kernelExecution": "template-stage"
+        },
+        {
+          "id": "bd5894b8-70e4-55eb-a349-397655e2bfad",
+          "op": "extrude",
+          "state": "succeeded",
+          "kind": "geometry",
+          "kernelExecution": "template-stage"
+        },
+        {
+          "id": "bcf6811b-7ef7-5ae8-8513-e0e4151dc364",
+          "op": "shell",
+          "state": "succeeded",
+          "kind": "geometry",
+          "kernelExecution": "template-stage"
+        },
+        {
+          "id": "494d68b2-4a99-5d3b-bc75-985df7955ec3",
+          "op": "boss",
+          "state": "succeeded",
+          "kind": "geometry",
+          "kernelExecution": "template-stage"
+        },
+        {
+          "id": "78c9f465-a917-55e3-a393-d48eca2c267d",
+          "op": "fillet",
+          "state": "succeeded",
+          "kind": "geometry",
+          "kernelExecution": "template-stage"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "TEMPLATE_STAGE_EXECUTION",
+          "severity": "info",
+          "featureId": null,
+          "operation": "build",
+          "field": null,
+          "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+          "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+        }
+      ]
+    },
+    {
+      "case": "gearbox-step-export",
+      "passed": true,
+      "httpStatus": 200,
+      "bytes": 156979,
+      "contentType": "model/step",
+      "disposition": "attachment; filename=\"b23bc24b793a.step\""
+    },
+    {
+      "case": "gearbox-stl-export",
+      "passed": true,
+      "httpStatus": 200,
+      "bytes": 131084,
+      "contentType": "model/stl",
+      "disposition": "attachment; filename=\"b23bc24b793a.stl\""
+    },
+    {
+      "case": "gearbox-save-open-roundtrip",
+      "passed": true,
+      "httpStatus": 200
+    },
+    {
+      "case": "gearbox-parameter-rebuild",
+      "passed": true,
+      "httpStatus": 200,
+      "model": {
+        "width": 170.0,
+        "depth": 120.0,
+        "height": 80.0,
+        "wallThicknessBox": 6.0,
+        "radius": 3.0,
+        "holeDiameter": 10.0
+      }
+    },
+    {
+      "case": "negative-width",
+      "passed": true,
+      "httpStatus": 422,
+      "diagnostics": [
+        {
+          "code": "DSL_INVALID",
+          "severity": "error",
+          "featureId": null,
+          "operation": "validate",
+          "field": "model",
+          "message": "width must be between 0.1 and 2000",
+          "suggestion": "修正该参数后重新生成计划"
+        }
+      ]
+    },
+    {
+      "case": "fractional-hole-count",
+      "passed": true,
+      "httpStatus": 422,
+      "diagnostics": [
+        {
+          "code": "DSL_INVALID",
+          "severity": "error",
+          "featureId": null,
+          "operation": "validate",
+          "field": "model",
+          "message": "holeCount must be an integer",
+          "suggestion": "修正该参数后重新生成计划"
+        }
+      ]
+    },
+    {
+      "case": "out-of-boundary-hole-pattern",
+      "passed": true,
+      "httpStatus": 422,
+      "diagnostics": [
+        {
+          "code": "DSL_INVALID",
+          "severity": "error",
+          "featureId": null,
+          "operation": "validate",
+          "field": "model",
+          "message": "hole pattern must clear the upright wall and plate X boundary",
+          "suggestion": "修正该参数后重新生成计划"
+        }
+      ]
+    },
+    {
+      "case": "flange-too-small",
+      "passed": true,
+      "httpStatus": 422,
+      "diagnostics": [
+        {
+          "code": "DSL_INVALID",
+          "severity": "error",
+          "featureId": null,
+          "operation": "validate",
+          "field": "model",
+          "message": "flangeDiameter must exceed shaftDiameter",
+          "suggestion": "修正该参数后重新生成计划"
+        }
+      ]
+    },
+    {
+      "case": "keyway-too-deep",
+      "passed": true,
+      "httpStatus": 422,
+      "diagnostics": [
+        {
+          "code": "DSL_INVALID",
+          "severity": "error",
+          "featureId": null,
+          "operation": "validate",
+          "field": "model",
+          "message": "keyway width/depth must fit the shaft",
+          "suggestion": "修正该参数后重新生成计划"
+        }
+      ]
+    },
+    {
+      "case": "shell-no-cavity",
+      "passed": true,
+      "httpStatus": 422,
+      "diagnostics": [
+        {
+          "code": "DSL_INVALID",
+          "severity": "error",
+          "featureId": null,
+          "operation": "validate",
+          "field": "model",
+          "message": "wallThicknessBox must leave a positive inner cavity",
+          "suggestion": "修正该参数后重新生成计划"
+        }
+      ]
+    }
+  ]
+}

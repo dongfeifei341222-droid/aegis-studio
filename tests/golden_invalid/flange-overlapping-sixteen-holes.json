@@ -1,0 +1,25 @@
+{
+  "id": "flange-overlapping-sixteen-holes",
+  "request": {
+    "template": "flange",
+    "model": {
+      "holeCount": 16,
+      "holeDiameter": 9,
+      "pitchDiameter": 45
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "kind": "schema",
+    "httpStatus": 422,
+    "status": "error",
+    "diagnosticCode": "PARAM_OUT_OF_RANGE",
+    "requireFeatureId": true,
+    "operation": "hole_wizard",
+    "field": "model.holeDiameter"
+  }
+}

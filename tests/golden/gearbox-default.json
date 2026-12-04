@@ -1,0 +1,98 @@
+{
+  "id": "gearbox-default",
+  "request": {
+    "template": "gearbox",
+    "model": {
+      "width": 160,
+      "depth": 120,
+      "height": 80,
+      "wallThicknessBox": 6,
+      "radius": 3,
+      "holeDiameter": 10
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "solidCount": 1,
+    "bboxMm": {
+      "x": 160,
+      "y": 120,
+      "z": 80
+    },
+    "meshBBoxToleranceMm": 0.1,
+    "stepBBoxToleranceMm": 0.05,
+    "stepVolumeRelativeTolerance": 0.001,
+    "probes": [
+      {
+        "label": "closed cavity floor",
+        "pointMm": [
+          0,
+          0,
+          3.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "top cavity center",
+        "pointMm": [
+          0,
+          0,
+          79.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "side wall",
+        "pointMm": [
+          77.0,
+          0,
+          40.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "mount bore 1-1",
+        "pointMm": [
+          -65.0,
+          -45.0,
+          4.5
+        ],
+        "inside": false
+      },
+      {
+        "label": "mount bore 1-2",
+        "pointMm": [
+          -65.0,
+          45.0,
+          4.5
+        ],
+        "inside": false
+      },
+      {
+        "label": "mount bore 2-1",
+        "pointMm": [
+          65.0,
+          -45.0,
+          4.5
+        ],
+        "inside": false
+      },
+      {
+        "label": "mount bore 2-2",
+        "pointMm": [
+          65.0,
+          45.0,
+          4.5
+        ],
+        "inside": false
+      }
+    ],
+    "meshVolumeRelativeTolerance": 0.005
+  },
+  "purpose": "Open-top housing with mounting holes and legal internal wall.",
+  "suite": "phase1-initial"
+}

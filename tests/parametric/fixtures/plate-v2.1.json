@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "2.1",
+  "documentId": "42782ab6-2734-48b9-90a9-06762489e5f2",
+  "name": "plate",
+  "units": "mm",
+  "coordinateSystem": "RH_Z_UP",
+  "tolerance": 0.01,
+  "revision": 0,
+  "parameters": {
+    "width": 40.0
+  },
+  "parameterExpressions": {},
+  "readOnlyParameters": [],
+  "sketches": [],
+  "features": [
+    {
+      "id": "e21065c9-263a-47e6-89a9-60e8cbad9c2f",
+      "type": "legacy.box",
+      "name": "Base",
+      "params": {
+        "width": "$width",
+        "depth": 20,
+        "height": 10
+      },
+      "inputFeatureIds": [],
+      "inputSketchIds": [],
+      "inputReferenceIds": [],
+      "suppressed": false,
+      "legacyNodeId": "base"
+    },
+    {
+      "id": "aa6c9bc7-5c41-4b5a-8c38-2592df3c3a3a",
+      "type": "legacy.transform",
+      "name": "Moved",
+      "params": {
+        "translation": [
+          2,
+          0,
+          0
+        ]
+      },
+      "inputFeatureIds": [
+        "e21065c9-263a-47e6-89a9-60e8cbad9c2f"
+      ],
+      "inputSketchIds": [],
+      "inputReferenceIds": [],
+      "suppressed": false,
+      "legacyNodeId": "moved"
+    }
+  ],
+  "references": [],
+  "history": [],
+  "retiredIds": [],
+  "outputFeatureId": "aa6c9bc7-5c41-4b5a-8c38-2592df3c3a3a"
+}

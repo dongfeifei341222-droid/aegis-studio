@@ -1,0 +1,174 @@
+{
+  "id": "flange-slender-long-key",
+  "suite": "extended-geometry",
+  "request": {
+    "template": "flange",
+    "model": {
+      "shaftLength": 700.0,
+      "shaftDiameter": 20.0,
+      "flangeDiameter": 50.0,
+      "flangeThickness": 8.0,
+      "holeDiameter": 5.0,
+      "holeCount": 6,
+      "pitchDiameter": 35.0,
+      "keyWidth": 4.0,
+      "keyDepth": 2.0,
+      "keyLength": 600.0
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "solidCount": 1,
+    "bboxMm": {
+      "x": 50.0,
+      "y": 50.0,
+      "z": 700.0
+    },
+    "meshBBoxToleranceMm": 0.1,
+    "stepBBoxToleranceMm": 0.05,
+    "stepVolumeRelativeTolerance": 0.001,
+    "probes": [
+      {
+        "label": "shaft center",
+        "pointMm": [
+          0,
+          0,
+          350.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "near-end shaft core",
+        "pointMm": [
+          0,
+          0,
+          4.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "keyway midsection",
+        "pointMm": [
+          0,
+          9.0,
+          350.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 1 at z 4.0",
+        "pointMm": [
+          17.5,
+          0.0,
+          4.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 2 at z 4.0",
+        "pointMm": [
+          8.750000000000002,
+          15.155444566227676,
+          4.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 3 at z 4.0",
+        "pointMm": [
+          -8.749999999999996,
+          15.155444566227677,
+          4.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 4 at z 4.0",
+        "pointMm": [
+          -17.5,
+          2.1431318985078682e-15,
+          4.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 5 at z 4.0",
+        "pointMm": [
+          -8.750000000000007,
+          -15.155444566227674,
+          4.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 6 at z 4.0",
+        "pointMm": [
+          8.750000000000002,
+          -15.155444566227676,
+          4.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 1 at z 696.0",
+        "pointMm": [
+          17.5,
+          0.0,
+          696.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 2 at z 696.0",
+        "pointMm": [
+          8.750000000000002,
+          15.155444566227676,
+          696.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 3 at z 696.0",
+        "pointMm": [
+          -8.749999999999996,
+          15.155444566227677,
+          696.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 4 at z 696.0",
+        "pointMm": [
+          -17.5,
+          2.1431318985078682e-15,
+          696.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 5 at z 696.0",
+        "pointMm": [
+          -8.750000000000007,
+          -15.155444566227674,
+          696.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 6 at z 696.0",
+        "pointMm": [
+          8.750000000000002,
+          -15.155444566227676,
+          696.0
+        ],
+        "inside": false
+      }
+    ],
+    "meshVolumeRelativeTolerance": 0.005
+  },
+  "purpose": "35:1 shaft aspect ratio and long keyway between thin flanges."
+}

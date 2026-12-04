@@ -1,0 +1,3656 @@
+{
+  "status": "failed",
+  "pid": 54572,
+  "requestedHours": 24.0,
+  "clients": 10,
+  "intervalSeconds": 60.0,
+  "remoteModelCalls": 0,
+  "dataDirectory": "C:\\Users\\win\\Documents\\ChatGPT\\工业设计软件\\reports\\soak-24h-data",
+  "batches": [
+    {
+      "index": 1,
+      "elapsedSeconds": 26.187,
+      "clients": [
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 8497.877,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357830656,
+            "cpuSeconds": 0.938,
+            "wallSeconds": 3.953,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 21895.621,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357588992,
+            "cpuSeconds": 0.828,
+            "wallSeconds": 4.454,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 12830.928,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 358862848,
+            "cpuSeconds": 0.844,
+            "wallSeconds": 4.36,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 13284.468,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357781504,
+            "cpuSeconds": 0.812,
+            "wallSeconds": 4.359,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 17372.388,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357208064,
+            "cpuSeconds": 0.828,
+            "wallSeconds": 4.172,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 17208.011,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357736448,
+            "cpuSeconds": 0.875,
+            "wallSeconds": 4.172,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 4446.332,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357449728,
+            "cpuSeconds": 0.625,
+            "wallSeconds": 4.203,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 21722.339,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357412864,
+            "cpuSeconds": 0.516,
+            "wallSeconds": 4.453,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 8418.293,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357666816,
+            "cpuSeconds": 0.922,
+            "wallSeconds": 4.0,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 4445.782,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 358014976,
+            "cpuSeconds": 0.578,
+            "wallSeconds": 4.281,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        }
+      ],
+      "serviceRssBytes": 383918080,
+      "threadCount": 30,
+      "childCountAfterBatch": 0,
+      "cancelState": "cancelled",
+      "cancelFiles": {},
+      "durationSeconds": 22.625,
+      "passed": true
+    },
+    {
+      "index": 2,
+      "elapsedSeconds": 104.187,
+      "clients": [
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 3457.162,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357441536,
+            "cpuSeconds": 1.031,
+            "wallSeconds": 3.281,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 10380.912,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357306368,
+            "cpuSeconds": 1.109,
+            "wallSeconds": 3.516,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 17151.78,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357593088,
+            "cpuSeconds": 1.047,
+            "wallSeconds": 3.468,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 17233.102,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357711872,
+            "cpuSeconds": 1.047,
+            "wallSeconds": 3.391,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 6830.523,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356909056,
+            "cpuSeconds": 1.047,
+            "wallSeconds": 3.219,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 14046.535,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357228544,
+            "cpuSeconds": 0.875,
+            "wallSeconds": 3.453,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 13629.742,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357543936,
+            "cpuSeconds": 1.016,
+            "wallSeconds": 3.343,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 6992.662,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357584896,
+            "cpuSeconds": 1.0,
+            "wallSeconds": 3.343,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 3442.334,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 358031360,
+            "cpuSeconds": 1.047,
+            "wallSeconds": 3.203,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 10370.134,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357466112,
+            "cpuSeconds": 1.062,
+            "wallSeconds": 3.5,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        }
+      ],
+      "serviceRssBytes": 387194880,
+      "threadCount": 27,
+      "childCountAfterBatch": 0,
+      "cancelState": "cancelled",
+      "cancelFiles": {},
+      "durationSeconds": 17.984,
+      "passed": true
+    },
+    {
+      "index": 3,
+      "elapsedSeconds": 183.328,
+      "clients": [
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 3680.167,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357236736,
+            "cpuSeconds": 1.219,
+            "wallSeconds": 3.375,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 14533.036,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357191680,
+            "cpuSeconds": 0.859,
+            "wallSeconds": 3.703,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 3702.848,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357122048,
+            "cpuSeconds": 1.203,
+            "wallSeconds": 3.437,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 18329.274,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357330944,
+            "cpuSeconds": 1.047,
+            "wallSeconds": 3.579,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 10904.067,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357294080,
+            "cpuSeconds": 1.297,
+            "wallSeconds": 3.703,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 10881.615,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357351424,
+            "cpuSeconds": 1.281,
+            "wallSeconds": 3.656,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 7419.965,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357216256,
+            "cpuSeconds": 0.828,
+            "wallSeconds": 3.484,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 18492.542,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356425728,
+            "cpuSeconds": 0.953,
+            "wallSeconds": 3.516,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 14768.769,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357511168,
+            "cpuSeconds": 1.0,
+            "wallSeconds": 3.5,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 7029.581,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357281792,
+            "cpuSeconds": 0.797,
+            "wallSeconds": 3.328,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        }
+      ],
+      "serviceRssBytes": 390463488,
+      "threadCount": 25,
+      "childCountAfterBatch": 0,
+      "cancelState": "cancelled",
+      "cancelFiles": {},
+      "durationSeconds": 19.125,
+      "passed": true
+    },
+    {
+      "index": 4,
+      "elapsedSeconds": 262.828,
+      "clients": [
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 8029.143,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356790272,
+            "cpuSeconds": 0.938,
+            "wallSeconds": 3.546,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 7357.841,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357793792,
+            "cpuSeconds": 0.844,
+            "wallSeconds": 3.422,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 14653.609,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357281792,
+            "cpuSeconds": 1.094,
+            "wallSeconds": 3.578,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 11356.69,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357146624,
+            "cpuSeconds": 1.047,
+            "wallSeconds": 3.547,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 18685.083,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357752832,
+            "cpuSeconds": 0.969,
+            "wallSeconds": 3.532,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 18707.17,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357580800,
+            "cpuSeconds": 0.875,
+            "wallSeconds": 3.562,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 11244.385,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357404672,
+            "cpuSeconds": 0.891,
+            "wallSeconds": 3.546,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 4249.404,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357081088,
+            "cpuSeconds": 1.016,
+            "wallSeconds": 3.75,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 3974.527,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357560320,
+            "cpuSeconds": 1.312,
+            "wallSeconds": 3.797,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 15046.722,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357335040,
+            "cpuSeconds": 1.031,
+            "wallSeconds": 3.594,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        }
+      ],
+      "serviceRssBytes": 392003584,
+      "threadCount": 25,
+      "childCountAfterBatch": 0,
+      "cancelState": "cancelled",
+      "cancelFiles": {},
+      "durationSeconds": 19.5,
+      "passed": true
+    },
+    {
+      "index": 5,
+      "elapsedSeconds": 343.89,
+      "clients": [
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 8198.846,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357326848,
+            "cpuSeconds": 0.562,
+            "wallSeconds": 3.813,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 15923.052,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357257216,
+            "cpuSeconds": 0.969,
+            "wallSeconds": 3.906,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 8247.596,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357711872,
+            "cpuSeconds": 0.5,
+            "wallSeconds": 3.765,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 20209.911,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356966400,
+            "cpuSeconds": 0.828,
+            "wallSeconds": 4.032,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 19964.926,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357892096,
+            "cpuSeconds": 0.797,
+            "wallSeconds": 3.891,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 4175.924,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357863424,
+            "cpuSeconds": 1.078,
+            "wallSeconds": 3.922,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 12262.629,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357482496,
+            "cpuSeconds": 0.609,
+            "wallSeconds": 3.828,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 12300.167,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357240832,
+            "cpuSeconds": 0.562,
+            "wallSeconds": 3.735,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 16376.319,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357330944,
+            "cpuSeconds": 0.672,
+            "wallSeconds": 4.093,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 4646.077,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357838848,
+            "cpuSeconds": 1.031,
+            "wallSeconds": 4.016,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        }
+      ],
+      "serviceRssBytes": 393543680,
+      "threadCount": 25,
+      "childCountAfterBatch": 0,
+      "cancelState": "cancelled",
+      "cancelFiles": {},
+      "durationSeconds": 21.047,
+      "passed": true
+    },
+    {
+      "index": 6,
+      "elapsedSeconds": 422.625,
+      "clients": [
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 7411.172,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357572608,
+            "cpuSeconds": 0.297,
+            "wallSeconds": 3.235,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 7223.673,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357158912,
+            "cpuSeconds": 0.484,
+            "wallSeconds": 3.25,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 14276.817,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357888000,
+            "cpuSeconds": 0.203,
+            "wallSeconds": 3.359,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 3930.025,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357552128,
+            "cpuSeconds": 0.75,
+            "wallSeconds": 3.594,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 17983.471,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357244928,
+            "cpuSeconds": 0.344,
+            "wallSeconds": 3.297,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 14258.75,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 358244352,
+            "cpuSeconds": 0.25,
+            "wallSeconds": 3.219,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 10810.502,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357380096,
+            "cpuSeconds": 0.734,
+            "wallSeconds": 3.734,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 3927.819,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357523456,
+            "cpuSeconds": 0.672,
+            "wallSeconds": 3.593,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 11074.585,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357543936,
+            "cpuSeconds": 0.594,
+            "wallSeconds": 3.75,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 17988.751,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357122048,
+            "cpuSeconds": 0.453,
+            "wallSeconds": 3.422,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        }
+      ],
+      "serviceRssBytes": 395902976,
+      "threadCount": 25,
+      "childCountAfterBatch": 0,
+      "cancelState": "cancelled",
+      "cancelFiles": {},
+      "durationSeconds": 18.718,
+      "passed": true
+    },
+    {
+      "index": 7,
+      "elapsedSeconds": 499.64,
+      "clients": [
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 3667.089,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356540416,
+            "cpuSeconds": 0.875,
+            "wallSeconds": 3.125,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 6686.782,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357175296,
+            "cpuSeconds": 0.875,
+            "wallSeconds": 3.062,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 15953.801,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357847040,
+            "cpuSeconds": 0.797,
+            "wallSeconds": 3.297,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 9478.961,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357433344,
+            "cpuSeconds": 0.531,
+            "wallSeconds": 3.062,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 16373.59,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357437440,
+            "cpuSeconds": 0.969,
+            "wallSeconds": 3.328,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 12715.117,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356532224,
+            "cpuSeconds": 0.828,
+            "wallSeconds": 3.157,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 9532.56,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357818368,
+            "cpuSeconds": 0.594,
+            "wallSeconds": 3.031,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 3148.57,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357601280,
+            "cpuSeconds": 1.172,
+            "wallSeconds": 2.906,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 6646.223,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357552128,
+            "cpuSeconds": 0.734,
+            "wallSeconds": 3.062,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 12711.528,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357163008,
+            "cpuSeconds": 1.016,
+            "wallSeconds": 3.141,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        }
+      ],
+      "serviceRssBytes": 396918784,
+      "threadCount": 26,
+      "childCountAfterBatch": 0,
+      "cancelState": "cancelled",
+      "cancelFiles": {},
+      "durationSeconds": 17.016,
+      "passed": true
+    },
+    {
+      "index": 8,
+      "elapsedSeconds": 574.656,
+      "clients": [
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 14361.873,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357052416,
+            "cpuSeconds": 1.094,
+            "wallSeconds": 2.797,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 11228.94,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357277696,
+            "cpuSeconds": 0.875,
+            "wallSeconds": 2.938,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 5610.962,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357380096,
+            "cpuSeconds": 0.969,
+            "wallSeconds": 2.641,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 11209.92,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357171200,
+            "cpuSeconds": 0.938,
+            "wallSeconds": 2.86,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 8438.266,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357212160,
+            "cpuSeconds": 1.016,
+            "wallSeconds": 2.641,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 14421.653,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357179392,
+            "cpuSeconds": 1.031,
+            "wallSeconds": 2.797,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 3064.697,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357486592,
+            "cpuSeconds": 0.844,
+            "wallSeconds": 2.829,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 8660.025,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357314560,
+            "cpuSeconds": 0.969,
+            "wallSeconds": 2.688,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 5660.306,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357257216,
+            "cpuSeconds": 0.984,
+            "wallSeconds": 2.672,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 3057.043,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356741120,
+            "cpuSeconds": 1.016,
+            "wallSeconds": 2.766,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        }
+      ],
+      "serviceRssBytes": 398295040,
+      "threadCount": 26,
+      "childCountAfterBatch": 0,
+      "cancelState": "cancelled",
+      "cancelFiles": {},
+      "durationSeconds": 15.016,
+      "passed": true
+    },
+    {
+      "index": 9,
+      "elapsedSeconds": 652.656,
+      "clients": [
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 7073.786,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357126144,
+            "cpuSeconds": 0.672,
+            "wallSeconds": 3.25,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 10777.284,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357740544,
+            "cpuSeconds": 1.062,
+            "wallSeconds": 3.281,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 13881.515,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356540416,
+            "cpuSeconds": 0.688,
+            "wallSeconds": 3.312,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 7544.442,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357113856,
+            "cpuSeconds": 0.766,
+            "wallSeconds": 3.328,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 13945.752,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357052416,
+            "cpuSeconds": 0.812,
+            "wallSeconds": 3.172,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 10743.742,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 358125568,
+            "cpuSeconds": 0.969,
+            "wallSeconds": 3.297,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 4102.49,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357666816,
+            "cpuSeconds": 1.328,
+            "wallSeconds": 3.5,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 17293.791,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356921344,
+            "cpuSeconds": 0.531,
+            "wallSeconds": 3.407,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 3808.451,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357785600,
+            "cpuSeconds": 1.0,
+            "wallSeconds": 3.562,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 17092.791,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357060608,
+            "cpuSeconds": 0.516,
+            "wallSeconds": 3.265,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        }
+      ],
+      "serviceRssBytes": 401031168,
+      "threadCount": 27,
+      "childCountAfterBatch": 0,
+      "cancelState": "cancelled",
+      "cancelFiles": {},
+      "durationSeconds": 17.984,
+      "passed": true
+    },
+    {
+      "index": 10,
+      "elapsedSeconds": 733.14,
+      "clients": [
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 4034.912,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357199872,
+            "cpuSeconds": 0.469,
+            "wallSeconds": 3.781,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 19752.902,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356933632,
+            "cpuSeconds": 1.188,
+            "wallSeconds": 3.922,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 15568.471,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357396480,
+            "cpuSeconds": 0.75,
+            "wallSeconds": 3.719,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 8085.962,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357138432,
+            "cpuSeconds": 1.078,
+            "wallSeconds": 3.937,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 12105.585,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357097472,
+            "cpuSeconds": 0.656,
+            "wallSeconds": 3.688,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 8361.39,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 358711296,
+            "cpuSeconds": 1.234,
+            "wallSeconds": 3.765,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 19322.788,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357666816,
+            "cpuSeconds": 1.156,
+            "wallSeconds": 3.797,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 4160.835,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357830656,
+            "cpuSeconds": 0.594,
+            "wallSeconds": 3.86,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 12233.614,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 358051840,
+            "cpuSeconds": 1.219,
+            "wallSeconds": 3.703,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 15582.673,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357257216,
+            "cpuSeconds": 0.609,
+            "wallSeconds": 3.562,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        }
+      ],
+      "serviceRssBytes": 393891840,
+      "threadCount": 26,
+      "childCountAfterBatch": 0,
+      "cancelState": "cancelled",
+      "cancelFiles": {},
+      "durationSeconds": 20.484,
+      "passed": true
+    },
+    {
+      "index": 11,
+      "elapsedSeconds": 813.812,
+      "clients": [
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 4488.458,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357691392,
+            "cpuSeconds": 0.875,
+            "wallSeconds": 4.062,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 12725.254,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357552128,
+            "cpuSeconds": 0.812,
+            "wallSeconds": 4.125,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 19786.396,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356696064,
+            "cpuSeconds": 0.391,
+            "wallSeconds": 3.469,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 12276.962,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357531648,
+            "cpuSeconds": 0.859,
+            "wallSeconds": 4.063,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 8299.777,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356937728,
+            "cpuSeconds": 0.906,
+            "wallSeconds": 3.906,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 8209.163,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357707776,
+            "cpuSeconds": 0.938,
+            "wallSeconds": 3.781,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 19931.444,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357236736,
+            "cpuSeconds": 0.484,
+            "wallSeconds": 3.438,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 16689.087,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357670912,
+            "cpuSeconds": 0.938,
+            "wallSeconds": 4.063,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 16504.269,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357154816,
+            "cpuSeconds": 0.875,
+            "wallSeconds": 3.859,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 4408.845,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357560320,
+            "cpuSeconds": 0.922,
+            "wallSeconds": 4.031,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        }
+      ],
+      "serviceRssBytes": 395669504,
+      "threadCount": 24,
+      "childCountAfterBatch": 0,
+      "cancelState": "cancelled",
+      "cancelFiles": {},
+      "durationSeconds": 20.672,
+      "passed": true
+    },
+    {
+      "index": 12,
+      "elapsedSeconds": 892.781,
+      "clients": [
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 7330.582,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357343232,
+            "cpuSeconds": 1.016,
+            "wallSeconds": 3.39,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 3999.544,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357044224,
+            "cpuSeconds": 1.062,
+            "wallSeconds": 3.578,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 14645.951,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357699584,
+            "cpuSeconds": 0.875,
+            "wallSeconds": 3.672,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 10659.225,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357646336,
+            "cpuSeconds": 1.031,
+            "wallSeconds": 3.296,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 4220.749,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357212160,
+            "cpuSeconds": 0.859,
+            "wallSeconds": 3.609,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 14338.425,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356859904,
+            "cpuSeconds": 0.828,
+            "wallSeconds": 3.718,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 18200.18,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357625856,
+            "cpuSeconds": 0.984,
+            "wallSeconds": 3.859,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 10583.456,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357183488,
+            "cpuSeconds": 0.922,
+            "wallSeconds": 3.282,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 7463.722,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357224448,
+            "cpuSeconds": 1.031,
+            "wallSeconds": 3.297,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 18082.75,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357261312,
+            "cpuSeconds": 0.891,
+            "wallSeconds": 3.703,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        }
+      ],
+      "serviceRssBytes": 396378112,
+      "threadCount": 26,
+      "childCountAfterBatch": 0,
+      "cancelState": "cancelled",
+      "cancelFiles": {},
+      "durationSeconds": 18.938,
+      "passed": true
+    },
+    {
+      "index": 13,
+      "elapsedSeconds": 973.14,
+      "clients": [
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 12297.13,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357400576,
+            "cpuSeconds": 0.781,
+            "wallSeconds": 3.906,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 4416.8,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357634048,
+            "cpuSeconds": 0.922,
+            "wallSeconds": 3.875,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 19519.37,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357408768,
+            "cpuSeconds": 0.922,
+            "wallSeconds": 3.844,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 16031.541,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357105664,
+            "cpuSeconds": 0.969,
+            "wallSeconds": 3.609,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 4345.965,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 358281216,
+            "cpuSeconds": 0.734,
+            "wallSeconds": 3.937,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 15970.343,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357564416,
+            "cpuSeconds": 0.766,
+            "wallSeconds": 3.75,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 11851.373,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357691392,
+            "cpuSeconds": 0.703,
+            "wallSeconds": 3.844,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 19560.622,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357314560,
+            "cpuSeconds": 0.828,
+            "wallSeconds": 3.782,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 8018.275,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357249024,
+            "cpuSeconds": 0.516,
+            "wallSeconds": 3.782,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 8177.073,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357916672,
+            "cpuSeconds": 0.375,
+            "wallSeconds": 3.719,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        }
+      ],
+      "serviceRssBytes": 390782976,
+      "threadCount": 26,
+      "childCountAfterBatch": 0,
+      "cancelState": "cancelled",
+      "cancelFiles": {},
+      "durationSeconds": 20.344,
+      "passed": true
+    },
+    {
+      "index": 14,
+      "elapsedSeconds": 1050.203,
+      "clients": [
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 10117.993,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356655104,
+            "cpuSeconds": 0.828,
+            "wallSeconds": 3.234,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 16287.03,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357167104,
+            "cpuSeconds": 0.734,
+            "wallSeconds": 3.313,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 16366.331,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356765696,
+            "cpuSeconds": 0.797,
+            "wallSeconds": 3.14,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 12894.115,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357261312,
+            "cpuSeconds": 0.719,
+            "wallSeconds": 3.094,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 12887.495,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357163008,
+            "cpuSeconds": 0.812,
+            "wallSeconds": 3.141,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 3493.907,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356917248,
+            "cpuSeconds": 1.031,
+            "wallSeconds": 3.109,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 3473.792,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357068800,
+            "cpuSeconds": 1.062,
+            "wallSeconds": 3.156,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 6613.213,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357101568,
+            "cpuSeconds": 1.031,
+            "wallSeconds": 3.187,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 9887.752,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356556800,
+            "cpuSeconds": 1.031,
+            "wallSeconds": 3.078,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 6934.333,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356995072,
+            "cpuSeconds": 0.922,
+            "wallSeconds": 3.141,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        }
+      ],
+      "serviceRssBytes": 391970816,
+      "threadCount": 24,
+      "childCountAfterBatch": 0,
+      "cancelState": "cancelled",
+      "cancelFiles": {},
+      "durationSeconds": 17.047,
+      "passed": true
+    },
+    {
+      "index": 15,
+      "elapsedSeconds": 1130.953,
+      "clients": [
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 4415.784,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 358457344,
+            "cpuSeconds": 1.281,
+            "wallSeconds": 4.078,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 19921.568,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357797888,
+            "cpuSeconds": 0.719,
+            "wallSeconds": 4.046,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 15794.48,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357531648,
+            "cpuSeconds": 0.5,
+            "wallSeconds": 3.672,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 19848.205,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356896768,
+            "cpuSeconds": 0.641,
+            "wallSeconds": 3.875,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 8198.44,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356839424,
+            "cpuSeconds": 0.344,
+            "wallSeconds": 3.875,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 4481.427,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357363712,
+            "cpuSeconds": 1.109,
+            "wallSeconds": 4.047,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 8223.286,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357814272,
+            "cpuSeconds": 0.438,
+            "wallSeconds": 3.797,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 12240.563,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356921344,
+            "cpuSeconds": 0.312,
+            "wallSeconds": 3.719,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 11786.918,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357957632,
+            "cpuSeconds": 0.281,
+            "wallSeconds": 3.484,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 15859.135,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357183488,
+            "cpuSeconds": 0.188,
+            "wallSeconds": 3.859,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        }
+      ],
+      "serviceRssBytes": 394706944,
+      "threadCount": 25,
+      "childCountAfterBatch": 0,
+      "cancelState": "cancelled",
+      "cancelFiles": {},
+      "durationSeconds": 20.75,
+      "passed": true
+    },
+    {
+      "index": 16,
+      "elapsedSeconds": 1211.265,
+      "clients": [
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 8134.047,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 359112704,
+            "cpuSeconds": 0.625,
+            "wallSeconds": 3.781,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 12269.693,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357482496,
+            "cpuSeconds": 0.469,
+            "wallSeconds": 3.828,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 19589.803,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357478400,
+            "cpuSeconds": 0.953,
+            "wallSeconds": 3.75,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 8056.245,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356864000,
+            "cpuSeconds": 0.391,
+            "wallSeconds": 3.766,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 15531.912,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357052416,
+            "cpuSeconds": 0.484,
+            "wallSeconds": 3.5,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 4245.448,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356986880,
+            "cpuSeconds": 0.781,
+            "wallSeconds": 3.86,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 15510.655,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356827136,
+            "cpuSeconds": 0.719,
+            "wallSeconds": 3.656,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 11774.254,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357163008,
+            "cpuSeconds": 0.562,
+            "wallSeconds": 3.844,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 19608.202,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357392384,
+            "cpuSeconds": 0.969,
+            "wallSeconds": 3.672,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 4521.663,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356859904,
+            "cpuSeconds": 0.75,
+            "wallSeconds": 3.907,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        }
+      ],
+      "serviceRssBytes": 395571200,
+      "threadCount": 24,
+      "childCountAfterBatch": 0,
+      "cancelState": "cancelled",
+      "cancelFiles": {},
+      "durationSeconds": 20.297,
+      "passed": true
+    },
+    {
+      "index": 17,
+      "elapsedSeconds": 1288.562,
+      "clients": [
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 16636.306,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357502976,
+            "cpuSeconds": 0.734,
+            "wallSeconds": 3.235,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 6753.212,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356765696,
+            "cpuSeconds": 1.234,
+            "wallSeconds": 2.89,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 10070.359,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357449728,
+            "cpuSeconds": 1.266,
+            "wallSeconds": 3.016,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 13103.815,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357355520,
+            "cpuSeconds": 0.906,
+            "wallSeconds": 3.172,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 16443.539,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356855808,
+            "cpuSeconds": 0.797,
+            "wallSeconds": 3.312,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 6829.206,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357343232,
+            "cpuSeconds": 1.062,
+            "wallSeconds": 3.063,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 3923.69,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357384192,
+            "cpuSeconds": 0.891,
+            "wallSeconds": 3.234,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 13370.916,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357298176,
+            "cpuSeconds": 0.812,
+            "wallSeconds": 3.266,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 3565.734,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357269504,
+            "cpuSeconds": 1.125,
+            "wallSeconds": 3.172,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 9999.658,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357150720,
+            "cpuSeconds": 1.172,
+            "wallSeconds": 3.078,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        }
+      ],
+      "serviceRssBytes": 358625280,
+      "threadCount": 23,
+      "childCountAfterBatch": 0,
+      "cancelState": "cancelled",
+      "cancelFiles": {},
+      "durationSeconds": 17.281,
+      "passed": true
+    },
+    {
+      "index": 18,
+      "elapsedSeconds": 1368.734,
+      "clients": [
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 8122.676,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357814272,
+            "cpuSeconds": 0.625,
+            "wallSeconds": 3.609,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 18994.487,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357629952,
+            "cpuSeconds": 0.547,
+            "wallSeconds": 3.594,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 7666.012,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357388288,
+            "cpuSeconds": 0.672,
+            "wallSeconds": 3.625,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 4171.858,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357580800,
+            "cpuSeconds": 0.703,
+            "wallSeconds": 3.797,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 11860.849,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357322752,
+            "cpuSeconds": 1.094,
+            "wallSeconds": 3.765,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 11790.838,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357490688,
+            "cpuSeconds": 0.922,
+            "wallSeconds": 3.906,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 19410.807,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356937728,
+            "cpuSeconds": 0.406,
+            "wallSeconds": 3.719,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 15720.395,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357793792,
+            "cpuSeconds": 0.406,
+            "wallSeconds": 3.594,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 4107.018,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356962304,
+            "cpuSeconds": 0.922,
+            "wallSeconds": 3.86,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 15272.395,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357003264,
+            "cpuSeconds": 0.656,
+            "wallSeconds": 3.578,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        }
+      ],
+      "serviceRssBytes": 359075840,
+      "threadCount": 24,
+      "childCountAfterBatch": 0,
+      "cancelState": "cancelled",
+      "cancelFiles": {},
+      "durationSeconds": 20.156,
+      "passed": true
+    },
+    {
+      "index": 19,
+      "elapsedSeconds": 1447.047,
+      "clients": [
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 17350.154,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357785600,
+            "cpuSeconds": 0.734,
+            "wallSeconds": 3.203,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 13955.293,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357576704,
+            "cpuSeconds": 0.5,
+            "wallSeconds": 3.688,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 10440.916,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356614144,
+            "cpuSeconds": 0.625,
+            "wallSeconds": 3.453,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 10450.86,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357535744,
+            "cpuSeconds": 0.516,
+            "wallSeconds": 3.625,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 17645.938,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357486592,
+            "cpuSeconds": 0.641,
+            "wallSeconds": 3.328,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 3683.886,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356802560,
+            "cpuSeconds": 1.078,
+            "wallSeconds": 3.313,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 3763.637,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357482496,
+            "cpuSeconds": 1.172,
+            "wallSeconds": 3.266,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 6866.296,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357560320,
+            "cpuSeconds": 0.922,
+            "wallSeconds": 3.25,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 14512.832,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357928960,
+            "cpuSeconds": 0.562,
+            "wallSeconds": 3.484,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 6941.056,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356941824,
+            "cpuSeconds": 0.859,
+            "wallSeconds": 3.11,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        }
+      ],
+      "serviceRssBytes": 361275392,
+      "threadCount": 23,
+      "childCountAfterBatch": 0,
+      "cancelState": "cancelled",
+      "cancelFiles": {},
+      "durationSeconds": 18.297,
+      "passed": true
+    },
+    {
+      "index": 20,
+      "elapsedSeconds": 1530.265,
+      "clients": [
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 17778.381,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 358105088,
+            "cpuSeconds": 0.5,
+            "wallSeconds": 4.313,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 22601.307,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357765120,
+            "cpuSeconds": 0.859,
+            "wallSeconds": 4.344,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 13410.63,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356904960,
+            "cpuSeconds": 0.688,
+            "wallSeconds": 4.11,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 13759.871,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357961728,
+            "cpuSeconds": 0.438,
+            "wallSeconds": 4.218,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 22555.883,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357310464,
+            "cpuSeconds": 0.891,
+            "wallSeconds": 4.406,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 18260.893,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357720064,
+            "cpuSeconds": 0.562,
+            "wallSeconds": 4.469,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 9258.111,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357724160,
+            "cpuSeconds": 0.594,
+            "wallSeconds": 4.328,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 5150.304,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357384192,
+            "cpuSeconds": 0.531,
+            "wallSeconds": 4.359,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 9401.906,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357912576,
+            "cpuSeconds": 0.484,
+            "wallSeconds": 4.36,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 5184.025,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357289984,
+            "cpuSeconds": 0.547,
+            "wallSeconds": 4.375,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        }
+      ],
+      "serviceRssBytes": 351559680,
+      "threadCount": 26,
+      "childCountAfterBatch": 0,
+      "cancelState": "cancelled",
+      "cancelFiles": {},
+      "durationSeconds": 23.219,
+      "passed": true
+    },
+    {
+      "index": 21,
+      "elapsedSeconds": 1611.469,
+      "clients": [
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 8867.858,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356782080,
+            "cpuSeconds": 0.688,
+            "wallSeconds": 3.656,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 12935.381,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357814272,
+            "cpuSeconds": 1.5,
+            "wallSeconds": 3.781,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 16622.344,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357052416,
+            "cpuSeconds": 0.656,
+            "wallSeconds": 3.734,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 12693.152,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357212160,
+            "cpuSeconds": 1.109,
+            "wallSeconds": 3.75,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 20104.819,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357314560,
+            "cpuSeconds": 0.562,
+            "wallSeconds": 3.672,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 16519.055,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 356753408,
+            "cpuSeconds": 0.781,
+            "wallSeconds": 3.781,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 1,
+          "elapsedMs": 20083.757,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357191680,
+            "cpuSeconds": 0.609,
+            "wallSeconds": 3.672,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 5213.824,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357433344,
+            "cpuSeconds": 0.969,
+            "wallSeconds": 4.094,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 8874.937,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357113856,
+            "cpuSeconds": 0.719,
+            "wallSeconds": 3.437,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        },
+        {
+          "status": "succeeded",
+          "queueRejections": 0,
+          "elapsedMs": 5545.54,
+          "valid": true,
+          "solidCount": 1,
+          "resources": {
+            "peakRssBytes": 357281792,
+            "cpuSeconds": 1.156,
+            "wallSeconds": 4.0,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "diagnostics": []
+        }
+      ],
+      "serviceRssBytes": 345513984,
+      "threadCount": 24,
+      "childCountAfterBatch": 0,
+      "cancelState": "cancelled",
+      "cancelFiles": {},
+      "durationSeconds": 20.844,
+      "passed": true
+    }
+  ],
+  "restartCount": 1,
+  "notes": "Fresh worker per job; watchdog limits; dedicated service/data; bounded queue retries",
+  "elapsedHours": 0.46493,
+  "errorType": "URLError",
+  "summary": {
+    "batches": 21,
+    "passedBatches": 21,
+    "p50Ms": 11209.92,
+    "p95Ms": 19848.205,
+    "remainingChildCount": 0,
+    "durationSatisfied": false
+  }
+}

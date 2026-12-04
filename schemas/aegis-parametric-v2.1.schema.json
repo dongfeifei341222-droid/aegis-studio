@@ -1,0 +1,1257 @@
+{
+  "$defs": {
+    "ArcEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "construction": {
+          "default": false,
+          "title": "Construction",
+          "type": "boolean"
+        },
+        "kind": {
+          "const": "arc",
+          "title": "Kind",
+          "type": "string"
+        },
+        "geometry": {
+          "$ref": "#/$defs/ArcGeometry"
+        }
+      },
+      "required": [
+        "kind",
+        "geometry",
+        "id"
+      ],
+      "title": "ArcEntity",
+      "type": "object"
+    },
+    "ArcGeometry": {
+      "additionalProperties": false,
+      "properties": {
+        "center": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "pattern": "^\\$[A-Za-z][A-Za-z0-9_\\-]{0,63}$",
+                "type": "string"
+              }
+            ]
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Center",
+          "type": "array"
+        },
+        "radius": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^\\$[A-Za-z][A-Za-z0-9_\\-]{0,63}$",
+              "type": "string"
+            }
+          ],
+          "title": "Radius"
+        },
+        "startAngle": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^\\$[A-Za-z][A-Za-z0-9_\\-]{0,63}$",
+              "type": "string"
+            }
+          ],
+          "title": "Startangle"
+        },
+        "endAngle": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^\\$[A-Za-z][A-Za-z0-9_\\-]{0,63}$",
+              "type": "string"
+            }
+          ],
+          "title": "Endangle"
+        }
+      },
+      "required": [
+        "center",
+        "radius",
+        "startAngle",
+        "endAngle"
+      ],
+      "title": "ArcGeometry",
+      "type": "object"
+    },
+    "CircleEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "construction": {
+          "default": false,
+          "title": "Construction",
+          "type": "boolean"
+        },
+        "kind": {
+          "const": "circle",
+          "title": "Kind",
+          "type": "string"
+        },
+        "geometry": {
+          "$ref": "#/$defs/CircleGeometry"
+        }
+      },
+      "required": [
+        "kind",
+        "geometry",
+        "id"
+      ],
+      "title": "CircleEntity",
+      "type": "object"
+    },
+    "CircleGeometry": {
+      "additionalProperties": false,
+      "properties": {
+        "center": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "pattern": "^\\$[A-Za-z][A-Za-z0-9_\\-]{0,63}$",
+                "type": "string"
+              }
+            ]
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Center",
+          "type": "array"
+        },
+        "radius": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^\\$[A-Za-z][A-Za-z0-9_\\-]{0,63}$",
+              "type": "string"
+            }
+          ],
+          "title": "Radius"
+        }
+      },
+      "required": [
+        "center",
+        "radius"
+      ],
+      "title": "CircleGeometry",
+      "type": "object"
+    },
+    "EditCommand": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "set_parameter",
+            "set_expression",
+            "rename_feature",
+            "update_feature",
+            "add_feature",
+            "delete_feature",
+            "copy_feature",
+            "move_feature",
+            "set_suppressed",
+            "set_output",
+            "put_sketch",
+            "delete_sketch",
+            "put_reference",
+            "delete_reference"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "targetId": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Targetid"
+        },
+        "parameter": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z][A-Za-z0-9_\\-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parameter"
+        },
+        "value": {
+          "default": null,
+          "title": "Value"
+        },
+        "feature": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ParametricFeature"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sketch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Sketch"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reference": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Reference"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "afterId": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Afterid"
+        },
+        "createdId": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Createdid"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "EditCommand",
+      "type": "object"
+    },
+    "GeometrySignature": {
+      "additionalProperties": false,
+      "properties": {
+        "curve": {
+          "anyOf": [
+            {
+              "enum": [
+                "line",
+                "circle",
+                "arc",
+                "bspline"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Curve"
+        },
+        "surface": {
+          "anyOf": [
+            {
+              "enum": [
+                "plane",
+                "cylinder",
+                "cone",
+                "sphere",
+                "torus",
+                "bspline"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Surface"
+        },
+        "lengthMm": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lengthmm"
+        },
+        "radiusMm": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Radiusmm"
+        },
+        "areaMm2": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Areamm2"
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Direction"
+        },
+        "midpointMm": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "maxItems": 3,
+              "minItems": 3,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Midpointmm"
+        },
+        "adjacentFaces": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Adjacentfaces",
+          "type": "array"
+        }
+      },
+      "title": "GeometrySignature",
+      "type": "object"
+    },
+    "LineEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "construction": {
+          "default": false,
+          "title": "Construction",
+          "type": "boolean"
+        },
+        "kind": {
+          "const": "line",
+          "title": "Kind",
+          "type": "string"
+        },
+        "geometry": {
+          "$ref": "#/$defs/LineGeometry"
+        }
+      },
+      "required": [
+        "kind",
+        "geometry",
+        "id"
+      ],
+      "title": "LineEntity",
+      "type": "object"
+    },
+    "LineGeometry": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "pattern": "^\\$[A-Za-z][A-Za-z0-9_\\-]{0,63}$",
+                "type": "string"
+              }
+            ]
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Start",
+          "type": "array"
+        },
+        "end": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "pattern": "^\\$[A-Za-z][A-Za-z0-9_\\-]{0,63}$",
+                "type": "string"
+              }
+            ]
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "End",
+          "type": "array"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "LineGeometry",
+      "type": "object"
+    },
+    "Lineage": {
+      "additionalProperties": false,
+      "properties": {
+        "featureId": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Featureid",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "generated",
+            "modified",
+            "deleted"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "featureId",
+        "kind"
+      ],
+      "title": "Lineage",
+      "type": "object"
+    },
+    "ParametricFeature": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9_.]*$",
+          "title": "Type",
+          "type": "string"
+        },
+        "name": {
+          "default": "特征",
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": true,
+          "maxProperties": 64,
+          "title": "Params",
+          "type": "object"
+        },
+        "inputFeatureIds": {
+          "items": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Inputfeatureids",
+          "type": "array"
+        },
+        "inputSketchIds": {
+          "items": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Inputsketchids",
+          "type": "array"
+        },
+        "inputReferenceIds": {
+          "items": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Inputreferenceids",
+          "type": "array"
+        },
+        "suppressed": {
+          "default": false,
+          "title": "Suppressed",
+          "type": "boolean"
+        },
+        "copiedFrom": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Copiedfrom"
+        },
+        "legacyNodeId": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "pattern": "^[A-Za-z][A-Za-z0-9_\\-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Legacynodeid"
+        }
+      },
+      "required": [
+        "type",
+        "id"
+      ],
+      "title": "ParametricFeature",
+      "type": "object"
+    },
+    "PlaneSupport": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "plane",
+          "default": "plane",
+          "title": "Kind",
+          "type": "string"
+        },
+        "plane": {
+          "default": "XY",
+          "enum": [
+            "XY",
+            "XZ",
+            "YZ"
+          ],
+          "title": "Plane",
+          "type": "string"
+        },
+        "offset": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^\\$[A-Za-z][A-Za-z0-9_\\-]{0,63}$",
+              "type": "string"
+            }
+          ],
+          "default": 0.0,
+          "title": "Offset"
+        }
+      },
+      "title": "PlaneSupport",
+      "type": "object"
+    },
+    "PointEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "construction": {
+          "default": false,
+          "title": "Construction",
+          "type": "boolean"
+        },
+        "kind": {
+          "const": "point",
+          "title": "Kind",
+          "type": "string"
+        },
+        "geometry": {
+          "$ref": "#/$defs/PointGeometry"
+        }
+      },
+      "required": [
+        "kind",
+        "geometry",
+        "id"
+      ],
+      "title": "PointEntity",
+      "type": "object"
+    },
+    "PointGeometry": {
+      "additionalProperties": false,
+      "properties": {
+        "point": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "pattern": "^\\$[A-Za-z][A-Za-z0-9_\\-]{0,63}$",
+                "type": "string"
+              }
+            ]
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "title": "Point",
+          "type": "array"
+        }
+      },
+      "required": [
+        "point"
+      ],
+      "title": "PointGeometry",
+      "type": "object"
+    },
+    "Reference": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "ownerFeatureId": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Ownerfeatureid",
+          "type": "string"
+        },
+        "sourceFeatureId": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Sourcefeatureid",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "face",
+            "edge",
+            "vertex"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "persistentKey": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Persistentkey"
+        },
+        "geometrySignature": {
+          "$ref": "#/$defs/GeometrySignature"
+        },
+        "lineage": {
+          "items": {
+            "$ref": "#/$defs/Lineage"
+          },
+          "maxItems": 128,
+          "title": "Lineage",
+          "type": "array"
+        },
+        "resolution": {
+          "$ref": "#/$defs/ReferenceResolution"
+        }
+      },
+      "required": [
+        "ownerFeatureId",
+        "sourceFeatureId",
+        "kind",
+        "id"
+      ],
+      "title": "Reference",
+      "type": "object"
+    },
+    "ReferenceResolution": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "default": "unresolved",
+          "enum": [
+            "unresolved",
+            "resolved",
+            "lost",
+            "ambiguous",
+            "blocked"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "confidence": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "title": "ReferenceResolution",
+      "type": "object"
+    },
+    "ReferenceSupport": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "reference",
+          "title": "Kind",
+          "type": "string"
+        },
+        "referenceId": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Referenceid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "referenceId"
+      ],
+      "title": "ReferenceSupport",
+      "type": "object"
+    },
+    "Sketch": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "default": "草图",
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "units": {
+          "const": "mm",
+          "title": "Units",
+          "type": "string"
+        },
+        "support": {
+          "discriminator": {
+            "mapping": {
+              "plane": "#/$defs/PlaneSupport",
+              "reference": "#/$defs/ReferenceSupport"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/PlaneSupport"
+            },
+            {
+              "$ref": "#/$defs/ReferenceSupport"
+            }
+          ],
+          "title": "Support"
+        },
+        "entities": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "arc": "#/$defs/ArcEntity",
+                "circle": "#/$defs/CircleEntity",
+                "line": "#/$defs/LineEntity",
+                "point": "#/$defs/PointEntity"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/LineEntity"
+              },
+              {
+                "$ref": "#/$defs/CircleEntity"
+              },
+              {
+                "$ref": "#/$defs/ArcEntity"
+              },
+              {
+                "$ref": "#/$defs/PointEntity"
+              }
+            ]
+          },
+          "maxItems": 512,
+          "title": "Entities",
+          "type": "array"
+        },
+        "constraints": {
+          "items": {
+            "$ref": "#/$defs/SketchConstraint"
+          },
+          "maxItems": 1024,
+          "title": "Constraints",
+          "type": "array"
+        },
+        "solver": {
+          "$ref": "#/$defs/SolverState"
+        }
+      },
+      "required": [
+        "units",
+        "id"
+      ],
+      "title": "Sketch",
+      "type": "object"
+    },
+    "SketchConstraint": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "coincident",
+            "horizontal",
+            "vertical",
+            "parallel",
+            "perpendicular",
+            "tangent",
+            "equal",
+            "distance",
+            "horizontalDistance",
+            "verticalDistance",
+            "radius",
+            "diameter",
+            "angle",
+            "symmetry",
+            "pointOnObject",
+            "fix"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "entities": {
+          "items": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "type": "string"
+          },
+          "maxItems": 4,
+          "minItems": 1,
+          "title": "Entities",
+          "type": "array"
+        },
+        "subElements": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 4,
+          "title": "Subelements",
+          "type": "array"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "pattern": "^\\$[A-Za-z][A-Za-z0-9_\\-]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "kind",
+        "entities",
+        "id"
+      ],
+      "title": "SketchConstraint",
+      "type": "object"
+    },
+    "SolverState": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "default": "not_solved",
+          "enum": [
+            "not_solved",
+            "solved",
+            "under_constrained",
+            "over_constrained",
+            "inconsistent",
+            "failed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "degreesOfFreedom": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Degreesoffreedom"
+        },
+        "residual": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Residual"
+        },
+        "iterations": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Iterations",
+          "type": "integer"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        },
+        "failedConstraintIds": {
+          "items": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "type": "string"
+          },
+          "maxItems": 128,
+          "title": "Failedconstraintids",
+          "type": "array"
+        },
+        "redundantConstraintIds": {
+          "items": {
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+            "type": "string"
+          },
+          "maxItems": 128,
+          "title": "Redundantconstraintids",
+          "type": "array"
+        }
+      },
+      "title": "SolverState",
+      "type": "object"
+    },
+    "TransactionMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "event": {
+          "enum": [
+            "commit",
+            "undo",
+            "redo"
+          ],
+          "title": "Event",
+          "type": "string"
+        },
+        "baseRevision": {
+          "minimum": 0,
+          "title": "Baserevision",
+          "type": "integer"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "beforeHash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Beforehash",
+          "type": "string"
+        },
+        "afterHash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Afterhash",
+          "type": "string"
+        },
+        "commands": {
+          "items": {
+            "$ref": "#/$defs/EditCommand"
+          },
+          "maxItems": 256,
+          "title": "Commands",
+          "type": "array"
+        },
+        "targetTransactionId": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Targettransactionid"
+        }
+      },
+      "required": [
+        "event",
+        "baseRevision",
+        "revision",
+        "beforeHash",
+        "afterHash",
+        "id"
+      ],
+      "title": "TransactionMetadata",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "2.1",
+      "default": "2.1",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "documentId": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Documentid",
+      "type": "string"
+    },
+    "name": {
+      "default": "参数化零件",
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "units": {
+      "const": "mm",
+      "title": "Units",
+      "type": "string"
+    },
+    "coordinateSystem": {
+      "const": "RH_Z_UP",
+      "default": "RH_Z_UP",
+      "title": "Coordinatesystem",
+      "type": "string"
+    },
+    "tolerance": {
+      "default": 0.01,
+      "maximum": 1,
+      "minimum": 0.001,
+      "title": "Tolerance",
+      "type": "number"
+    },
+    "revision": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "parameters": {
+      "maxProperties": 128,
+      "patternProperties": {
+        "^[A-Za-z][A-Za-z0-9_\\-]{0,63}$": {
+          "type": "number"
+        }
+      },
+      "title": "Parameters",
+      "type": "object"
+    },
+    "parameterExpressions": {
+      "maxProperties": 64,
+      "patternProperties": {
+        "^[A-Za-z][A-Za-z0-9_\\-]{0,63}$": {}
+      },
+      "title": "Parameterexpressions",
+      "type": "object"
+    },
+    "readOnlyParameters": {
+      "items": {
+        "pattern": "^[A-Za-z][A-Za-z0-9_\\-]{0,63}$",
+        "type": "string"
+      },
+      "maxItems": 128,
+      "title": "Readonlyparameters",
+      "type": "array"
+    },
+    "sketches": {
+      "items": {
+        "$ref": "#/$defs/Sketch"
+      },
+      "maxItems": 64,
+      "title": "Sketches",
+      "type": "array"
+    },
+    "features": {
+      "items": {
+        "$ref": "#/$defs/ParametricFeature"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "title": "Features",
+      "type": "array"
+    },
+    "references": {
+      "items": {
+        "$ref": "#/$defs/Reference"
+      },
+      "maxItems": 512,
+      "title": "References",
+      "type": "array"
+    },
+    "history": {
+      "items": {
+        "$ref": "#/$defs/TransactionMetadata"
+      },
+      "maxItems": 256,
+      "title": "History",
+      "type": "array"
+    },
+    "retiredIds": {
+      "items": {
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+        "type": "string"
+      },
+      "maxItems": 8192,
+      "title": "Retiredids",
+      "type": "array"
+    },
+    "outputFeatureId": {
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "title": "Outputfeatureid",
+      "type": "string"
+    }
+  },
+  "required": [
+    "units",
+    "features",
+    "outputFeatureId",
+    "documentId"
+  ],
+  "title": "DesignDocument",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.local/schemas/aegis-parametric-v2.1.schema.json",
+  "description": "A-stage structural schema. Registered feature parameters, graph, duplicate IDs, finite numbers and expression ASTs also require validate_document before OCCT."
+}

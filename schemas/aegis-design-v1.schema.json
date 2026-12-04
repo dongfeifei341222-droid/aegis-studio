@@ -1,0 +1,720 @@
+{
+  "$defs": {
+    "Feature": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "op": {
+          "enum": [
+            "create_sketch",
+            "extrude",
+            "extrude_wall",
+            "rib",
+            "fillet",
+            "hole_wizard",
+            "revolve",
+            "flange",
+            "keyway",
+            "shell",
+            "boss",
+            "create_box"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "parentIds": {
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Parentids",
+          "type": "array"
+        },
+        "parameters": {
+          "additionalProperties": true,
+          "title": "Parameters",
+          "type": "object"
+        },
+        "references": {
+          "items": {
+            "$ref": "#/$defs/Reference"
+          },
+          "maxItems": 64,
+          "title": "References",
+          "type": "array"
+        },
+        "state": {
+          "default": "active",
+          "enum": [
+            "active",
+            "suppressed"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "op"
+      ],
+      "title": "Feature",
+      "type": "object",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "create_sketch"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "depth": {},
+                  "height": {},
+                  "plane": {},
+                  "profile": {},
+                  "width": {}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "extrude"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "distance": {}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "extrude_wall"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "thickness": {},
+                  "wallHeight": {}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "rib"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "count": {},
+                  "thickness": {}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "fillet"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "radius": {}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "hole_wizard"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "count": {},
+                  "depth": {},
+                  "diameter": {},
+                  "pattern": {},
+                  "pitchDiameter": {},
+                  "spacingX": {},
+                  "spacingY": {}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "revolve"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "axis": {},
+                  "diameter": {},
+                  "length": {}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "flange"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "count": {},
+                  "diameter": {},
+                  "thickness": {}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "keyway"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "depth": {},
+                  "length": {},
+                  "width": {}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "shell"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "openFace": {},
+                  "thickness": {}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "boss"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "count": {},
+                  "diameter": {},
+                  "height": {},
+                  "holeDiameter": {}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "create_box"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "parameters": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "depth": {},
+                  "height": {},
+                  "width": {}
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Reference": {
+      "additionalProperties": false,
+      "properties": {
+        "featureId": {
+          "format": "uuid",
+          "title": "Featureid",
+          "type": "string"
+        },
+        "kind": {
+          "default": "feature",
+          "enum": [
+            "feature",
+            "face",
+            "edge",
+            "vertex",
+            "plane"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "selector": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selector"
+        }
+      },
+      "required": [
+        "featureId"
+      ],
+      "title": "Reference",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "documentId": {
+      "format": "uuid",
+      "title": "Documentid",
+      "type": "string"
+    },
+    "units": {
+      "const": "mm",
+      "default": "mm",
+      "title": "Units",
+      "type": "string"
+    },
+    "coordinateSystem": {
+      "const": "RH_Z_UP",
+      "default": "RH_Z_UP",
+      "title": "Coordinatesystem",
+      "type": "string"
+    },
+    "tolerance": {
+      "default": 0.01,
+      "exclusiveMinimum": 0,
+      "maximum": 0.1,
+      "title": "Tolerance",
+      "type": "number"
+    },
+    "template": {
+      "enum": [
+        "bracket",
+        "flange",
+        "gearbox",
+        "box"
+      ],
+      "title": "Template",
+      "type": "string"
+    },
+    "model": {
+      "additionalProperties": true,
+      "title": "Model",
+      "type": "object"
+    },
+    "features": {
+      "items": {
+        "$ref": "#/$defs/Feature"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "title": "Features",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "documentId",
+    "template",
+    "model",
+    "features"
+  ],
+  "title": "CadDocument",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.local/schemas/aegis-design-v1.schema.json",
+  "description": "Canonical template operation context. Cross-field geometry and dependency constraints are enforced by backend.schema.",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "template": {
+            "const": "bracket"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "model": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "width": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2000.0,
+                "default": 120.0
+              },
+              "depth": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2000.0,
+                "default": 80.0
+              },
+              "height": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2000.0,
+                "default": 8.0
+              },
+              "wallHeight": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2000.0,
+                "default": 90.0
+              },
+              "wallThickness": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2000.0,
+                "default": 8.0
+              },
+              "radius": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 1000.0,
+                "default": 6.0
+              },
+              "holeDiameter": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2000.0,
+                "default": 10.0
+              },
+              "holeCount": {
+                "type": "integer",
+                "minimum": 0.0,
+                "maximum": 16.0,
+                "default": 4,
+                "enum": [
+                  0,
+                  1,
+                  2,
+                  4
+                ]
+              },
+              "spacingX": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2000.0,
+                "default": 80.0
+              },
+              "spacingY": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2000.0,
+                "default": 40.0
+              },
+              "ribCount": {
+                "type": "integer",
+                "minimum": 0.0,
+                "maximum": 16.0,
+                "default": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "template": {
+            "const": "flange"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "model": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "shaftLength": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2000.0,
+                "default": 180.0
+              },
+              "shaftDiameter": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2000.0,
+                "default": 30.0
+              },
+              "flangeDiameter": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2000.0,
+                "default": 60.0
+              },
+              "flangeThickness": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2000.0,
+                "default": 12.0
+              },
+              "holeDiameter": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2000.0,
+                "default": 8.0
+              },
+              "holeCount": {
+                "type": "integer",
+                "minimum": 0.0,
+                "maximum": 16.0,
+                "default": 6
+              },
+              "pitchDiameter": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2000.0,
+                "default": 45.0
+              },
+              "keyWidth": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2000.0,
+                "default": 8.0
+              },
+              "keyDepth": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2000.0,
+                "default": 4.0
+              },
+              "keyLength": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2000.0,
+                "default": 50.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "template": {
+            "const": "gearbox"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "model": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "width": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2000.0,
+                "default": 160.0
+              },
+              "depth": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2000.0,
+                "default": 120.0
+              },
+              "height": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2000.0,
+                "default": 80.0
+              },
+              "wallThicknessBox": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2000.0,
+                "default": 6.0
+              },
+              "radius": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 1000.0,
+                "default": 3.0
+              },
+              "holeDiameter": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2000.0,
+                "default": 10.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "template": {
+            "const": "box"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "model": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "width": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2000.0,
+                "default": 120.0
+              },
+              "depth": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2000.0,
+                "default": 80.0
+              },
+              "height": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 2000.0,
+                "default": 40.0
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

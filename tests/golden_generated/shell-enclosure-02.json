@@ -1,0 +1,43 @@
+{
+  "id": "shell-enclosure-02",
+  "document": {
+    "schemaVersion": "2.0",
+    "documentId": "bda67e1c-51d7-4b9a-9be3-a58567f5e775",
+    "name": "generated open enclosure",
+    "units": "mm",
+    "coordinateSystem": "RH_Z_UP",
+    "tolerance": 0.01,
+    "parameters": {},
+    "features": [
+      {
+        "id": "outer",
+        "op": "box",
+        "label": "outer",
+        "params": {
+          "width": 80,
+          "depth": 60,
+          "height": 45
+        },
+        "inputs": [],
+        "suppressed": false
+      },
+      {
+        "id": "shell",
+        "op": "shell",
+        "label": "shell",
+        "params": {
+          "thickness": 4,
+          "openFace": "bottom"
+        },
+        "inputs": [
+          "outer"
+        ],
+        "suppressed": false
+      }
+    ],
+    "outputId": "shell"
+  },
+  "expected": {
+    "volumeMm3": 62496
+  }
+}

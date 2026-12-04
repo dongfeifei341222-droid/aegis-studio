@@ -1,0 +1,23 @@
+{
+  "id": "bracket-negative-width",
+  "request": {
+    "template": "bracket",
+    "model": {
+      "width": -1
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "kind": "schema",
+    "httpStatus": 422,
+    "status": "error",
+    "diagnosticCode": "PARAM_OUT_OF_RANGE",
+    "requireFeatureId": true,
+    "operation": "create_sketch",
+    "field": "model.width"
+  }
+}

@@ -1,0 +1,3843 @@
+{
+  "phase": "day01-05",
+  "environment": {
+    "python": "3.12.2 (tags/v3.12.2:6abddd9, Feb  6 2024, 21:26:36) [MSC v.1937 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "packages": {
+      "cadquery": "2.8.0",
+      "cadquery-ocp": "7.9.3.1.1",
+      "fastapi": "0.143.0",
+      "pydantic": "2.14.1",
+      "pytest": "9.1.1",
+      "pytest-cov": "7.1.0",
+      "httpx": "0.28.1",
+      "hypothesis": "6.169.0",
+      "psutil": "7.2.2"
+    }
+  },
+  "initialGoldenCount": 10,
+  "cases": [
+    {
+      "id": "bracket-default",
+      "repeat": 0,
+      "httpStatus": 200,
+      "wallMs": 232.24009992554784,
+      "errors": [],
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 144501.75835017866,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        },
+        "viewportBBoxMm": {
+          "x": 120.0,
+          "y": 98.0,
+          "z": 80.0
+        },
+        "units": "mm",
+        "areaMm2": 41491.83724821764,
+        "centerOfMassMm": {
+          "x": -25.97669505275574,
+          "y": 1.0668337445204571e-15,
+          "z": 25.401493782474816
+        },
+        "cadBoundsMm": {
+          "min": [
+            -60.0,
+            -40.0,
+            0.0
+          ],
+          "max": [
+            60.0,
+            40.0,
+            98.0
+          ]
+        },
+        "buildMs": 221.658,
+        "vertices": 1112,
+        "triangles": 1084,
+        "tolerance": 0.01,
+        "designHash": "42ceb0350e8ca4459e8b3abe439d2328038b82297a57ff062f34116a2ec240f0",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2
+      },
+      "status": "ok",
+      "diagnostics": [
+        {
+          "code": "TEMPLATE_STAGE_EXECUTION",
+          "severity": "info",
+          "featureId": null,
+          "operation": "build",
+          "field": null,
+          "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+          "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+        }
+      ],
+      "meshBBoxMm": {
+        "x": 120.0,
+        "y": 98.0,
+        "z": 80.0
+      },
+      "meshMetrics": {
+        "volumeMm3": 144505.64739737747,
+        "minimumTriangleAreaMm2": 0.011042272857655883,
+        "volumeRelativeError": 2.6913493947858725e-05
+      },
+      "stepRoundtrip": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 144501.75835017228,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        }
+      },
+      "materialProbes": [
+        {
+          "label": "base material",
+          "pointMm": [
+            59.0,
+            0,
+            4.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "upright material",
+          "pointMm": [
+            -56.0,
+            0,
+            53.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 1",
+          "pointMm": [
+            -40.0,
+            -20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 2",
+          "pointMm": [
+            40.0,
+            -20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 3",
+          "pointMm": [
+            -40.0,
+            20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 4",
+          "pointMm": [
+            40.0,
+            20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        }
+      ],
+      "stlParsed": {
+        "format": "binary-stl",
+        "triangleCount": 1084,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        },
+        "volumeMm3": 144505.64866212677,
+        "minimumTriangleAreaMm2": 0.011041992633181508,
+        "normalErrorCount": 0,
+        "verification": "stdlib binary triangle parser; not an independent CAD import test",
+        "volumeRelativeError": 2.6922246431655536e-05
+      },
+      "exports": {
+        "step": {
+          "httpStatus": 200,
+          "bytes": 81119,
+          "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+        },
+        "stl": {
+          "httpStatus": 200,
+          "bytes": 54284
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "bracket-large",
+      "repeat": 0,
+      "httpStatus": 200,
+      "wallMs": 238.35929995402694,
+      "errors": [],
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 460078.49322294584,
+        "bboxMm": {
+          "x": 180.0,
+          "y": 120.0,
+          "z": 132.0
+        },
+        "viewportBBoxMm": {
+          "x": 180.0,
+          "y": 132.0,
+          "z": 120.0
+        },
+        "units": "mm",
+        "areaMm2": 91090.75230772367,
+        "centerOfMassMm": {
+          "x": -36.246869725525734,
+          "y": -5.060672191452427e-16,
+          "z": 32.92828253990108
+        },
+        "cadBoundsMm": {
+          "min": [
+            -90.0,
+            -60.0,
+            0.0
+          ],
+          "max": [
+            90.0,
+            60.0,
+            132.0
+          ]
+        },
+        "buildMs": 230.105,
+        "vertices": 1146,
+        "triangles": 1112,
+        "tolerance": 0.01,
+        "designHash": "f5fac1520376c07261845fd7579abdca8beae93b5689a8f575bf34b965125d14",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2
+      },
+      "status": "ok",
+      "diagnostics": [
+        {
+          "code": "TEMPLATE_STAGE_EXECUTION",
+          "severity": "info",
+          "featureId": null,
+          "operation": "build",
+          "field": null,
+          "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+          "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+        }
+      ],
+      "meshBBoxMm": {
+        "x": 180.0,
+        "y": 132.0,
+        "z": 120.0
+      },
+      "meshMetrics": {
+        "volumeMm3": 460086.94319882384,
+        "minimumTriangleAreaMm2": 0.013632685118312476,
+        "volumeRelativeError": 1.8366378786381462e-05
+      },
+      "stepRoundtrip": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 460078.4932229461,
+        "bboxMm": {
+          "x": 180.0,
+          "y": 120.0,
+          "z": 132.0
+        }
+      },
+      "materialProbes": [
+        {
+          "label": "base material",
+          "pointMm": [
+            89.0,
+            0,
+            6.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "upright material",
+          "pointMm": [
+            -84.0,
+            0,
+            72.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 1",
+          "pointMm": [
+            -60.0,
+            -30.0,
+            6.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 2",
+          "pointMm": [
+            60.0,
+            -30.0,
+            6.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 3",
+          "pointMm": [
+            -60.0,
+            30.0,
+            6.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 4",
+          "pointMm": [
+            60.0,
+            30.0,
+            6.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        }
+      ],
+      "stlParsed": {
+        "format": "binary-stl",
+        "triangleCount": 1112,
+        "bboxMm": {
+          "x": 180.0,
+          "y": 120.0,
+          "z": 132.0
+        },
+        "volumeMm3": 460086.94493620837,
+        "minimumTriangleAreaMm2": 0.013632024703838397,
+        "normalErrorCount": 0,
+        "verification": "stdlib binary triangle parser; not an independent CAD import test",
+        "volumeRelativeError": 1.8370155064904878e-05
+      },
+      "exports": {
+        "step": {
+          "httpStatus": 200,
+          "bytes": 107574,
+          "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+        },
+        "stl": {
+          "httpStatus": 200,
+          "bytes": 55684
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "bracket-no-rib",
+      "repeat": 0,
+      "httpStatus": 200,
+      "wallMs": 129.90449997596443,
+      "errors": [],
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 132791.504561362,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        },
+        "viewportBBoxMm": {
+          "x": 120.0,
+          "y": 98.0,
+          "z": 80.0
+        },
+        "units": "mm",
+        "areaMm2": 38642.12385965949,
+        "centerOfMassMm": {
+          "x": -24.29071054398268,
+          "y": 1.8766377345369115e-15,
+          "z": 25.254371725984846
+        },
+        "cadBoundsMm": {
+          "min": [
+            -60.0,
+            -40.0,
+            0.0
+          ],
+          "max": [
+            60.0,
+            40.0,
+            98.0
+          ]
+        },
+        "buildMs": 122.725,
+        "vertices": 1052,
+        "triangles": 1044,
+        "tolerance": 0.01,
+        "designHash": "e7bcfa0914aff4a5880b2eb024ceb70fa274f89215ff8c66d52dca3b7fa9d85e",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2
+      },
+      "status": "ok",
+      "diagnostics": [
+        {
+          "code": "TEMPLATE_STAGE_EXECUTION",
+          "severity": "info",
+          "featureId": null,
+          "operation": "build",
+          "field": null,
+          "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+          "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+        }
+      ],
+      "meshBBoxMm": {
+        "x": 120.0,
+        "y": 98.0,
+        "z": 80.0
+      },
+      "meshMetrics": {
+        "volumeMm3": 132794.1697701031,
+        "minimumTriangleAreaMm2": 1.3937994078366116,
+        "volumeRelativeError": 2.007062688155339e-05
+      },
+      "stepRoundtrip": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 132791.50456136183,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        }
+      },
+      "materialProbes": [
+        {
+          "label": "base material",
+          "pointMm": [
+            59.0,
+            0,
+            4.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "upright material",
+          "pointMm": [
+            -56.0,
+            0,
+            53.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 1",
+          "pointMm": [
+            -35.0,
+            -17.5,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 2",
+          "pointMm": [
+            35.0,
+            -17.5,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 3",
+          "pointMm": [
+            -35.0,
+            17.5,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 4",
+          "pointMm": [
+            35.0,
+            17.5,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        }
+      ],
+      "stlParsed": {
+        "format": "binary-stl",
+        "triangleCount": 1044,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        },
+        "volumeMm3": 132794.1698040499,
+        "minimumTriangleAreaMm2": 1.393790467249346,
+        "normalErrorCount": 0,
+        "verification": "stdlib binary triangle parser; not an independent CAD import test",
+        "volumeRelativeError": 2.00708825213646e-05
+      },
+      "exports": {
+        "step": {
+          "httpStatus": 200,
+          "bytes": 38912,
+          "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+        },
+        "stl": {
+          "httpStatus": 200,
+          "bytes": 52284
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "bracket-small",
+      "repeat": 0,
+      "httpStatus": 200,
+      "wallMs": 163.44140004366636,
+      "errors": [],
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 52244.810618039846,
+        "bboxMm": {
+          "x": 80.0,
+          "y": 60.0,
+          "z": 66.0
+        },
+        "viewportBBoxMm": {
+          "x": 80.0,
+          "y": 66.0,
+          "z": 60.0
+        },
+        "units": "mm",
+        "areaMm2": 20020.86856211584,
+        "centerOfMassMm": {
+          "x": -16.613508658256436,
+          "y": -9.05232958694313e-16,
+          "z": 17.345877672525507
+        },
+        "cadBoundsMm": {
+          "min": [
+            -40.0,
+            -30.0,
+            0.0
+          ],
+          "max": [
+            40.0,
+            30.0,
+            66.0
+          ]
+        },
+        "buildMs": 154.967,
+        "vertices": 1070,
+        "triangles": 1056,
+        "tolerance": 0.01,
+        "designHash": "92604bf2d9f9125c19e28a0d54de643293b425adafc01911f52d9e6c06e26455",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2
+      },
+      "status": "ok",
+      "diagnostics": [
+        {
+          "code": "TEMPLATE_STAGE_EXECUTION",
+          "severity": "info",
+          "featureId": null,
+          "operation": "build",
+          "field": null,
+          "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+          "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+        }
+      ],
+      "meshBBoxMm": {
+        "x": 80.0,
+        "y": 66.0,
+        "z": 60.0
+      },
+      "meshMetrics": {
+        "volumeMm3": 52245.9350029773,
+        "minimumTriangleAreaMm2": 0.7289430551016999,
+        "volumeRelativeError": 2.152146642222016e-05
+      },
+      "stepRoundtrip": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 52244.81061804122,
+        "bboxMm": {
+          "x": 80.0,
+          "y": 60.0,
+          "z": 66.0
+        }
+      },
+      "materialProbes": [
+        {
+          "label": "base material",
+          "pointMm": [
+            39.0,
+            0,
+            3.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "upright material",
+          "pointMm": [
+            -37.0,
+            0,
+            36.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 1",
+          "pointMm": [
+            -20.0,
+            -15.0,
+            3.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 2",
+          "pointMm": [
+            20.0,
+            -15.0,
+            3.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 3",
+          "pointMm": [
+            -20.0,
+            15.0,
+            3.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 4",
+          "pointMm": [
+            20.0,
+            15.0,
+            3.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        }
+      ],
+      "stlParsed": {
+        "format": "binary-stl",
+        "triangleCount": 1056,
+        "bboxMm": {
+          "x": 80.0,
+          "y": 60.0,
+          "z": 66.0
+        },
+        "volumeMm3": 52245.93496507768,
+        "minimumTriangleAreaMm2": 0.7289432047996343,
+        "normalErrorCount": 0,
+        "verification": "stdlib binary triangle parser; not an independent CAD import test",
+        "volumeRelativeError": 2.1520740998608648e-05
+      },
+      "exports": {
+        "step": {
+          "httpStatus": 200,
+          "bytes": 50814,
+          "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+        },
+        "stl": {
+          "httpStatus": 200,
+          "bytes": 52884
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "flange-default",
+      "repeat": 0,
+      "httpStatus": 200,
+      "wallMs": 399.0009999834001,
+      "errors": [],
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 169361.96357258433,
+        "bboxMm": {
+          "x": 60.0,
+          "y": 60.0,
+          "z": 180.0
+        },
+        "viewportBBoxMm": {
+          "x": 60.0,
+          "y": 180.0,
+          "z": 60.0
+        },
+        "units": "mm",
+        "areaMm2": 31937.215508947775,
+        "centerOfMassMm": {
+          "x": 8.592197989089955e-17,
+          "y": -0.1165157330316154,
+          "z": 90.0
+        },
+        "cadBoundsMm": {
+          "min": [
+            -30.0,
+            -30.0,
+            0.0
+          ],
+          "max": [
+            30.0,
+            30.0,
+            180.0
+          ]
+        },
+        "buildMs": 383.12,
+        "vertices": 3854,
+        "triangles": 3860,
+        "tolerance": 0.01,
+        "designHash": "fbd9d0f2f93d0e52db6f86b3dd2c96e09a89e441d7f8c7bd1f29e1d360e0a230",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2
+      },
+      "status": "ok",
+      "diagnostics": [
+        {
+          "code": "TEMPLATE_STAGE_EXECUTION",
+          "severity": "info",
+          "featureId": null,
+          "operation": "build",
+          "field": null,
+          "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+          "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+        }
+      ],
+      "meshBBoxMm": {
+        "x": 59.96270763656767,
+        "y": 180.0,
+        "z": 59.981350920048975
+      },
+      "meshMetrics": {
+        "volumeMm3": 169081.37864364055,
+        "minimumTriangleAreaMm2": 0.6821316762871794,
+        "volumeRelativeError": 0.0016567175003466695
+      },
+      "stepRoundtrip": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 169361.96357258927,
+        "bboxMm": {
+          "x": 60.0,
+          "y": 60.0,
+          "z": 180.0
+        }
+      },
+      "materialProbes": [
+        {
+          "label": "shaft center",
+          "pointMm": [
+            0,
+            0,
+            90.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "near-end shaft core",
+          "pointMm": [
+            0,
+            0,
+            6.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "keyway midsection",
+          "pointMm": [
+            0,
+            13.0,
+            90.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 1 at z 6.0",
+          "pointMm": [
+            22.5,
+            0.0,
+            6.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 2 at z 6.0",
+          "pointMm": [
+            11.250000000000002,
+            19.48557158514987,
+            6.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 3 at z 6.0",
+          "pointMm": [
+            -11.249999999999995,
+            19.48557158514987,
+            6.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 4 at z 6.0",
+          "pointMm": [
+            -22.5,
+            2.7554552980815448e-15,
+            6.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 5 at z 6.0",
+          "pointMm": [
+            -11.25000000000001,
+            -19.485571585149867,
+            6.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 6 at z 6.0",
+          "pointMm": [
+            11.250000000000002,
+            -19.48557158514987,
+            6.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 1 at z 174.0",
+          "pointMm": [
+            22.5,
+            0.0,
+            174.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 2 at z 174.0",
+          "pointMm": [
+            11.250000000000002,
+            19.48557158514987,
+            174.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 3 at z 174.0",
+          "pointMm": [
+            -11.249999999999995,
+            19.48557158514987,
+            174.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 4 at z 174.0",
+          "pointMm": [
+            -22.5,
+            2.7554552980815448e-15,
+            174.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 5 at z 174.0",
+          "pointMm": [
+            -11.25000000000001,
+            -19.485571585149867,
+            174.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 6 at z 174.0",
+          "pointMm": [
+            11.250000000000002,
+            -19.48557158514987,
+            174.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        }
+      ],
+      "stlParsed": {
+        "format": "binary-stl",
+        "triangleCount": 3860,
+        "bboxMm": {
+          "x": 59.96270751953125,
+          "y": 59.98134994506836,
+          "z": 180.0
+        },
+        "volumeMm3": 169081.37818739007,
+        "minimumTriangleAreaMm2": 0.6821303974256807,
+        "normalErrorCount": 0,
+        "verification": "stdlib binary triangle parser; not an independent CAD import test",
+        "volumeRelativeError": 0.0016567201942837661
+      },
+      "exports": {
+        "step": {
+          "httpStatus": 200,
+          "bytes": 90301,
+          "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+        },
+        "stl": {
+          "httpStatus": 200,
+          "bytes": 193084
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "flange-long",
+      "repeat": 0,
+      "httpStatus": 200,
+      "wallMs": 361.3768999930471,
+      "errors": [],
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 421792.68262515817,
+        "bboxMm": {
+          "x": 80.0,
+          "y": 80.0,
+          "z": 250.0
+        },
+        "viewportBBoxMm": {
+          "x": 80.0,
+          "y": 250.0,
+          "z": 80.0
+        },
+        "units": "mm",
+        "areaMm2": 57348.57572890255,
+        "centerOfMassMm": {
+          "x": -2.6220121944095473e-15,
+          "y": -0.13829859012791887,
+          "z": 124.99999999999999
+        },
+        "cadBoundsMm": {
+          "min": [
+            -40.0,
+            -40.0,
+            0.0
+          ],
+          "max": [
+            40.0,
+            40.0,
+            250.0
+          ]
+        },
+        "buildMs": 343.094,
+        "vertices": 3854,
+        "triangles": 3860,
+        "tolerance": 0.01,
+        "designHash": "cbffc39f0675918df855113eaef6d468fca0df5d375b986f53e1f91b78383f75",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2
+      },
+      "status": "ok",
+      "diagnostics": [
+        {
+          "code": "TEMPLATE_STAGE_EXECUTION",
+          "severity": "info",
+          "featureId": null,
+          "operation": "build",
+          "field": null,
+          "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+          "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+        }
+      ],
+      "meshBBoxMm": {
+        "x": 79.9502768487569,
+        "y": 250.0,
+        "z": 79.9751345600653
+      },
+      "meshMetrics": {
+        "volumeMm3": 421105.656321095,
+        "minimumTriangleAreaMm2": 1.1356378514635888,
+        "volumeRelativeError": 0.001628824615418248
+      },
+      "stepRoundtrip": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 421792.68262517266,
+        "bboxMm": {
+          "x": 80.0,
+          "y": 80.0,
+          "z": 250.0
+        }
+      },
+      "materialProbes": [
+        {
+          "label": "shaft center",
+          "pointMm": [
+            0,
+            0,
+            125.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "near-end shaft core",
+          "pointMm": [
+            0,
+            0,
+            8.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "keyway midsection",
+          "pointMm": [
+            0,
+            17.5,
+            125.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 1 at z 8.0",
+          "pointMm": [
+            30.0,
+            0.0,
+            8.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 2 at z 8.0",
+          "pointMm": [
+            15.000000000000004,
+            25.980762113533157,
+            8.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 3 at z 8.0",
+          "pointMm": [
+            -14.999999999999993,
+            25.98076211353316,
+            8.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 4 at z 8.0",
+          "pointMm": [
+            -30.0,
+            3.67394039744206e-15,
+            8.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 5 at z 8.0",
+          "pointMm": [
+            -15.000000000000014,
+            -25.980762113533153,
+            8.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 6 at z 8.0",
+          "pointMm": [
+            15.000000000000004,
+            -25.980762113533157,
+            8.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 1 at z 242.0",
+          "pointMm": [
+            30.0,
+            0.0,
+            242.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 2 at z 242.0",
+          "pointMm": [
+            15.000000000000004,
+            25.980762113533157,
+            242.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 3 at z 242.0",
+          "pointMm": [
+            -14.999999999999993,
+            25.98076211353316,
+            242.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 4 at z 242.0",
+          "pointMm": [
+            -30.0,
+            3.67394039744206e-15,
+            242.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 5 at z 242.0",
+          "pointMm": [
+            -15.000000000000014,
+            -25.980762113533153,
+            242.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 6 at z 242.0",
+          "pointMm": [
+            15.000000000000004,
+            -25.980762113533157,
+            242.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        }
+      ],
+      "stlParsed": {
+        "format": "binary-stl",
+        "triangleCount": 3860,
+        "bboxMm": {
+          "x": 79.95027542114258,
+          "y": 79.97513580322266,
+          "z": 250.0
+        },
+        "volumeMm3": 421105.65389712295,
+        "minimumTriangleAreaMm2": 1.13563680718471,
+        "normalErrorCount": 0,
+        "verification": "stdlib binary triangle parser; not an independent CAD import test",
+        "volumeRelativeError": 0.0016288303622511492
+      },
+      "exports": {
+        "step": {
+          "httpStatus": 200,
+          "bytes": 89965,
+          "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+        },
+        "stl": {
+          "httpStatus": 200,
+          "bytes": 193084
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "flange-short",
+      "repeat": 0,
+      "httpStatus": 200,
+      "wallMs": 370.3350001014769,
+      "errors": [],
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 119333.60142946319,
+        "bboxMm": {
+          "x": 70.0,
+          "y": 70.0,
+          "z": 120.0
+        },
+        "viewportBBoxMm": {
+          "x": 70.0,
+          "y": 120.0,
+          "z": 70.0
+        },
+        "units": "mm",
+        "areaMm2": 28716.779347779808,
+        "centerOfMassMm": {
+          "x": 3.7802376420024355e-15,
+          "y": -0.06335181298009063,
+          "z": 59.99999999999999
+        },
+        "cadBoundsMm": {
+          "min": [
+            -35.0,
+            -35.0,
+            0.0
+          ],
+          "max": [
+            35.0,
+            35.0,
+            120.0
+          ]
+        },
+        "buildMs": 354.912,
+        "vertices": 3850,
+        "triangles": 3856,
+        "tolerance": 0.01,
+        "designHash": "75bc262c258eaa3c0f011fbbc20a5be1e0cc239f0c00cf12cd619455016a77d5",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2
+      },
+      "status": "ok",
+      "diagnostics": [
+        {
+          "code": "TEMPLATE_STAGE_EXECUTION",
+          "severity": "info",
+          "featureId": null,
+          "operation": "build",
+          "field": null,
+          "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+          "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+        }
+      ],
+      "meshBBoxMm": {
+        "x": 69.95649224266228,
+        "y": 120.0,
+        "z": 69.97824274005714
+      },
+      "meshMetrics": {
+        "volumeMm3": 119137.28898050298,
+        "minimumTriangleAreaMm2": 1.4214689008140364,
+        "volumeRelativeError": 0.0016450726920886843
+      },
+      "stepRoundtrip": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 119333.60142946673,
+        "bboxMm": {
+          "x": 70.0,
+          "y": 70.0,
+          "z": 120.0
+        }
+      },
+      "materialProbes": [
+        {
+          "label": "shaft center",
+          "pointMm": [
+            0,
+            0,
+            60.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "near-end shaft core",
+          "pointMm": [
+            0,
+            0,
+            5.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "keyway midsection",
+          "pointMm": [
+            0,
+            11.0,
+            60.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 1 at z 5.0",
+          "pointMm": [
+            23.75,
+            0.0,
+            5.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 2 at z 5.0",
+          "pointMm": [
+            11.875000000000002,
+            20.568103339880416,
+            5.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 3 at z 5.0",
+          "pointMm": [
+            -11.874999999999995,
+            20.56810333988042,
+            5.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 4 at z 5.0",
+          "pointMm": [
+            -23.75,
+            2.9085361479749637e-15,
+            5.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 5 at z 5.0",
+          "pointMm": [
+            -11.87500000000001,
+            -20.568103339880413,
+            5.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 6 at z 5.0",
+          "pointMm": [
+            11.875000000000002,
+            -20.568103339880416,
+            5.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 1 at z 115.0",
+          "pointMm": [
+            23.75,
+            0.0,
+            115.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 2 at z 115.0",
+          "pointMm": [
+            11.875000000000002,
+            20.568103339880416,
+            115.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 3 at z 115.0",
+          "pointMm": [
+            -11.874999999999995,
+            20.56810333988042,
+            115.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 4 at z 115.0",
+          "pointMm": [
+            -23.75,
+            2.9085361479749637e-15,
+            115.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 5 at z 115.0",
+          "pointMm": [
+            -11.87500000000001,
+            -20.568103339880413,
+            115.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "circular bore 6 at z 115.0",
+          "pointMm": [
+            11.875000000000002,
+            -20.568103339880416,
+            115.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        }
+      ],
+      "stlParsed": {
+        "format": "binary-stl",
+        "triangleCount": 3856,
+        "bboxMm": {
+          "x": 69.95649337768555,
+          "y": 69.97824096679688,
+          "z": 120.0
+        },
+        "volumeMm3": 119137.28880751067,
+        "minimumTriangleAreaMm2": 1.4214663300517714,
+        "normalErrorCount": 0,
+        "verification": "stdlib binary triangle parser; not an independent CAD import test",
+        "volumeRelativeError": 0.0016450741417416538
+      },
+      "exports": {
+        "step": {
+          "httpStatus": 200,
+          "bytes": 90501,
+          "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+        },
+        "stl": {
+          "httpStatus": 200,
+          "bytes": 192884
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "gearbox-default",
+      "repeat": 0,
+      "httpStatus": 200,
+      "wallMs": 362.2550000436604,
+      "errors": [],
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 356534.58295967506,
+        "bboxMm": {
+          "x": 160.0,
+          "y": 120.0,
+          "z": 80.0
+        },
+        "viewportBBoxMm": {
+          "x": 160.0,
+          "y": 80.0,
+          "z": 120.0
+        },
+        "units": "mm",
+        "areaMm2": 120716.84314976439,
+        "centerOfMassMm": {
+          "x": -1.7193267029142173e-15,
+          "y": 1.3203878502693683e-15,
+          "z": 29.766347424838063
+        },
+        "cadBoundsMm": {
+          "min": [
+            -80.0,
+            -60.0,
+            0.0
+          ],
+          "max": [
+            80.0,
+            60.0,
+            80.0
+          ]
+        },
+        "buildMs": 351.032,
+        "vertices": 2672,
+        "triangles": 2620,
+        "tolerance": 0.01,
+        "designHash": "978b003a2b170647cca7b2e092dcf254866b6242f8363dc23fbeee4a64159747",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2
+      },
+      "status": "ok",
+      "diagnostics": [
+        {
+          "code": "TEMPLATE_STAGE_EXECUTION",
+          "severity": "info",
+          "featureId": null,
+          "operation": "build",
+          "field": null,
+          "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+          "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+        }
+      ],
+      "meshBBoxMm": {
+        "x": 160.0,
+        "y": 80.0,
+        "z": 120.0
+      },
+      "meshMetrics": {
+        "volumeMm3": 356534.3275413597,
+        "minimumTriangleAreaMm2": 0.003914383841046646,
+        "volumeRelativeError": 7.163914177270393e-07
+      },
+      "stepRoundtrip": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 356534.5829596774,
+        "bboxMm": {
+          "x": 160.0,
+          "y": 120.0,
+          "z": 80.0
+        }
+      },
+      "materialProbes": [
+        {
+          "label": "closed cavity floor",
+          "pointMm": [
+            0,
+            0,
+            3.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "top cavity center",
+          "pointMm": [
+            0,
+            0,
+            79.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "side wall",
+          "pointMm": [
+            77.0,
+            0,
+            40.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "mount bore 1-1",
+          "pointMm": [
+            -65.0,
+            -45.0,
+            4.5
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "mount bore 1-2",
+          "pointMm": [
+            -65.0,
+            45.0,
+            4.5
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "mount bore 2-1",
+          "pointMm": [
+            65.0,
+            -45.0,
+            4.5
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "mount bore 2-2",
+          "pointMm": [
+            65.0,
+            45.0,
+            4.5
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        }
+      ],
+      "stlParsed": {
+        "format": "binary-stl",
+        "triangleCount": 2620,
+        "bboxMm": {
+          "x": 160.0,
+          "y": 120.0,
+          "z": 80.0
+        },
+        "volumeMm3": 356534.3273458804,
+        "minimumTriangleAreaMm2": 0.0039135768747655675,
+        "normalErrorCount": 0,
+        "verification": "stdlib binary triangle parser; not an independent CAD import test",
+        "volumeRelativeError": 7.169396936050535e-07
+      },
+      "exports": {
+        "step": {
+          "httpStatus": 200,
+          "bytes": 156977,
+          "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+        },
+        "stl": {
+          "httpStatus": 200,
+          "bytes": 131084
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "gearbox-large",
+      "repeat": 0,
+      "httpStatus": 200,
+      "wallMs": 356.8082000128925,
+      "errors": [],
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 737402.8972264576,
+        "bboxMm": {
+          "x": 200.0,
+          "y": 150.0,
+          "z": 100.0
+        },
+        "viewportBBoxMm": {
+          "x": 200.0,
+          "y": 100.0,
+          "z": 150.0
+        },
+        "units": "mm",
+        "areaMm2": 188311.032381947,
+        "centerOfMassMm": {
+          "x": -1.6625902374416642e-15,
+          "y": 1.1595991330922902e-14,
+          "z": 37.413233113711684
+        },
+        "cadBoundsMm": {
+          "min": [
+            -100.0,
+            -75.0,
+            0.0
+          ],
+          "max": [
+            100.0,
+            75.0,
+            100.0
+          ]
+        },
+        "buildMs": 345.162,
+        "vertices": 2672,
+        "triangles": 2620,
+        "tolerance": 0.01,
+        "designHash": "c25e33f089c0239831fa147bbc0ca3c0a872dba4818d343fd13ff0a090f2fb8e",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2
+      },
+      "status": "ok",
+      "diagnostics": [
+        {
+          "code": "TEMPLATE_STAGE_EXECUTION",
+          "severity": "info",
+          "featureId": null,
+          "operation": "build",
+          "field": null,
+          "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+          "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+        }
+      ],
+      "meshBBoxMm": {
+        "x": 200.0,
+        "y": 100.0,
+        "z": 150.0
+      },
+      "meshMetrics": {
+        "volumeMm3": 737402.4624711118,
+        "minimumTriangleAreaMm2": 0.003914383841045199,
+        "volumeRelativeError": 5.895764004205768e-07
+      },
+      "stepRoundtrip": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 737402.8972264662,
+        "bboxMm": {
+          "x": 200.0,
+          "y": 150.0,
+          "z": 100.0
+        }
+      },
+      "materialProbes": [
+        {
+          "label": "closed cavity floor",
+          "pointMm": [
+            0,
+            0,
+            4.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "top cavity center",
+          "pointMm": [
+            0,
+            0,
+            99.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "side wall",
+          "pointMm": [
+            96.0,
+            0,
+            50.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "mount bore 1-1",
+          "pointMm": [
+            -82.0,
+            -57.0,
+            6.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "mount bore 1-2",
+          "pointMm": [
+            -82.0,
+            57.0,
+            6.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "mount bore 2-1",
+          "pointMm": [
+            82.0,
+            -57.0,
+            6.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "mount bore 2-2",
+          "pointMm": [
+            82.0,
+            57.0,
+            6.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        }
+      ],
+      "stlParsed": {
+        "format": "binary-stl",
+        "triangleCount": 2620,
+        "bboxMm": {
+          "x": 200.0,
+          "y": 150.0,
+          "z": 100.0
+        },
+        "volumeMm3": 737402.4626889889,
+        "minimumTriangleAreaMm2": 0.0039135768747655675,
+        "normalErrorCount": 0,
+        "verification": "stdlib binary triangle parser; not an independent CAD import test",
+        "volumeRelativeError": 5.892809349479232e-07
+      },
+      "exports": {
+        "step": {
+          "httpStatus": 200,
+          "bytes": 157250,
+          "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+        },
+        "stl": {
+          "httpStatus": 200,
+          "bytes": 131084
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "gearbox-small",
+      "repeat": 0,
+      "httpStatus": 200,
+      "wallMs": 376.86130008660257,
+      "errors": [],
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 177212.6176326675,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 100.0,
+          "z": 60.0
+        },
+        "viewportBBoxMm": {
+          "x": 120.0,
+          "y": 60.0,
+          "z": 100.0
+        },
+        "units": "mm",
+        "areaMm2": 72310.75931018221,
+        "centerOfMassMm": {
+          "x": 4.5420175031637535e-15,
+          "y": 7.773393515808832e-15,
+          "z": 22.1106612174841
+        },
+        "cadBoundsMm": {
+          "min": [
+            -60.0,
+            -50.0,
+            0.0
+          ],
+          "max": [
+            60.0,
+            50.0,
+            60.0
+          ]
+        },
+        "buildMs": 365.265,
+        "vertices": 2688,
+        "triangles": 2636,
+        "tolerance": 0.01,
+        "designHash": "7f2f24387224294667aaafc4c9a6ea91ccf62f30088aff96f0bd366e18a1bb20",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2
+      },
+      "status": "ok",
+      "diagnostics": [
+        {
+          "code": "TEMPLATE_STAGE_EXECUTION",
+          "severity": "info",
+          "featureId": null,
+          "operation": "build",
+          "field": null,
+          "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+          "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+        }
+      ],
+      "meshBBoxMm": {
+        "x": 120.0,
+        "y": 60.0,
+        "z": 100.0
+      },
+      "meshMetrics": {
+        "volumeMm3": 177212.54819346158,
+        "minimumTriangleAreaMm2": 0.0018098427912728796,
+        "volumeRelativeError": 3.9184120662928023e-07
+      },
+      "stepRoundtrip": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 177212.61763267155,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 100.0,
+          "z": 60.0
+        }
+      },
+      "materialProbes": [
+        {
+          "label": "closed cavity floor",
+          "pointMm": [
+            0,
+            0,
+            2.5
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "top cavity center",
+          "pointMm": [
+            0,
+            0,
+            59.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "side wall",
+          "pointMm": [
+            57.5,
+            0,
+            30.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "mount bore 1-1",
+          "pointMm": [
+            -48.0,
+            -38.0,
+            3.75
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "mount bore 1-2",
+          "pointMm": [
+            -48.0,
+            38.0,
+            3.75
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "mount bore 2-1",
+          "pointMm": [
+            48.0,
+            -38.0,
+            3.75
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "mount bore 2-2",
+          "pointMm": [
+            48.0,
+            38.0,
+            3.75
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        }
+      ],
+      "stlParsed": {
+        "format": "binary-stl",
+        "triangleCount": 2636,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 100.0,
+          "z": 60.0
+        },
+        "volumeMm3": 177212.54818926202,
+        "minimumTriangleAreaMm2": 0.0018093865655828267,
+        "normalErrorCount": 0,
+        "verification": "stdlib binary triangle parser; not an independent CAD import test",
+        "volumeRelativeError": 3.9186490452605354e-07
+      },
+      "exports": {
+        "step": {
+          "httpStatus": 200,
+          "bytes": 157452,
+          "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+        },
+        "stl": {
+          "httpStatus": 200,
+          "bytes": 131884
+        }
+      },
+      "passed": true
+    }
+  ],
+  "determinism": [
+    {
+      "id": "bracket-default",
+      "repeat": 1,
+      "httpStatus": 200,
+      "wallMs": 201.05099980719388,
+      "errors": [],
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 144501.75835017866,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        },
+        "viewportBBoxMm": {
+          "x": 120.0,
+          "y": 98.0,
+          "z": 80.0
+        },
+        "units": "mm",
+        "areaMm2": 41491.83724821764,
+        "centerOfMassMm": {
+          "x": -25.97669505275574,
+          "y": 1.0668337445204571e-15,
+          "z": 25.401493782474816
+        },
+        "cadBoundsMm": {
+          "min": [
+            -60.0,
+            -40.0,
+            0.0
+          ],
+          "max": [
+            60.0,
+            40.0,
+            98.0
+          ]
+        },
+        "buildMs": 193.34,
+        "vertices": 1112,
+        "triangles": 1084,
+        "tolerance": 0.01,
+        "designHash": "42ceb0350e8ca4459e8b3abe439d2328038b82297a57ff062f34116a2ec240f0",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2
+      },
+      "status": "ok",
+      "diagnostics": [
+        {
+          "code": "TEMPLATE_STAGE_EXECUTION",
+          "severity": "info",
+          "featureId": null,
+          "operation": "build",
+          "field": null,
+          "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+          "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+        }
+      ],
+      "meshBBoxMm": {
+        "x": 120.0,
+        "y": 98.0,
+        "z": 80.0
+      },
+      "meshMetrics": {
+        "volumeMm3": 144505.64739737747,
+        "minimumTriangleAreaMm2": 0.011042272857655883,
+        "volumeRelativeError": 2.6913493947858725e-05
+      },
+      "stepRoundtrip": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 144501.75835017228,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        }
+      },
+      "materialProbes": [
+        {
+          "label": "base material",
+          "pointMm": [
+            59.0,
+            0,
+            4.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "upright material",
+          "pointMm": [
+            -56.0,
+            0,
+            53.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 1",
+          "pointMm": [
+            -40.0,
+            -20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 2",
+          "pointMm": [
+            40.0,
+            -20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 3",
+          "pointMm": [
+            -40.0,
+            20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 4",
+          "pointMm": [
+            40.0,
+            20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        }
+      ],
+      "stlParsed": {
+        "format": "binary-stl",
+        "triangleCount": 1084,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        },
+        "volumeMm3": 144505.64866212677,
+        "minimumTriangleAreaMm2": 0.011041992633181508,
+        "normalErrorCount": 0,
+        "verification": "stdlib binary triangle parser; not an independent CAD import test",
+        "volumeRelativeError": 2.6922246431655536e-05
+      },
+      "exports": {
+        "step": {
+          "httpStatus": 200,
+          "bytes": 81121,
+          "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+        },
+        "stl": {
+          "httpStatus": 200,
+          "bytes": 54284
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "bracket-default",
+      "repeat": 2,
+      "httpStatus": 200,
+      "wallMs": 188.91610018908978,
+      "errors": [],
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 144501.75835017866,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        },
+        "viewportBBoxMm": {
+          "x": 120.0,
+          "y": 98.0,
+          "z": 80.0
+        },
+        "units": "mm",
+        "areaMm2": 41491.83724821764,
+        "centerOfMassMm": {
+          "x": -25.97669505275574,
+          "y": 1.0668337445204571e-15,
+          "z": 25.401493782474816
+        },
+        "cadBoundsMm": {
+          "min": [
+            -60.0,
+            -40.0,
+            0.0
+          ],
+          "max": [
+            60.0,
+            40.0,
+            98.0
+          ]
+        },
+        "buildMs": 181.887,
+        "vertices": 1112,
+        "triangles": 1084,
+        "tolerance": 0.01,
+        "designHash": "42ceb0350e8ca4459e8b3abe439d2328038b82297a57ff062f34116a2ec240f0",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2
+      },
+      "status": "ok",
+      "diagnostics": [
+        {
+          "code": "TEMPLATE_STAGE_EXECUTION",
+          "severity": "info",
+          "featureId": null,
+          "operation": "build",
+          "field": null,
+          "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+          "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+        }
+      ],
+      "meshBBoxMm": {
+        "x": 120.0,
+        "y": 98.0,
+        "z": 80.0
+      },
+      "meshMetrics": {
+        "volumeMm3": 144505.64739737747,
+        "minimumTriangleAreaMm2": 0.011042272857655883,
+        "volumeRelativeError": 2.6913493947858725e-05
+      },
+      "stepRoundtrip": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 144501.75835017228,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        }
+      },
+      "materialProbes": [
+        {
+          "label": "base material",
+          "pointMm": [
+            59.0,
+            0,
+            4.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "upright material",
+          "pointMm": [
+            -56.0,
+            0,
+            53.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 1",
+          "pointMm": [
+            -40.0,
+            -20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 2",
+          "pointMm": [
+            40.0,
+            -20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 3",
+          "pointMm": [
+            -40.0,
+            20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 4",
+          "pointMm": [
+            40.0,
+            20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        }
+      ],
+      "stlParsed": {
+        "format": "binary-stl",
+        "triangleCount": 1084,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        },
+        "volumeMm3": 144505.64866212677,
+        "minimumTriangleAreaMm2": 0.011041992633181508,
+        "normalErrorCount": 0,
+        "verification": "stdlib binary triangle parser; not an independent CAD import test",
+        "volumeRelativeError": 2.6922246431655536e-05
+      },
+      "exports": {
+        "step": {
+          "httpStatus": 200,
+          "bytes": 81121,
+          "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+        },
+        "stl": {
+          "httpStatus": 200,
+          "bytes": 54284
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "bracket-default",
+      "repeat": 3,
+      "httpStatus": 200,
+      "wallMs": 198.853500187397,
+      "errors": [],
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 144501.75835017866,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        },
+        "viewportBBoxMm": {
+          "x": 120.0,
+          "y": 98.0,
+          "z": 80.0
+        },
+        "units": "mm",
+        "areaMm2": 41491.83724821764,
+        "centerOfMassMm": {
+          "x": -25.97669505275574,
+          "y": 1.0668337445204571e-15,
+          "z": 25.401493782474816
+        },
+        "cadBoundsMm": {
+          "min": [
+            -60.0,
+            -40.0,
+            0.0
+          ],
+          "max": [
+            60.0,
+            40.0,
+            98.0
+          ]
+        },
+        "buildMs": 190.815,
+        "vertices": 1112,
+        "triangles": 1084,
+        "tolerance": 0.01,
+        "designHash": "42ceb0350e8ca4459e8b3abe439d2328038b82297a57ff062f34116a2ec240f0",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2
+      },
+      "status": "ok",
+      "diagnostics": [
+        {
+          "code": "TEMPLATE_STAGE_EXECUTION",
+          "severity": "info",
+          "featureId": null,
+          "operation": "build",
+          "field": null,
+          "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+          "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+        }
+      ],
+      "meshBBoxMm": {
+        "x": 120.0,
+        "y": 98.0,
+        "z": 80.0
+      },
+      "meshMetrics": {
+        "volumeMm3": 144505.64739737747,
+        "minimumTriangleAreaMm2": 0.011042272857655883,
+        "volumeRelativeError": 2.6913493947858725e-05
+      },
+      "stepRoundtrip": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 144501.75835017228,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        }
+      },
+      "materialProbes": [
+        {
+          "label": "base material",
+          "pointMm": [
+            59.0,
+            0,
+            4.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "upright material",
+          "pointMm": [
+            -56.0,
+            0,
+            53.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 1",
+          "pointMm": [
+            -40.0,
+            -20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 2",
+          "pointMm": [
+            40.0,
+            -20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 3",
+          "pointMm": [
+            -40.0,
+            20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 4",
+          "pointMm": [
+            40.0,
+            20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        }
+      ],
+      "stlParsed": {
+        "format": "binary-stl",
+        "triangleCount": 1084,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        },
+        "volumeMm3": 144505.64866212677,
+        "minimumTriangleAreaMm2": 0.011041992633181508,
+        "normalErrorCount": 0,
+        "verification": "stdlib binary triangle parser; not an independent CAD import test",
+        "volumeRelativeError": 2.6922246431655536e-05
+      },
+      "exports": {
+        "step": {
+          "httpStatus": 200,
+          "bytes": 81121,
+          "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+        },
+        "stl": {
+          "httpStatus": 200,
+          "bytes": 54284
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "bracket-default",
+      "repeat": 4,
+      "httpStatus": 200,
+      "wallMs": 200.46700001694262,
+      "errors": [],
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 144501.75835017866,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        },
+        "viewportBBoxMm": {
+          "x": 120.0,
+          "y": 98.0,
+          "z": 80.0
+        },
+        "units": "mm",
+        "areaMm2": 41491.83724821764,
+        "centerOfMassMm": {
+          "x": -25.97669505275574,
+          "y": 1.0668337445204571e-15,
+          "z": 25.401493782474816
+        },
+        "cadBoundsMm": {
+          "min": [
+            -60.0,
+            -40.0,
+            0.0
+          ],
+          "max": [
+            60.0,
+            40.0,
+            98.0
+          ]
+        },
+        "buildMs": 193.113,
+        "vertices": 1112,
+        "triangles": 1084,
+        "tolerance": 0.01,
+        "designHash": "42ceb0350e8ca4459e8b3abe439d2328038b82297a57ff062f34116a2ec240f0",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2
+      },
+      "status": "ok",
+      "diagnostics": [
+        {
+          "code": "TEMPLATE_STAGE_EXECUTION",
+          "severity": "info",
+          "featureId": null,
+          "operation": "build",
+          "field": null,
+          "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+          "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+        }
+      ],
+      "meshBBoxMm": {
+        "x": 120.0,
+        "y": 98.0,
+        "z": 80.0
+      },
+      "meshMetrics": {
+        "volumeMm3": 144505.64739737747,
+        "minimumTriangleAreaMm2": 0.011042272857655883,
+        "volumeRelativeError": 2.6913493947858725e-05
+      },
+      "stepRoundtrip": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 144501.75835017228,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        }
+      },
+      "materialProbes": [
+        {
+          "label": "base material",
+          "pointMm": [
+            59.0,
+            0,
+            4.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "upright material",
+          "pointMm": [
+            -56.0,
+            0,
+            53.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 1",
+          "pointMm": [
+            -40.0,
+            -20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 2",
+          "pointMm": [
+            40.0,
+            -20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 3",
+          "pointMm": [
+            -40.0,
+            20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 4",
+          "pointMm": [
+            40.0,
+            20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        }
+      ],
+      "stlParsed": {
+        "format": "binary-stl",
+        "triangleCount": 1084,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        },
+        "volumeMm3": 144505.64866212677,
+        "minimumTriangleAreaMm2": 0.011041992633181508,
+        "normalErrorCount": 0,
+        "verification": "stdlib binary triangle parser; not an independent CAD import test",
+        "volumeRelativeError": 2.6922246431655536e-05
+      },
+      "exports": {
+        "step": {
+          "httpStatus": 200,
+          "bytes": 81121,
+          "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+        },
+        "stl": {
+          "httpStatus": 200,
+          "bytes": 54284
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "bracket-default",
+      "repeat": 5,
+      "httpStatus": 200,
+      "wallMs": 193.72419989667833,
+      "errors": [],
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 144501.75835017866,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        },
+        "viewportBBoxMm": {
+          "x": 120.0,
+          "y": 98.0,
+          "z": 80.0
+        },
+        "units": "mm",
+        "areaMm2": 41491.83724821764,
+        "centerOfMassMm": {
+          "x": -25.97669505275574,
+          "y": 1.0668337445204571e-15,
+          "z": 25.401493782474816
+        },
+        "cadBoundsMm": {
+          "min": [
+            -60.0,
+            -40.0,
+            0.0
+          ],
+          "max": [
+            60.0,
+            40.0,
+            98.0
+          ]
+        },
+        "buildMs": 186.39,
+        "vertices": 1112,
+        "triangles": 1084,
+        "tolerance": 0.01,
+        "designHash": "42ceb0350e8ca4459e8b3abe439d2328038b82297a57ff062f34116a2ec240f0",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2
+      },
+      "status": "ok",
+      "diagnostics": [
+        {
+          "code": "TEMPLATE_STAGE_EXECUTION",
+          "severity": "info",
+          "featureId": null,
+          "operation": "build",
+          "field": null,
+          "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+          "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+        }
+      ],
+      "meshBBoxMm": {
+        "x": 120.0,
+        "y": 98.0,
+        "z": 80.0
+      },
+      "meshMetrics": {
+        "volumeMm3": 144505.64739737747,
+        "minimumTriangleAreaMm2": 0.011042272857655883,
+        "volumeRelativeError": 2.6913493947858725e-05
+      },
+      "stepRoundtrip": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 144501.75835017228,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        }
+      },
+      "materialProbes": [
+        {
+          "label": "base material",
+          "pointMm": [
+            59.0,
+            0,
+            4.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "upright material",
+          "pointMm": [
+            -56.0,
+            0,
+            53.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 1",
+          "pointMm": [
+            -40.0,
+            -20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 2",
+          "pointMm": [
+            40.0,
+            -20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 3",
+          "pointMm": [
+            -40.0,
+            20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 4",
+          "pointMm": [
+            40.0,
+            20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        }
+      ],
+      "stlParsed": {
+        "format": "binary-stl",
+        "triangleCount": 1084,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        },
+        "volumeMm3": 144505.64866212677,
+        "minimumTriangleAreaMm2": 0.011041992633181508,
+        "normalErrorCount": 0,
+        "verification": "stdlib binary triangle parser; not an independent CAD import test",
+        "volumeRelativeError": 2.6922246431655536e-05
+      },
+      "exports": {
+        "step": {
+          "httpStatus": 200,
+          "bytes": 81121,
+          "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+        },
+        "stl": {
+          "httpStatus": 200,
+          "bytes": 54284
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "bracket-default",
+      "repeat": 6,
+      "httpStatus": 200,
+      "wallMs": 207.5029998086393,
+      "errors": [],
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 144501.75835017866,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        },
+        "viewportBBoxMm": {
+          "x": 120.0,
+          "y": 98.0,
+          "z": 80.0
+        },
+        "units": "mm",
+        "areaMm2": 41491.83724821764,
+        "centerOfMassMm": {
+          "x": -25.97669505275574,
+          "y": 1.0668337445204571e-15,
+          "z": 25.401493782474816
+        },
+        "cadBoundsMm": {
+          "min": [
+            -60.0,
+            -40.0,
+            0.0
+          ],
+          "max": [
+            60.0,
+            40.0,
+            98.0
+          ]
+        },
+        "buildMs": 199.225,
+        "vertices": 1112,
+        "triangles": 1084,
+        "tolerance": 0.01,
+        "designHash": "42ceb0350e8ca4459e8b3abe439d2328038b82297a57ff062f34116a2ec240f0",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2
+      },
+      "status": "ok",
+      "diagnostics": [
+        {
+          "code": "TEMPLATE_STAGE_EXECUTION",
+          "severity": "info",
+          "featureId": null,
+          "operation": "build",
+          "field": null,
+          "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+          "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+        }
+      ],
+      "meshBBoxMm": {
+        "x": 120.0,
+        "y": 98.0,
+        "z": 80.0
+      },
+      "meshMetrics": {
+        "volumeMm3": 144505.64739737747,
+        "minimumTriangleAreaMm2": 0.011042272857655883,
+        "volumeRelativeError": 2.6913493947858725e-05
+      },
+      "stepRoundtrip": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 144501.75835017228,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        }
+      },
+      "materialProbes": [
+        {
+          "label": "base material",
+          "pointMm": [
+            59.0,
+            0,
+            4.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "upright material",
+          "pointMm": [
+            -56.0,
+            0,
+            53.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 1",
+          "pointMm": [
+            -40.0,
+            -20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 2",
+          "pointMm": [
+            40.0,
+            -20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 3",
+          "pointMm": [
+            -40.0,
+            20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 4",
+          "pointMm": [
+            40.0,
+            20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        }
+      ],
+      "stlParsed": {
+        "format": "binary-stl",
+        "triangleCount": 1084,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        },
+        "volumeMm3": 144505.64866212677,
+        "minimumTriangleAreaMm2": 0.011041992633181508,
+        "normalErrorCount": 0,
+        "verification": "stdlib binary triangle parser; not an independent CAD import test",
+        "volumeRelativeError": 2.6922246431655536e-05
+      },
+      "exports": {
+        "step": {
+          "httpStatus": 200,
+          "bytes": 81121,
+          "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+        },
+        "stl": {
+          "httpStatus": 200,
+          "bytes": 54284
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "bracket-default",
+      "repeat": 7,
+      "httpStatus": 200,
+      "wallMs": 216.4570998866111,
+      "errors": [],
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 144501.75835017866,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        },
+        "viewportBBoxMm": {
+          "x": 120.0,
+          "y": 98.0,
+          "z": 80.0
+        },
+        "units": "mm",
+        "areaMm2": 41491.83724821764,
+        "centerOfMassMm": {
+          "x": -25.97669505275574,
+          "y": 1.0668337445204571e-15,
+          "z": 25.401493782474816
+        },
+        "cadBoundsMm": {
+          "min": [
+            -60.0,
+            -40.0,
+            0.0
+          ],
+          "max": [
+            60.0,
+            40.0,
+            98.0
+          ]
+        },
+        "buildMs": 208.095,
+        "vertices": 1112,
+        "triangles": 1084,
+        "tolerance": 0.01,
+        "designHash": "42ceb0350e8ca4459e8b3abe439d2328038b82297a57ff062f34116a2ec240f0",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2
+      },
+      "status": "ok",
+      "diagnostics": [
+        {
+          "code": "TEMPLATE_STAGE_EXECUTION",
+          "severity": "info",
+          "featureId": null,
+          "operation": "build",
+          "field": null,
+          "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+          "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+        }
+      ],
+      "meshBBoxMm": {
+        "x": 120.0,
+        "y": 98.0,
+        "z": 80.0
+      },
+      "meshMetrics": {
+        "volumeMm3": 144505.64739737747,
+        "minimumTriangleAreaMm2": 0.011042272857655883,
+        "volumeRelativeError": 2.6913493947858725e-05
+      },
+      "stepRoundtrip": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 144501.75835017228,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        }
+      },
+      "materialProbes": [
+        {
+          "label": "base material",
+          "pointMm": [
+            59.0,
+            0,
+            4.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "upright material",
+          "pointMm": [
+            -56.0,
+            0,
+            53.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 1",
+          "pointMm": [
+            -40.0,
+            -20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 2",
+          "pointMm": [
+            40.0,
+            -20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 3",
+          "pointMm": [
+            -40.0,
+            20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 4",
+          "pointMm": [
+            40.0,
+            20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        }
+      ],
+      "stlParsed": {
+        "format": "binary-stl",
+        "triangleCount": 1084,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        },
+        "volumeMm3": 144505.64866212677,
+        "minimumTriangleAreaMm2": 0.011041992633181508,
+        "normalErrorCount": 0,
+        "verification": "stdlib binary triangle parser; not an independent CAD import test",
+        "volumeRelativeError": 2.6922246431655536e-05
+      },
+      "exports": {
+        "step": {
+          "httpStatus": 200,
+          "bytes": 81121,
+          "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+        },
+        "stl": {
+          "httpStatus": 200,
+          "bytes": 54284
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "bracket-default",
+      "repeat": 8,
+      "httpStatus": 200,
+      "wallMs": 200.9361998643726,
+      "errors": [],
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 144501.75835017866,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        },
+        "viewportBBoxMm": {
+          "x": 120.0,
+          "y": 98.0,
+          "z": 80.0
+        },
+        "units": "mm",
+        "areaMm2": 41491.83724821764,
+        "centerOfMassMm": {
+          "x": -25.97669505275574,
+          "y": 1.0668337445204571e-15,
+          "z": 25.401493782474816
+        },
+        "cadBoundsMm": {
+          "min": [
+            -60.0,
+            -40.0,
+            0.0
+          ],
+          "max": [
+            60.0,
+            40.0,
+            98.0
+          ]
+        },
+        "buildMs": 193.543,
+        "vertices": 1112,
+        "triangles": 1084,
+        "tolerance": 0.01,
+        "designHash": "42ceb0350e8ca4459e8b3abe439d2328038b82297a57ff062f34116a2ec240f0",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2
+      },
+      "status": "ok",
+      "diagnostics": [
+        {
+          "code": "TEMPLATE_STAGE_EXECUTION",
+          "severity": "info",
+          "featureId": null,
+          "operation": "build",
+          "field": null,
+          "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+          "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+        }
+      ],
+      "meshBBoxMm": {
+        "x": 120.0,
+        "y": 98.0,
+        "z": 80.0
+      },
+      "meshMetrics": {
+        "volumeMm3": 144505.64739737747,
+        "minimumTriangleAreaMm2": 0.011042272857655883,
+        "volumeRelativeError": 2.6913493947858725e-05
+      },
+      "stepRoundtrip": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 144501.75835017228,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        }
+      },
+      "materialProbes": [
+        {
+          "label": "base material",
+          "pointMm": [
+            59.0,
+            0,
+            4.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "upright material",
+          "pointMm": [
+            -56.0,
+            0,
+            53.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 1",
+          "pointMm": [
+            -40.0,
+            -20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 2",
+          "pointMm": [
+            40.0,
+            -20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 3",
+          "pointMm": [
+            -40.0,
+            20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 4",
+          "pointMm": [
+            40.0,
+            20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        }
+      ],
+      "stlParsed": {
+        "format": "binary-stl",
+        "triangleCount": 1084,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        },
+        "volumeMm3": 144505.64866212677,
+        "minimumTriangleAreaMm2": 0.011041992633181508,
+        "normalErrorCount": 0,
+        "verification": "stdlib binary triangle parser; not an independent CAD import test",
+        "volumeRelativeError": 2.6922246431655536e-05
+      },
+      "exports": {
+        "step": {
+          "httpStatus": 200,
+          "bytes": 81121,
+          "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+        },
+        "stl": {
+          "httpStatus": 200,
+          "bytes": 54284
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "bracket-default",
+      "repeat": 9,
+      "httpStatus": 200,
+      "wallMs": 197.47829996049404,
+      "errors": [],
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 144501.75835017866,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        },
+        "viewportBBoxMm": {
+          "x": 120.0,
+          "y": 98.0,
+          "z": 80.0
+        },
+        "units": "mm",
+        "areaMm2": 41491.83724821764,
+        "centerOfMassMm": {
+          "x": -25.97669505275574,
+          "y": 1.0668337445204571e-15,
+          "z": 25.401493782474816
+        },
+        "cadBoundsMm": {
+          "min": [
+            -60.0,
+            -40.0,
+            0.0
+          ],
+          "max": [
+            60.0,
+            40.0,
+            98.0
+          ]
+        },
+        "buildMs": 190.291,
+        "vertices": 1112,
+        "triangles": 1084,
+        "tolerance": 0.01,
+        "designHash": "42ceb0350e8ca4459e8b3abe439d2328038b82297a57ff062f34116a2ec240f0",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2
+      },
+      "status": "ok",
+      "diagnostics": [
+        {
+          "code": "TEMPLATE_STAGE_EXECUTION",
+          "severity": "info",
+          "featureId": null,
+          "operation": "build",
+          "field": null,
+          "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+          "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+        }
+      ],
+      "meshBBoxMm": {
+        "x": 120.0,
+        "y": 98.0,
+        "z": 80.0
+      },
+      "meshMetrics": {
+        "volumeMm3": 144505.64739737747,
+        "minimumTriangleAreaMm2": 0.011042272857655883,
+        "volumeRelativeError": 2.6913493947858725e-05
+      },
+      "stepRoundtrip": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 144501.75835017228,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        }
+      },
+      "materialProbes": [
+        {
+          "label": "base material",
+          "pointMm": [
+            59.0,
+            0,
+            4.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "upright material",
+          "pointMm": [
+            -56.0,
+            0,
+            53.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 1",
+          "pointMm": [
+            -40.0,
+            -20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 2",
+          "pointMm": [
+            40.0,
+            -20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 3",
+          "pointMm": [
+            -40.0,
+            20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 4",
+          "pointMm": [
+            40.0,
+            20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        }
+      ],
+      "stlParsed": {
+        "format": "binary-stl",
+        "triangleCount": 1084,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        },
+        "volumeMm3": 144505.64866212677,
+        "minimumTriangleAreaMm2": 0.011041992633181508,
+        "normalErrorCount": 0,
+        "verification": "stdlib binary triangle parser; not an independent CAD import test",
+        "volumeRelativeError": 2.6922246431655536e-05
+      },
+      "exports": {
+        "step": {
+          "httpStatus": 200,
+          "bytes": 81121,
+          "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+        },
+        "stl": {
+          "httpStatus": 200,
+          "bytes": 54284
+        }
+      },
+      "passed": true
+    },
+    {
+      "id": "bracket-default",
+      "repeat": 10,
+      "httpStatus": 200,
+      "wallMs": 220.75930004939437,
+      "errors": [],
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 144501.75835017866,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        },
+        "viewportBBoxMm": {
+          "x": 120.0,
+          "y": 98.0,
+          "z": 80.0
+        },
+        "units": "mm",
+        "areaMm2": 41491.83724821764,
+        "centerOfMassMm": {
+          "x": -25.97669505275574,
+          "y": 1.0668337445204571e-15,
+          "z": 25.401493782474816
+        },
+        "cadBoundsMm": {
+          "min": [
+            -60.0,
+            -40.0,
+            0.0
+          ],
+          "max": [
+            60.0,
+            40.0,
+            98.0
+          ]
+        },
+        "buildMs": 212.436,
+        "vertices": 1112,
+        "triangles": 1084,
+        "tolerance": 0.01,
+        "designHash": "42ceb0350e8ca4459e8b3abe439d2328038b82297a57ff062f34116a2ec240f0",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2
+      },
+      "status": "ok",
+      "diagnostics": [
+        {
+          "code": "TEMPLATE_STAGE_EXECUTION",
+          "severity": "info",
+          "featureId": null,
+          "operation": "build",
+          "field": null,
+          "message": "当前按固定模板执行真实几何阶段，actions 用于特征上下文；尚未支持任意操作图执行",
+          "suggestion": "使用受支持模板；任意特征图执行将在后续版本实现"
+        }
+      ],
+      "meshBBoxMm": {
+        "x": 120.0,
+        "y": 98.0,
+        "z": 80.0
+      },
+      "meshMetrics": {
+        "volumeMm3": 144505.64739737747,
+        "minimumTriangleAreaMm2": 0.011042272857655883,
+        "volumeRelativeError": 2.6913493947858725e-05
+      },
+      "stepRoundtrip": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 144501.75835017228,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        }
+      },
+      "materialProbes": [
+        {
+          "label": "base material",
+          "pointMm": [
+            59.0,
+            0,
+            4.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "upright material",
+          "pointMm": [
+            -56.0,
+            0,
+            53.0
+          ],
+          "inside": true,
+          "actualInside": true,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 1",
+          "pointMm": [
+            -40.0,
+            -20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 2",
+          "pointMm": [
+            40.0,
+            -20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 3",
+          "pointMm": [
+            -40.0,
+            20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        },
+        {
+          "label": "rectangular bore 4",
+          "pointMm": [
+            40.0,
+            20.0,
+            4.0
+          ],
+          "inside": false,
+          "actualInside": false,
+          "passed": true
+        }
+      ],
+      "stlParsed": {
+        "format": "binary-stl",
+        "triangleCount": 1084,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 98.0
+        },
+        "volumeMm3": 144505.64866212677,
+        "minimumTriangleAreaMm2": 0.011041992633181508,
+        "normalErrorCount": 0,
+        "verification": "stdlib binary triangle parser; not an independent CAD import test",
+        "volumeRelativeError": 2.6922246431655536e-05
+      },
+      "exports": {
+        "step": {
+          "httpStatus": 200,
+          "bytes": 81121,
+          "fileSchema": "'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'"
+        },
+        "stl": {
+          "httpStatus": 200,
+          "bytes": 54284
+        }
+      },
+      "passed": true
+    }
+  ],
+  "determinismConsistent": true,
+  "passed": true,
+  "summary": {
+    "goldenPassed": 10,
+    "repeatsPassed": 10,
+    "goNoGo": "GO",
+    "meshBBoxMaxErrorMm": 0.049723151243100006,
+    "stepBBoxMaxErrorMm": 0.0,
+    "stepVolumeMaxRelativeError": 4.410838278229713e-14
+  }
+}

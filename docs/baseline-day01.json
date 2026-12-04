@@ -1,0 +1,520 @@
+{
+  "phase": "legacy-before-day1-5-refactor",
+  "environment": {
+    "python": "3.12.2 (tags/v3.12.2:6abddd9, Feb  6 2024, 21:26:36) [MSC v.1937 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "packages": {
+      "cadquery": "2.8.0",
+      "cadquery-ocp": "7.9.3.1.1",
+      "fastapi": "0.143.0",
+      "pydantic": "2.14.1",
+      "pytest": "9.1.1",
+      "pytest-cov": "7.1.0",
+      "httpx": "0.28.1",
+      "hypothesis": "6.169.0",
+      "psutil": "7.2.2"
+    }
+  },
+  "healthStatus": 200,
+  "health": {
+    "ok": true,
+    "service": "aegis-cad",
+    "engine": "cadquery-occt",
+    "cadquery": true
+  },
+  "cases": [
+    {
+      "template": "bracket",
+      "prompt": "生成 L 型安装支架，底板120x80x8，立板高90x8，内侧R6，底板四孔直径10，两条加强筋",
+      "planStatus": 200,
+      "plan": {
+        "template": "bracket",
+        "actions": [
+          {
+            "op": "create_sketch",
+            "label": "创建底板草图",
+            "params": {
+              "profile": "rectangle",
+              "width": 120.0,
+              "depth": 80.0
+            }
+          },
+          {
+            "op": "extrude",
+            "label": "拉伸底板",
+            "params": {
+              "distance": 8.0
+            }
+          },
+          {
+            "op": "extrude_wall",
+            "label": "创建立板",
+            "params": {
+              "wallHeight": 90.0,
+              "thickness": 8.0
+            }
+          },
+          {
+            "op": "rib",
+            "label": "添加三角加强筋",
+            "params": {
+              "count": 2
+            }
+          },
+          {
+            "op": "fillet",
+            "label": "内侧圆角",
+            "params": {
+              "radius": 6.0
+            }
+          },
+          {
+            "op": "hole_wizard",
+            "label": "底板通孔向导",
+            "params": {
+              "diameter": 10.0,
+              "count": 4,
+              "depth": "through"
+            }
+          },
+          {
+            "op": "linear_pattern",
+            "label": "孔线性阵列",
+            "params": {
+              "count": 4,
+              "spacingX": 80.0,
+              "spacingY": 40.0
+            }
+          },
+          {
+            "op": "mirror",
+            "label": "对称镜像",
+            "params": {
+              "plane": "YZ"
+            }
+          }
+        ],
+        "warnings": [
+          "孔径大于底板厚度，已按贯穿孔处理"
+        ]
+      },
+      "buildStatus": 200,
+      "build": {
+        "id": "4580c3b3465e",
+        "template": "bracket",
+        "engine": "cadquery-occt",
+        "status": "ok",
+        "features": [
+          {
+            "op": "create_sketch",
+            "label": "创建底板草图",
+            "params": {
+              "profile": "rectangle",
+              "width": 120.0,
+              "depth": 80.0
+            }
+          },
+          {
+            "op": "extrude",
+            "label": "拉伸底板",
+            "params": {
+              "distance": 8.0
+            }
+          },
+          {
+            "op": "extrude_wall",
+            "label": "创建立板",
+            "params": {
+              "wallHeight": 90.0,
+              "thickness": 8.0
+            }
+          },
+          {
+            "op": "rib",
+            "label": "添加三角加强筋",
+            "params": {
+              "count": 2
+            }
+          },
+          {
+            "op": "fillet",
+            "label": "内侧圆角",
+            "params": {
+              "radius": 6.0
+            }
+          },
+          {
+            "op": "hole_wizard",
+            "label": "底板通孔向导",
+            "params": {
+              "diameter": 10.0,
+              "count": 4,
+              "depth": "through"
+            }
+          },
+          {
+            "op": "linear_pattern",
+            "label": "孔线性阵列",
+            "params": {
+              "count": 4,
+              "spacingX": 80.0,
+              "spacingY": 40.0
+            }
+          },
+          {
+            "op": "mirror",
+            "label": "对称镜像",
+            "params": {
+              "plane": "YZ"
+            }
+          }
+        ],
+        "warnings": [
+          "孔径大于底板厚度，已按贯穿孔处理"
+        ],
+        "files": {
+          "step": "/api/export/4580c3b3465e?format=step",
+          "stl": "/api/export/4580c3b3465e?format=stl"
+        },
+        "stats": {
+          "vertices": 196,
+          "triangles": 360,
+          "units": "mm"
+        }
+      },
+      "meshBBoxMm": {
+        "x": 120.0,
+        "y": 98.2,
+        "z": 88.8
+      },
+      "wallMs": 184.8090998828411,
+      "exports": {
+        "step": {
+          "status": 200,
+          "bytes": 93097
+        },
+        "stl": {
+          "status": 200,
+          "bytes": 62584
+        }
+      },
+      "stepRoundtrip": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 181732.65812964036,
+        "bboxMm": {
+          "x": 120.00000000000061,
+          "y": 80.00000000000061,
+          "z": 98.0
+        }
+      }
+    },
+    {
+      "template": "flange",
+      "prompt": "法兰传动轴，轴长180，主轴直径30，法兰直径45，法兰厚12",
+      "planStatus": 200,
+      "plan": {
+        "template": "flange",
+        "actions": [
+          {
+            "op": "revolve",
+            "label": "旋转生成轴体",
+            "params": {
+              "diameter": 30.0,
+              "length": 180.0
+            }
+          },
+          {
+            "op": "flange",
+            "label": "创建两端法兰",
+            "params": {
+              "diameter": 45.0,
+              "thickness": 12.0
+            }
+          },
+          {
+            "op": "hole_wizard",
+            "label": "法兰孔向导",
+            "params": {
+              "diameter": 8,
+              "count": 6,
+              "pattern": "circular"
+            }
+          },
+          {
+            "op": "circular_pattern",
+            "label": "六孔圆周阵列",
+            "params": {
+              "count": 6
+            }
+          },
+          {
+            "op": "keyway",
+            "label": "切除键槽",
+            "params": {
+              "width": 8,
+              "depth": 4,
+              "length": 50
+            }
+          }
+        ],
+        "warnings": []
+      },
+      "buildStatus": 200,
+      "build": {
+        "id": "1e9a95b06869",
+        "template": "flange",
+        "engine": "cadquery-occt",
+        "status": "ok",
+        "features": [
+          {
+            "op": "revolve",
+            "label": "旋转生成轴体",
+            "params": {
+              "diameter": 30.0,
+              "length": 180.0
+            }
+          },
+          {
+            "op": "flange",
+            "label": "创建两端法兰",
+            "params": {
+              "diameter": 45.0,
+              "thickness": 12.0
+            }
+          },
+          {
+            "op": "hole_wizard",
+            "label": "法兰孔向导",
+            "params": {
+              "diameter": 8,
+              "count": 6,
+              "pattern": "circular"
+            }
+          },
+          {
+            "op": "circular_pattern",
+            "label": "六孔圆周阵列",
+            "params": {
+              "count": 6
+            }
+          },
+          {
+            "op": "keyway",
+            "label": "切除键槽",
+            "params": {
+              "width": 8,
+              "depth": 4,
+              "length": 50
+            }
+          }
+        ],
+        "warnings": [],
+        "files": {
+          "step": "/api/export/1e9a95b06869?format=step",
+          "stl": "/api/export/1e9a95b06869?format=stl"
+        },
+        "stats": {
+          "vertices": 150,
+          "triangles": 288,
+          "units": "mm"
+        }
+      },
+      "meshBBoxMm": {
+        "x": 45.0,
+        "y": 180.0,
+        "z": 45.0
+      },
+      "wallMs": 259.44840000011027,
+      "exports": {
+        "step": {
+          "status": 200,
+          "bytes": 200443
+        },
+        "stl": {
+          "status": 200,
+          "bytes": 196884
+        }
+      },
+      "stepRoundtrip": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 139417.7952493087,
+        "bboxMm": {
+          "x": 45.0,
+          "y": 45.0,
+          "z": 180.0
+        }
+      }
+    },
+    {
+      "template": "gearbox",
+      "prompt": "齿轮箱壳体160x120x80，壁厚6，圆角R3",
+      "planStatus": 200,
+      "plan": {
+        "template": "gearbox",
+        "actions": [
+          {
+            "op": "create_sketch",
+            "label": "创建壳体外轮廓",
+            "params": {
+              "profile": "rounded rectangle",
+              "width": 160.0,
+              "depth": 120.0,
+              "height": 80.0
+            }
+          },
+          {
+            "op": "extrude",
+            "label": "拉伸壳体",
+            "params": {
+              "distance": 80.0
+            }
+          },
+          {
+            "op": "shell",
+            "label": "抽壳",
+            "params": {
+              "thickness": 6.0
+            }
+          },
+          {
+            "op": "pocket",
+            "label": "顶部检修窗口",
+            "params": {
+              "depth": 20
+            }
+          },
+          {
+            "op": "boss",
+            "label": "创建安装耳",
+            "params": {
+              "count": 4,
+              "diameter": 10.0
+            }
+          },
+          {
+            "op": "fillet",
+            "label": "壳体边缘圆角",
+            "params": {
+              "radius": 3.0
+            }
+          },
+          {
+            "op": "mirror",
+            "label": "对称安装细节",
+            "params": {
+              "plane": "YZ"
+            }
+          }
+        ],
+        "warnings": []
+      },
+      "buildStatus": 200,
+      "build": {
+        "id": "ff5e17106963",
+        "template": "gearbox",
+        "engine": "cadquery-occt",
+        "status": "ok",
+        "features": [
+          {
+            "op": "create_sketch",
+            "label": "创建壳体外轮廓",
+            "params": {
+              "profile": "rounded rectangle",
+              "width": 160.0,
+              "depth": 120.0,
+              "height": 80.0
+            }
+          },
+          {
+            "op": "extrude",
+            "label": "拉伸壳体",
+            "params": {
+              "distance": 80.0
+            }
+          },
+          {
+            "op": "shell",
+            "label": "抽壳",
+            "params": {
+              "thickness": 6.0
+            }
+          },
+          {
+            "op": "pocket",
+            "label": "顶部检修窗口",
+            "params": {
+              "depth": 20
+            }
+          },
+          {
+            "op": "boss",
+            "label": "创建安装耳",
+            "params": {
+              "count": 4,
+              "diameter": 10.0
+            }
+          },
+          {
+            "op": "fillet",
+            "label": "壳体边缘圆角",
+            "params": {
+              "radius": 3.0
+            }
+          },
+          {
+            "op": "mirror",
+            "label": "对称安装细节",
+            "params": {
+              "plane": "YZ"
+            }
+          }
+        ],
+        "warnings": [],
+        "files": {
+          "step": "/api/export/ff5e17106963?format=step",
+          "stl": "/api/export/ff5e17106963?format=stl"
+        },
+        "stats": {
+          "vertices": 216,
+          "triangles": 408,
+          "units": "mm"
+        }
+      },
+      "meshBBoxMm": {
+        "x": 160.0,
+        "y": 82.0,
+        "z": 120.0
+      },
+      "wallMs": 200.19049989059567,
+      "exports": {
+        "step": {
+          "status": 200,
+          "bytes": 121091
+        },
+        "stl": {
+          "status": 200,
+          "bytes": 103884
+        }
+      },
+      "stepRoundtrip": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 356413.0636516257,
+        "bboxMm": {
+          "x": 160.0,
+          "y": 120.0,
+          "z": 80.0
+        }
+      }
+    }
+  ],
+  "knownRisks": [
+    "Formal mesh is hand-built preview_mesh, not B-Rep tessellation.",
+    "stats only contains vertices/triangles/units; valid/solidCount/volumeMm3/bboxMm/buildMs missing.",
+    "Fillet exceptions swallowed; requested radius may not be applied.",
+    "Features in response are labels/plan, not executed graph.",
+    "Bracket ribs may remain disconnected and produce multiple solids."
+  ]
+}

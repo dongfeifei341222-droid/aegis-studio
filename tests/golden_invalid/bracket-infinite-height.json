@@ -1,0 +1,20 @@
+{
+  "id": "bracket-infinite-height",
+  "request": {
+    "template": "bracket",
+    "model": {
+      "wallHeight": "Infinity"
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "kind": "schema",
+    "httpStatus": 422,
+    "status": "error",
+    "diagnosticCode": "DSL_INVALID"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "id": "gearbox-small",
+  "request": {
+    "template": "gearbox",
+    "model": {
+      "width": 120,
+      "depth": 100,
+      "height": 60,
+      "wallThicknessBox": 5,
+      "radius": 2,
+      "holeDiameter": 8
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "solidCount": 1,
+    "bboxMm": {
+      "x": 120,
+      "y": 100,
+      "z": 60
+    },
+    "meshBBoxToleranceMm": 0.1,
+    "stepBBoxToleranceMm": 0.05,
+    "stepVolumeRelativeTolerance": 0.001,
+    "probes": [
+      {
+        "label": "closed cavity floor",
+        "pointMm": [
+          0,
+          0,
+          2.5
+        ],
+        "inside": true
+      },
+      {
+        "label": "top cavity center",
+        "pointMm": [
+          0,
+          0,
+          59.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "side wall",
+        "pointMm": [
+          57.5,
+          0,
+          30.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "mount bore 1-1",
+        "pointMm": [
+          -48.0,
+          -38.0,
+          3.75
+        ],
+        "inside": false
+      },
+      {
+        "label": "mount bore 1-2",
+        "pointMm": [
+          -48.0,
+          38.0,
+          3.75
+        ],
+        "inside": false
+      },
+      {
+        "label": "mount bore 2-1",
+        "pointMm": [
+          48.0,
+          -38.0,
+          3.75
+        ],
+        "inside": false
+      },
+      {
+        "label": "mount bore 2-2",
+        "pointMm": [
+          48.0,
+          38.0,
+          3.75
+        ],
+        "inside": false
+      }
+    ],
+    "meshVolumeRelativeTolerance": 0.005
+  },
+  "purpose": "Small housing with reduced hole size.",
+  "suite": "phase1-initial"
+}

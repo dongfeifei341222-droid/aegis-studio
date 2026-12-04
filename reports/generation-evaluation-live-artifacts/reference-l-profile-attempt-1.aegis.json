@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "2.0",
+  "documentId": "00000000-0000-4000-8000-000000000001",
+  "name": "平面L形板",
+  "units": "mm",
+  "coordinateSystem": "RH_Z_UP",
+  "tolerance": 0.01,
+  "parameters": {
+    "totalWidth": 100.0,
+    "totalHeight": 100.0,
+    "thickness": 8.0,
+    "armWidth": 40.0,
+    "holeDiameter": 18.0,
+    "holeX": 20.0,
+    "holeY": 80.0
+  },
+  "parameterExpressions": {
+    "toolHeight": {
+      "op": "add",
+      "args": [
+        "$thickness",
+        2
+      ]
+    },
+    "holeZ": {
+      "op": "negate",
+      "args": [
+        1
+      ]
+    }
+  },
+  "readOnlyParameters": [],
+  "features": [
+    {
+      "id": "base",
+      "op": "polygon_extrude",
+      "label": "L形板主体",
+      "inputs": [],
+      "params": {
+        "height": "$thickness",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "$totalWidth",
+            0
+          ],
+          [
+            "$totalWidth",
+            "$armWidth"
+          ],
+          [
+            "$armWidth",
+            "$armWidth"
+          ],
+          [
+            "$armWidth",
+            "$totalHeight"
+          ],
+          [
+            0,
+            "$totalHeight"
+          ]
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "holeTool",
+      "op": "cylinder",
+      "label": "孔刀具",
+      "inputs": [],
+      "params": {
+        "diameter": "$holeDiameter",
+        "height": "$toolHeight",
+        "axis": "Z",
+        "position": [
+          "$holeX",
+          "$holeY",
+          "$holeZ"
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "part",
+      "op": "cut",
+      "label": "L形板",
+      "inputs": [
+        "base",
+        "holeTool"
+      ],
+      "params": {},
+      "suppressed": false
+    }
+  ],
+  "outputId": "part"
+}

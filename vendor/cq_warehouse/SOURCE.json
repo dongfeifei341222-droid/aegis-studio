@@ -1,0 +1,124 @@
+{
+  "repository": "https://github.com/gumyr/cq_warehouse",
+  "commit": "daa46507ecc429c0e2dce11d9d5ffd09b12a42af",
+  "author": "Gumyr",
+  "copyright": "Copyright 2021-2022 Gumyr",
+  "license": "Apache-2.0",
+  "retrieved": "2026-10-16",
+  "files": [
+    {
+      "path": "button_head_parameters.csv",
+      "sha256": "e521320f19d60dfd40ddab8b8b4dc92fd0cfbd9a326aed8b56dee50f854639eb",
+      "upstreamPath": "src/cq_warehouse/button_head_parameters.csv",
+      "modified": false
+    },
+    {
+      "path": "button_head_with_collar_parameters.csv",
+      "sha256": "7b46b1f379fbccbedddc4ddc380ea98138dd7fb2389373937433656947dd4995",
+      "upstreamPath": "src/cq_warehouse/button_head_with_collar_parameters.csv",
+      "modified": false
+    },
+    {
+      "path": "cheese_head_parameters.csv",
+      "sha256": "81b9a05db635d45a44c54730bfada0ceee8d585c3829b76a77680acd562a974a",
+      "upstreamPath": "src/cq_warehouse/cheese_head_parameters.csv",
+      "modified": false
+    },
+    {
+      "path": "countersunk_head_parameters.csv",
+      "sha256": "0d3a09a1dc80e281ce18c2a9528307743b3b6c05ebf4e880464105ceb0e6cfc9",
+      "upstreamPath": "src/cq_warehouse/countersunk_head_parameters.csv",
+      "modified": false
+    },
+    {
+      "path": "hex_head_parameters.csv",
+      "sha256": "67d485d7a69d9a5a578048c1dfbfbfd1af3c98e44738c25fa0ea1610a2cc035b",
+      "upstreamPath": "src/cq_warehouse/hex_head_parameters.csv",
+      "modified": false
+    },
+    {
+      "path": "hex_head_with_flange_parameters.csv",
+      "sha256": "9bcc7bf88348f90d4201020691d877048ad0e409ea7ca437bfe2d069da1be727",
+      "upstreamPath": "src/cq_warehouse/hex_head_with_flange_parameters.csv",
+      "modified": false
+    },
+    {
+      "path": "hex_nut_parameters.csv",
+      "sha256": "f12d3de3c81b3dd44cc923bfb67fcab47ceb9c5a594ab2720a68f7e6d8309c80",
+      "upstreamPath": "src/cq_warehouse/hex_nut_parameters.csv",
+      "modified": false
+    },
+    {
+      "path": "hex_nut_with_flange_parameters.csv",
+      "sha256": "c4a2bb92387c31fe792eabcf259a396319e9ca8559e362900438a5b7f67206d8",
+      "upstreamPath": "src/cq_warehouse/hex_nut_with_flange_parameters.csv",
+      "modified": false
+    },
+    {
+      "path": "nominal_screw_lengths.csv",
+      "sha256": "f8b0c1ab05f372283284f2840147d5b60f33f3c942e2df2e24070e8d566f8a86",
+      "upstreamPath": "src/cq_warehouse/nominal_screw_lengths.csv",
+      "modified": false
+    },
+    {
+      "path": "pan_head_parameters.csv",
+      "sha256": "684eb75c43c536ebc860c1b5b5b24c5f553745e728657820bca22187ef43f828",
+      "upstreamPath": "src/cq_warehouse/pan_head_parameters.csv",
+      "modified": false
+    },
+    {
+      "path": "plain_washer_parameters.csv",
+      "sha256": "661e5433662b9779a2ba35debd08fe27aa95cbb6bef892833ed6e5b2085ccbbc",
+      "upstreamPath": "src/cq_warehouse/plain_washer_parameters.csv",
+      "modified": false
+    },
+    {
+      "path": "setscrew_parameters.csv",
+      "sha256": "4ecbffb74d0dfbd2beaccf46c1dbef4ba08f82498d415ee725632fb96d1ea490",
+      "upstreamPath": "src/cq_warehouse/setscrew_parameters.csv",
+      "modified": false
+    },
+    {
+      "path": "single_row_angular_contact_ball_bearing_parameters.csv",
+      "sha256": "5c3c91f2188d2561c3d5fc2452790d3794a95d64003ba86842e522da5d8cb716",
+      "upstreamPath": "src/cq_warehouse/single_row_angular_contact_ball_bearing_parameters.csv",
+      "modified": false
+    },
+    {
+      "path": "single_row_capped_deep_groove_ball_bearing_parameters.csv",
+      "sha256": "bbe683a48e9fdd4cf9b074d9796e1df61941cca4c8297407ce8f0c961ec83ace",
+      "upstreamPath": "src/cq_warehouse/single_row_capped_deep_groove_ball_bearing_parameters.csv",
+      "modified": false
+    },
+    {
+      "path": "single_row_cylindrical_roller_bearing_parameters.csv",
+      "sha256": "07da70f6ad11e48714097e9fc72fb415604f877c8ccf1750c1e65b33cc16ed1e",
+      "upstreamPath": "src/cq_warehouse/single_row_cylindrical_roller_bearing_parameters.csv",
+      "modified": false
+    },
+    {
+      "path": "single_row_deep_groove_ball_bearing_parameters.csv",
+      "sha256": "ae46c9ac7d60639f29552a2dfe6087c8a546301f8990d57c68ba874adaabb18b",
+      "upstreamPath": "src/cq_warehouse/single_row_deep_groove_ball_bearing_parameters.csv",
+      "modified": false
+    },
+    {
+      "path": "single_row_tapered_roller_bearing_parameters.csv",
+      "sha256": "73b9b0ea636ad93d10ae01996df8f40844a679ac8c2d667b9f966f2d6e2840f4",
+      "upstreamPath": "src/cq_warehouse/single_row_tapered_roller_bearing_parameters.csv",
+      "modified": false
+    },
+    {
+      "path": "socket_head_cap_parameters.csv",
+      "sha256": "d9266c2164d1bfbb1b858a11c44be93e550106391dc1197db2dfe446c35f822d",
+      "upstreamPath": "src/cq_warehouse/socket_head_cap_parameters.csv",
+      "modified": false
+    },
+    {
+      "path": "square_nut_parameters.csv",
+      "sha256": "e5a7a93d915a5e05d0adf0c9f77df4b79b00b4f43e341a571480db1d3f86f412",
+      "upstreamPath": "src/cq_warehouse/square_nut_parameters.csv",
+      "modified": false
+    }
+  ]
+}

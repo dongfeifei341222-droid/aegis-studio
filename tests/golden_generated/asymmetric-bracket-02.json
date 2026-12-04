@@ -1,0 +1,90 @@
+{
+  "id": "asymmetric-bracket-02",
+  "document": {
+    "schemaVersion": "2.0",
+    "documentId": "cd9fa730-2f98-477c-802e-80a79247d8d2",
+    "name": "generated asymmetric bracket",
+    "units": "mm",
+    "coordinateSystem": "RH_Z_UP",
+    "tolerance": 0.01,
+    "parameters": {},
+    "features": [
+      {
+        "id": "foot",
+        "op": "polygon_extrude",
+        "label": "foot",
+        "params": {
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              70,
+              0
+            ],
+            [
+              70,
+              10
+            ],
+            [
+              35,
+              10
+            ],
+            [
+              35,
+              30
+            ],
+            [
+              10,
+              30
+            ],
+            [
+              10,
+              50
+            ],
+            [
+              0,
+              50
+            ]
+          ],
+          "height": 6
+        },
+        "inputs": [],
+        "suppressed": false
+      },
+      {
+        "id": "upright",
+        "op": "box",
+        "label": "upright",
+        "params": {
+          "width": 5,
+          "depth": 27.500000000000004,
+          "height": 42.5,
+          "position": [
+            2.5,
+            13.750000000000002,
+            0
+          ]
+        },
+        "inputs": [],
+        "suppressed": false
+      },
+      {
+        "id": "bracket",
+        "op": "union",
+        "label": "bracket",
+        "params": {},
+        "inputs": [
+          "foot",
+          "upright"
+        ],
+        "suppressed": false
+      }
+    ],
+    "outputId": "bracket"
+  },
+  "expected": {
+    "volumeMm3": 14618.75
+  }
+}

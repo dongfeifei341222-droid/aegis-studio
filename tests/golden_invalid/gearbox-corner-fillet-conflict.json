@@ -1,0 +1,27 @@
+{
+  "id": "gearbox-corner-fillet-conflict",
+  "request": {
+    "template": "gearbox",
+    "model": {
+      "width": 160,
+      "depth": 120,
+      "height": 80,
+      "wallThicknessBox": 15,
+      "radius": 3,
+      "holeDiameter": 10
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "kind": "kernel",
+    "httpStatus": 200,
+    "status": "error",
+    "diagnosticCode": "FILLET_FAILED",
+    "operation": "fillet",
+    "requireFeatureId": true
+  }
+}

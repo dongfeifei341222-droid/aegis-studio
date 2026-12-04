@@ -1,0 +1,23 @@
+{
+  "id": "flange-fractional-hole-count",
+  "request": {
+    "template": "flange",
+    "model": {
+      "holeCount": 6.5
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "kind": "schema",
+    "httpStatus": 422,
+    "status": "error",
+    "diagnosticCode": "PARAM_OUT_OF_RANGE",
+    "requireFeatureId": true,
+    "operation": "hole_wizard",
+    "field": "model.holeCount"
+  }
+}

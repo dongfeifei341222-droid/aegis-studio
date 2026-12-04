@@ -1,0 +1,107 @@
+{
+  "frozen": true,
+  "status": "ok",
+  "remoteModelCalls": 0,
+  "health": {
+    "ok": true,
+    "service": "aegis-cad",
+    "version": "0.3.0",
+    "engine": "cadquery-occt",
+    "cadquery": true,
+    "versions": {
+      "cadquery": "2.8.0",
+      "occt": "7.9.3.1",
+      "python": "3.12.2"
+    },
+    "capabilities": {
+      "templates": [
+        "bracket",
+        "flange",
+        "gearbox",
+        "box"
+      ],
+      "documentSchema": "1.0",
+      "documentSchemas": [
+        "1.0",
+        "2.0"
+      ],
+      "geometrySource": "B-Rep",
+      "generalFeatureExecution": true,
+      "imageDescriptionPlanning": true
+    }
+  },
+  "publicAssets": true,
+  "jobState": "succeeded",
+  "resources": {
+    "peakRssBytes": 371392512,
+    "cpuSeconds": 1.094,
+    "wallSeconds": 3.406,
+    "limitMode": "watchdog",
+    "memoryLimitBytes": 1073741824,
+    "cpuLimitSeconds": 60
+  },
+  "diagnostics": [],
+  "stats": {
+    "valid": true,
+    "solidCount": 1,
+    "volumeMm3": 18240.0,
+    "bboxMm": {
+      "x": 60.0,
+      "y": 40.0,
+      "z": 8.0
+    },
+    "viewportBBoxMm": {
+      "x": 60.0,
+      "y": 8.0,
+      "z": 40.0
+    },
+    "units": "mm",
+    "outerEnvelopeVolumeMm3": 19200.0,
+    "areaMm2": 6656.0,
+    "centerOfMassMm": {
+      "x": -4.412893052923457e-19,
+      "y": 1.246566203087895e-16,
+      "z": 3.8947368421052633
+    },
+    "cadBoundsMm": {
+      "min": [
+        -30.0,
+        -20.0,
+        0.0
+      ],
+      "max": [
+        30.0,
+        20.0,
+        8.0
+      ]
+    },
+    "buildMs": 167.581,
+    "vertices": 48,
+    "triangles": 28,
+    "tolerance": 0.01,
+    "designHash": "481a486f2e044486ebceda8291719760c02d255d9fd13d957aa2736e7a815dc2",
+    "meshLinearToleranceMm": 0.1,
+    "meshAngularToleranceRad": 0.2,
+    "cacheHits": 0,
+    "cacheEntries": 3,
+    "timings": {
+      "featureGraphMs": 79.814,
+      "validationMs": 4.213,
+      "meshMs": 18.338,
+      "exportMs": 65.023
+    }
+  },
+  "exports": {
+    "step": {
+      "bytes": 29117,
+      "sha256": "70d3fb589885d50bed5c806491d9d0220314b05bd4a4d5eafa7fd440b86bcee7"
+    },
+    "stl": {
+      "bytes": 1484,
+      "sha256": "90dce04998150057dc9aeccc425fd06e82e31befed8918f7e0c5fe897d8524f9"
+    }
+  },
+  "stepVolumeMm3": 18240.0,
+  "assetSha256": "adc9ffa72e5924c19529648bf2292d41ff94278684662b1eac8940382a5c58c3",
+  "elapsedSeconds": 4.295
+}

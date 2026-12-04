@@ -1,0 +1,171 @@
+{
+  "id": "flange-long",
+  "request": {
+    "template": "flange",
+    "model": {
+      "shaftLength": 250,
+      "shaftDiameter": 40,
+      "flangeDiameter": 80,
+      "flangeThickness": 16,
+      "keyWidth": 10,
+      "keyDepth": 5,
+      "keyLength": 70
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "solidCount": 1,
+    "bboxMm": {
+      "x": 80,
+      "y": 80,
+      "z": 250
+    },
+    "meshBBoxToleranceMm": 0.1,
+    "stepBBoxToleranceMm": 0.05,
+    "stepVolumeRelativeTolerance": 0.001,
+    "probes": [
+      {
+        "label": "shaft center",
+        "pointMm": [
+          0,
+          0,
+          125.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "near-end shaft core",
+        "pointMm": [
+          0,
+          0,
+          8.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "keyway midsection",
+        "pointMm": [
+          0,
+          17.5,
+          125.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 1 at z 8.0",
+        "pointMm": [
+          30.0,
+          0.0,
+          8.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 2 at z 8.0",
+        "pointMm": [
+          15.000000000000004,
+          25.980762113533157,
+          8.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 3 at z 8.0",
+        "pointMm": [
+          -14.999999999999993,
+          25.98076211353316,
+          8.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 4 at z 8.0",
+        "pointMm": [
+          -30.0,
+          3.67394039744206e-15,
+          8.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 5 at z 8.0",
+        "pointMm": [
+          -15.000000000000014,
+          -25.980762113533153,
+          8.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 6 at z 8.0",
+        "pointMm": [
+          15.000000000000004,
+          -25.980762113533157,
+          8.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 1 at z 242.0",
+        "pointMm": [
+          30.0,
+          0.0,
+          242.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 2 at z 242.0",
+        "pointMm": [
+          15.000000000000004,
+          25.980762113533157,
+          242.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 3 at z 242.0",
+        "pointMm": [
+          -14.999999999999993,
+          25.98076211353316,
+          242.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 4 at z 242.0",
+        "pointMm": [
+          -30.0,
+          3.67394039744206e-15,
+          242.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 5 at z 242.0",
+        "pointMm": [
+          -15.000000000000014,
+          -25.980762113533153,
+          242.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 6 at z 242.0",
+        "pointMm": [
+          15.000000000000004,
+          -25.980762113533157,
+          242.0
+        ],
+        "inside": false
+      }
+    ],
+    "meshVolumeRelativeTolerance": 0.005
+  },
+  "purpose": "Long shaft with larger journal and flanges.",
+  "suite": "phase1-initial"
+}

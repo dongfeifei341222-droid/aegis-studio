@@ -1,0 +1,4237 @@
+{
+  "phase": "generated-feature-graph-release",
+  "generatedAt": "2026-10-12T03:59:10Z",
+  "seed": 20261012,
+  "passed": true,
+  "fixtureCount": 50,
+  "compositionFamilies": 10,
+  "cold": [
+    {
+      "id": "asymmetric-bracket-01",
+      "coldMs": 86.2052000593394,
+      "volumeMm3": 10270.349999999999,
+      "stepVolumeMm3": 10270.35,
+      "stepBBoxMm": {
+        "x": 50.0,
+        "y": 42.0,
+        "z": 35.7
+      },
+      "meshBBoxMm": {
+        "x": 50.0,
+        "y": 35.699999999999996,
+        "z": 42.0
+      },
+      "meshVolumeMm3": 10270.350000000002,
+      "meshHash": "cf0e794964fb7b3bcf4e5ee5855c190808ba88cdd7a4f9005b77c8b6b166aa2f",
+      "stl": {
+        "triangles": 32,
+        "bboxMm": {
+          "x": 50.0,
+          "y": 42.0,
+          "z": 35.70000076293945
+        },
+        "volumeMm3": 10270.35014476776,
+        "bytes": 1684
+      },
+      "meshVertices": 54,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 10270.349999999999,
+        "bboxMm": {
+          "x": 50.0,
+          "y": 42.0,
+          "z": 35.699999999999996
+        },
+        "viewportBBoxMm": {
+          "x": 50.0,
+          "y": 35.699999999999996,
+          "z": 42.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 74969.99999999999,
+        "areaMm2": 5053.139999999999,
+        "centerOfMassMm": {
+          "x": 12.437343907461775,
+          "y": 14.478624633045614,
+          "z": 8.961992288480918
+        },
+        "cadBoundsMm": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            50.0,
+            42.0,
+            35.699999999999996
+          ]
+        },
+        "buildMs": 85.185,
+        "vertices": 54,
+        "triangles": 32,
+        "tolerance": 0.01,
+        "designHash": "49c222612cf9e31c43032526d77fe4c08c2bb5f39e970e4d9650a2530466aae4",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 3
+      }
+    },
+    {
+      "id": "asymmetric-bracket-02",
+      "coldMs": 82.60490000247955,
+      "volumeMm3": 14618.749999999998,
+      "stepVolumeMm3": 14618.749999999998,
+      "stepBBoxMm": {
+        "x": 70.0,
+        "y": 50.0,
+        "z": 42.5
+      },
+      "meshBBoxMm": {
+        "x": 70.0,
+        "y": 42.5,
+        "z": 50.0
+      },
+      "meshVolumeMm3": 14618.750000000004,
+      "meshHash": "b3c70627d33408256b8b7c9a46d9bd30337fcaff9dc912586d6a5e2814d76728",
+      "stl": {
+        "triangles": 40,
+        "bboxMm": {
+          "x": 70.0,
+          "y": 50.0,
+          "z": 42.5
+        },
+        "volumeMm3": 14618.750000000004,
+        "bytes": 2084
+      },
+      "meshVertices": 66,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 14618.749999999998,
+        "bboxMm": {
+          "x": 70.0,
+          "y": 50.0,
+          "z": 42.5
+        },
+        "viewportBBoxMm": {
+          "x": 70.0,
+          "y": 42.5,
+          "z": 50.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 148750.0,
+        "areaMm2": 7012.5,
+        "centerOfMassMm": {
+          "x": 16.352073535699017,
+          "y": 15.186511329628043,
+          "z": 10.295318512184698
+        },
+        "cadBoundsMm": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            70.0,
+            50.0,
+            42.5
+          ]
+        },
+        "buildMs": 81.493,
+        "vertices": 66,
+        "triangles": 40,
+        "tolerance": 0.01,
+        "designHash": "932a45edff64e96f6c1a939f8200b4704beeb8654a5581be27c867f85ff7a950",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 3
+      }
+    },
+    {
+      "id": "asymmetric-bracket-03",
+      "coldMs": 64.87649981863797,
+      "volumeMm3": 8417.9375,
+      "stepVolumeMm3": 8417.9375,
+      "stepBBoxMm": {
+        "x": 36.0,
+        "y": 35.0,
+        "z": 29.75
+      },
+      "meshBBoxMm": {
+        "x": 36.0,
+        "y": 29.75,
+        "z": 35.0
+      },
+      "meshVolumeMm3": 8417.937499999998,
+      "meshHash": "8cd8cffb4dfea0faab8d8daa51c5a43939396e86f4457d6d194260cfa308cf66",
+      "stl": {
+        "triangles": 32,
+        "bboxMm": {
+          "x": 36.0,
+          "y": 35.0,
+          "z": 29.75
+        },
+        "volumeMm3": 8417.937499999998,
+        "bytes": 1684
+      },
+      "meshVertices": 54,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 8417.9375,
+        "bboxMm": {
+          "x": 36.0,
+          "y": 35.0,
+          "z": 29.75
+        },
+        "viewportBBoxMm": {
+          "x": 36.0,
+          "y": 29.75,
+          "z": 35.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 37485.0,
+        "areaMm2": 4047.875,
+        "centerOfMassMm": {
+          "x": 11.924873967049532,
+          "y": 13.83476040746323,
+          "z": 7.039388545293906
+        },
+        "cadBoundsMm": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            36.0,
+            35.0,
+            29.75
+          ]
+        },
+        "buildMs": 64.245,
+        "vertices": 54,
+        "triangles": 32,
+        "tolerance": 0.01,
+        "designHash": "b6d6864954cd922cbbaa133effd006e831d356d0ece45ebb6d12d7e97a595e48",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 3
+      }
+    },
+    {
+      "id": "asymmetric-bracket-04",
+      "coldMs": 65.83929993212223,
+      "volumeMm3": 15009.000000000007,
+      "stepVolumeMm3": 15009.000000000007,
+      "stepBBoxMm": {
+        "x": 80.0,
+        "y": 60.0,
+        "z": 51.0
+      },
+      "meshBBoxMm": {
+        "x": 80.0,
+        "y": 51.0,
+        "z": 60.0
+      },
+      "meshVolumeMm3": 15009.0,
+      "meshHash": "ccceb37a459cdb2104553af00f4506bba269ee9a646011488efa3544c13584f4",
+      "stl": {
+        "triangles": 32,
+        "bboxMm": {
+          "x": 80.0,
+          "y": 60.0,
+          "z": 51.0
+        },
+        "volumeMm3": 15009.0,
+        "bytes": 1684
+      },
+      "meshVertices": 54,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 15009.000000000007,
+        "bboxMm": {
+          "x": 80.0,
+          "y": 60.0,
+          "z": 51.0
+        },
+        "viewportBBoxMm": {
+          "x": 80.0,
+          "y": 51.0,
+          "z": 60.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 244800.0,
+        "areaMm2": 7628.0,
+        "centerOfMassMm": {
+          "x": 12.967319608235064,
+          "y": 17.667299620227865,
+          "z": 15.614931041375176
+        },
+        "cadBoundsMm": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            80.0,
+            60.0,
+            51.0
+          ]
+        },
+        "buildMs": 64.96,
+        "vertices": 54,
+        "triangles": 32,
+        "tolerance": 0.01,
+        "designHash": "b3a35a18fc8a992a33cdd4e97fc7d87c95ae738a7f4127e9d94b30cb189b0ef4",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 3
+      }
+    },
+    {
+      "id": "asymmetric-bracket-05",
+      "coldMs": 64.46560006588697,
+      "volumeMm3": 15090.937500000002,
+      "stepVolumeMm3": 15090.9375,
+      "stepBBoxMm": {
+        "x": 55.0,
+        "y": 45.0,
+        "z": 38.25
+      },
+      "meshBBoxMm": {
+        "x": 55.0,
+        "y": 38.25,
+        "z": 45.0
+      },
+      "meshVolumeMm3": 15090.9375,
+      "meshHash": "cd4d61e105ec18c894a362c1cc148575c1bd84cde910e326630527ee2fce728d",
+      "stl": {
+        "triangles": 32,
+        "bboxMm": {
+          "x": 55.0,
+          "y": 45.0,
+          "z": 38.25
+        },
+        "volumeMm3": 15090.9375,
+        "bytes": 1684
+      },
+      "meshVertices": 54,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 15090.937500000002,
+        "bboxMm": {
+          "x": 55.0,
+          "y": 45.0,
+          "z": 38.25
+        },
+        "viewportBBoxMm": {
+          "x": 55.0,
+          "y": 38.25,
+          "z": 45.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 94668.75,
+        "areaMm2": 6818.875,
+        "centerOfMassMm": {
+          "x": 17.16111697831894,
+          "y": 17.337415356898802,
+          "z": 8.05778250605703
+        },
+        "cadBoundsMm": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            55.0,
+            45.0,
+            38.25
+          ]
+        },
+        "buildMs": 63.868,
+        "vertices": 54,
+        "triangles": 32,
+        "tolerance": 0.01,
+        "designHash": "d995963585f4980744039399d2993a74405893b8a28c40ddfb85cfe8d459d4aa",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 3
+      }
+    },
+    {
+      "id": "box-01",
+      "coldMs": 28.382099932059646,
+      "volumeMm3": 2592.0,
+      "stepVolumeMm3": 2592.0,
+      "stepBBoxMm": {
+        "x": 24.0,
+        "y": 18.0,
+        "z": 6.0
+      },
+      "meshBBoxMm": {
+        "x": 24.0,
+        "y": 6.0,
+        "z": 18.0
+      },
+      "meshVolumeMm3": 2592.0,
+      "meshHash": "5e6d6cd99c22bf118e6f50ff7764b6d23794b2f088a3e596e4257acc2b660976",
+      "stl": {
+        "triangles": 12,
+        "bboxMm": {
+          "x": 24.0,
+          "y": 18.0,
+          "z": 6.0
+        },
+        "volumeMm3": 2592.0,
+        "bytes": 684
+      },
+      "meshVertices": 24,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 2592.0,
+        "bboxMm": {
+          "x": 24.0,
+          "y": 18.0,
+          "z": 6.0
+        },
+        "viewportBBoxMm": {
+          "x": 24.0,
+          "y": 6.0,
+          "z": 18.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 2592.0,
+        "areaMm2": 1368.0,
+        "centerOfMassMm": {
+          "x": 1.0202743999448777e-16,
+          "y": 2.741291418827547e-17,
+          "z": 3.0
+        },
+        "cadBoundsMm": {
+          "min": [
+            -12.0,
+            -9.0,
+            0.0
+          ],
+          "max": [
+            12.0,
+            9.0,
+            6.0
+          ]
+        },
+        "buildMs": 28.005,
+        "vertices": 24,
+        "triangles": 12,
+        "tolerance": 0.01,
+        "designHash": "31907fcd8f54f9811317ad1dc7ecee74889468eb4b8597d0c09814019e87750d",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 1
+      }
+    },
+    {
+      "id": "box-02",
+      "coldMs": 30.403299955651164,
+      "volumeMm3": 9999.999999999998,
+      "stepVolumeMm3": 9999.999999999998,
+      "stepBBoxMm": {
+        "x": 40.0,
+        "y": 25.0,
+        "z": 10.0
+      },
+      "meshBBoxMm": {
+        "x": 40.0,
+        "y": 10.0,
+        "z": 25.0
+      },
+      "meshVolumeMm3": 9999.999999999998,
+      "meshHash": "cbd20db287f6f25b4f3390d06a09d4831033a2f1dc1adacd203ba4a1f7529469",
+      "stl": {
+        "triangles": 12,
+        "bboxMm": {
+          "x": 40.0,
+          "y": 25.0,
+          "z": 10.0
+        },
+        "volumeMm3": 9999.999999999998,
+        "bytes": 684
+      },
+      "meshVertices": 24,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 9999.999999999998,
+        "bboxMm": {
+          "x": 40.0,
+          "y": 25.0,
+          "z": 10.0
+        },
+        "viewportBBoxMm": {
+          "x": 40.0,
+          "y": 10.0,
+          "z": 25.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 10000.0,
+        "areaMm2": 3299.999999999999,
+        "centerOfMassMm": {
+          "x": -1.1102230246251569e-17,
+          "y": 7.105427357601003e-17,
+          "z": 5.000000000000001
+        },
+        "cadBoundsMm": {
+          "min": [
+            -20.0,
+            -12.5,
+            0.0
+          ],
+          "max": [
+            20.0,
+            12.5,
+            10.0
+          ]
+        },
+        "buildMs": 30.013,
+        "vertices": 24,
+        "triangles": 12,
+        "tolerance": 0.01,
+        "designHash": "bbd13b36c846208411103c70dcdacc537c3a1f3a70f68adf446264d59b2031b9",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 1
+      }
+    },
+    {
+      "id": "box-03",
+      "coldMs": 30.889900168403983,
+      "volumeMm3": 19200.0,
+      "stepVolumeMm3": 19200.0,
+      "stepBBoxMm": {
+        "x": 75.0,
+        "y": 32.0,
+        "z": 8.0
+      },
+      "meshBBoxMm": {
+        "x": 75.0,
+        "y": 8.0,
+        "z": 32.0
+      },
+      "meshVolumeMm3": 19200.0,
+      "meshHash": "efa5e806e87264909dd112b04add47c13aeae78b75bcf8dffe5761ea361cd69b",
+      "stl": {
+        "triangles": 12,
+        "bboxMm": {
+          "x": 75.0,
+          "y": 32.0,
+          "z": 8.0
+        },
+        "volumeMm3": 19200.0,
+        "bytes": 684
+      },
+      "meshVertices": 24,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 19200.0,
+        "bboxMm": {
+          "x": 75.0,
+          "y": 32.0,
+          "z": 8.0
+        },
+        "viewportBBoxMm": {
+          "x": 75.0,
+          "y": 8.0,
+          "z": 32.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 19200.0,
+        "areaMm2": 6512.0,
+        "centerOfMassMm": {
+          "x": 8.951173136040325e-16,
+          "y": 1.8947806286936006e-16,
+          "z": 4.0
+        },
+        "cadBoundsMm": {
+          "min": [
+            -37.5,
+            -16.0,
+            0.0
+          ],
+          "max": [
+            37.5,
+            16.0,
+            8.0
+          ]
+        },
+        "buildMs": 30.558,
+        "vertices": 24,
+        "triangles": 12,
+        "tolerance": 0.01,
+        "designHash": "f4d0cdc45475295ea2cbc522011a92f83cb0107243d29aaeb2d149bba1ae9b41",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 1
+      }
+    },
+    {
+      "id": "box-04",
+      "coldMs": 27.18409989029169,
+      "volumeMm3": 38400.0,
+      "stepVolumeMm3": 38400.0,
+      "stepBBoxMm": {
+        "x": 120.0,
+        "y": 80.0,
+        "z": 4.0
+      },
+      "meshBBoxMm": {
+        "x": 120.0,
+        "y": 4.0,
+        "z": 80.0
+      },
+      "meshVolumeMm3": 38400.0,
+      "meshHash": "f68700e1684c7cdb81537a3296f1c42e08d7a78be8bc55868b0120b56884f989",
+      "stl": {
+        "triangles": 12,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 4.0
+        },
+        "volumeMm3": 38400.0,
+        "bytes": 684
+      },
+      "meshVertices": 24,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 38400.0,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 4.0
+        },
+        "viewportBBoxMm": {
+          "x": 120.0,
+          "y": 4.0,
+          "z": 80.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 38400.0,
+        "areaMm2": 20800.0,
+        "centerOfMassMm": {
+          "x": -1.569577801063815e-15,
+          "y": 3.552713678800501e-16,
+          "z": 2.0
+        },
+        "cadBoundsMm": {
+          "min": [
+            -60.0,
+            -40.0,
+            0.0
+          ],
+          "max": [
+            60.0,
+            40.0,
+            4.0
+          ]
+        },
+        "buildMs": 26.848,
+        "vertices": 24,
+        "triangles": 12,
+        "tolerance": 0.01,
+        "designHash": "46507d67fba36fe888038ab1628454ae685431b67bf41e7b731d4fd46d6dd7e6",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 1
+      }
+    },
+    {
+      "id": "circular-pattern-01",
+      "coldMs": 74.37829999253154,
+      "volumeMm3": 49134.50910214437,
+      "stepVolumeMm3": 49134.509102145756,
+      "stepBBoxMm": {
+        "x": 80.0,
+        "y": 80.0,
+        "z": 10.0
+      },
+      "meshBBoxMm": {
+        "x": 79.9502768487569,
+        "y": 10.0,
+        "z": 79.9751345600653
+      },
+      "meshVolumeMm3": 49053.09530389515,
+      "meshHash": "f246152aec864666eb93078ed4a1b99e2e32d0bbb8059225332442927fc2d40b",
+      "stl": {
+        "triangles": 1272,
+        "bboxMm": {
+          "x": 79.95027542114258,
+          "y": 79.97513580322266,
+          "z": 10.0
+        },
+        "volumeMm3": 49053.09514603471,
+        "bytes": 63684
+      },
+      "meshVertices": 1270,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 49134.50910214437,
+        "bboxMm": {
+          "x": 80.0,
+          "y": 80.0,
+          "z": 10.0
+        },
+        "viewportBBoxMm": {
+          "x": 80.0,
+          "y": 10.0,
+          "z": 80.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 64000.0,
+        "areaMm2": 13094.158180162256,
+        "centerOfMassMm": {
+          "x": -1.5560224323977237e-15,
+          "y": -7.589224651694474e-16,
+          "z": 4.999999999999998
+        },
+        "cadBoundsMm": {
+          "min": [
+            -40.0,
+            -40.0,
+            0.0
+          ],
+          "max": [
+            40.0,
+            40.0,
+            10.0
+          ]
+        },
+        "buildMs": 73.64,
+        "vertices": 1270,
+        "triangles": 1272,
+        "tolerance": 0.01,
+        "designHash": "bdf4a6164bfdf34707d6a80fb68a74928dad8278ca0823ce1365dc64a8e621a4",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 4
+      }
+    },
+    {
+      "id": "circular-pattern-02",
+      "coldMs": 100.96800001338124,
+      "volumeMm3": 48569.02242449822,
+      "stepVolumeMm3": 48569.02242449943,
+      "stepBBoxMm": {
+        "x": 80.0,
+        "y": 80.0,
+        "z": 10.0
+      },
+      "meshBBoxMm": {
+        "x": 79.9502768487569,
+        "y": 10.0,
+        "z": 79.9751345600653
+      },
+      "meshVolumeMm3": 48488.54561369667,
+      "meshHash": "1ae93a7e5d45488e11e1831bc4881cf598036f2b48d326bcd816b37f87986e43",
+      "stl": {
+        "triangles": 1784,
+        "bboxMm": {
+          "x": 79.95027542114258,
+          "y": 79.97513580322266,
+          "z": 10.0
+        },
+        "volumeMm3": 48488.545450576086,
+        "bytes": 89284
+      },
+      "meshVertices": 1778,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 48569.02242449822,
+        "bboxMm": {
+          "x": 80.0,
+          "y": 80.0,
+          "z": 10.0
+        },
+        "viewportBBoxMm": {
+          "x": 80.0,
+          "y": 10.0,
+          "z": 80.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 64000.0,
+        "areaMm2": 13358.051963063797,
+        "centerOfMassMm": {
+          "x": -3.923058989248269e-15,
+          "y": -9.924683839148365e-16,
+          "z": 4.999999999999996
+        },
+        "cadBoundsMm": {
+          "min": [
+            -40.0,
+            -40.0,
+            0.0
+          ],
+          "max": [
+            40.0,
+            40.0,
+            10.0
+          ]
+        },
+        "buildMs": 99.796,
+        "vertices": 1778,
+        "triangles": 1784,
+        "tolerance": 0.01,
+        "designHash": "7b2e52a35b48a8a4ba117e175e5c3e05467c70a2df7be2551e007ba35c16314f",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 4
+      }
+    },
+    {
+      "id": "circular-pattern-03",
+      "coldMs": 118.72049979865551,
+      "volumeMm3": 48003.53574685206,
+      "stepVolumeMm3": 48003.53574685292,
+      "stepBBoxMm": {
+        "x": 80.0,
+        "y": 80.0,
+        "z": 10.0
+      },
+      "meshBBoxMm": {
+        "x": 79.9502768487569,
+        "y": 10.0,
+        "z": 79.9751345600653
+      },
+      "meshVolumeMm3": 47923.99592349807,
+      "meshHash": "76aea7e7f5a9a7614ac60b61ef46748ea001943e0b548ad7bb7c8741da25a90b",
+      "stl": {
+        "triangles": 2296,
+        "bboxMm": {
+          "x": 79.95027542114258,
+          "y": 79.97513580322266,
+          "z": 10.0
+        },
+        "volumeMm3": 47923.995756657445,
+        "bytes": 114884
+      },
+      "meshVertices": 2286,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 48003.53574685206,
+        "bboxMm": {
+          "x": 80.0,
+          "y": 80.0,
+          "z": 10.0
+        },
+        "viewportBBoxMm": {
+          "x": 80.0,
+          "y": 10.0,
+          "z": 80.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 64000.0,
+        "areaMm2": 13621.945745965339,
+        "centerOfMassMm": {
+          "x": -1.0988918187404369e-15,
+          "y": -1.970426709465611e-15,
+          "z": 4.999999999999993
+        },
+        "cadBoundsMm": {
+          "min": [
+            -40.0,
+            -40.0,
+            0.0
+          ],
+          "max": [
+            40.0,
+            40.0,
+            10.0
+          ]
+        },
+        "buildMs": 117.79,
+        "vertices": 2286,
+        "triangles": 2296,
+        "tolerance": 0.01,
+        "designHash": "91344175e9bf5d9b7750c58c403dea9204bdc781216cc5a14332194c2aece984",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 4
+      }
+    },
+    {
+      "id": "circular-pattern-04",
+      "coldMs": 89.62190011516213,
+      "volumeMm3": 48851.76576332129,
+      "stepVolumeMm3": 48851.765763322685,
+      "stepBBoxMm": {
+        "x": 80.0,
+        "y": 80.0,
+        "z": 10.0
+      },
+      "meshBBoxMm": {
+        "x": 79.9502768487569,
+        "y": 10.0,
+        "z": 79.9751345600653
+      },
+      "meshVolumeMm3": 48770.820458795264,
+      "meshHash": "f07ad466a7d303165823aa203a2bbe8e09bc05f5c80ea3b0e48d14d015961b53",
+      "stl": {
+        "triangles": 1528,
+        "bboxMm": {
+          "x": 79.95027542114258,
+          "y": 79.97513580322266,
+          "z": 10.0
+        },
+        "volumeMm3": 48770.82029823233,
+        "bytes": 76484
+      },
+      "meshVertices": 1524,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 48851.76576332129,
+        "bboxMm": {
+          "x": 80.0,
+          "y": 80.0,
+          "z": 10.0
+        },
+        "viewportBBoxMm": {
+          "x": 80.0,
+          "y": 10.0,
+          "z": 80.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 64000.0,
+        "areaMm2": 13226.105071613027,
+        "centerOfMassMm": {
+          "x": -1.789601191315852e-15,
+          "y": -2.792615643145673e-16,
+          "z": 4.999999999999998
+        },
+        "cadBoundsMm": {
+          "min": [
+            -40.0,
+            -40.0,
+            0.0
+          ],
+          "max": [
+            40.0,
+            40.0,
+            10.0
+          ]
+        },
+        "buildMs": 88.64,
+        "vertices": 1524,
+        "triangles": 1528,
+        "tolerance": 0.01,
+        "designHash": "f7046e6f3147b5c797aa92330deae0f677cf165f95d9c7e773c93d679b4c8a2e",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 4
+      }
+    },
+    {
+      "id": "circular-pattern-05",
+      "coldMs": 149.01919988915324,
+      "volumeMm3": 47438.04906920589,
+      "stepVolumeMm3": 47438.04906920642,
+      "stepBBoxMm": {
+        "x": 80.0,
+        "y": 80.0,
+        "z": 10.0
+      },
+      "meshBBoxMm": {
+        "x": 79.9502768487569,
+        "y": 10.0,
+        "z": 79.9751345600653
+      },
+      "meshVolumeMm3": 47359.44623330016,
+      "meshHash": "ffbe1dbeb070ee0ca9a857f1a2881470bbbeb9169322595025cf5063e590b23e",
+      "stl": {
+        "triangles": 2808,
+        "bboxMm": {
+          "x": 79.95027542114258,
+          "y": 79.97513580322266,
+          "z": 10.0
+        },
+        "volumeMm3": 47359.446110912,
+        "bytes": 140484
+      },
+      "meshVertices": 2794,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 47438.04906920589,
+        "bboxMm": {
+          "x": 80.0,
+          "y": 80.0,
+          "z": 10.0
+        },
+        "viewportBBoxMm": {
+          "x": 80.0,
+          "y": 10.0,
+          "z": 80.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 64000.0,
+        "areaMm2": 13885.83952886688,
+        "centerOfMassMm": {
+          "x": -3.12507869311222e-15,
+          "y": -6.710291672326852e-17,
+          "z": 4.999999999999993
+        },
+        "cadBoundsMm": {
+          "min": [
+            -40.0,
+            -40.0,
+            0.0
+          ],
+          "max": [
+            40.0,
+            40.0,
+            10.0
+          ]
+        },
+        "buildMs": 147.524,
+        "vertices": 2794,
+        "triangles": 2808,
+        "tolerance": 0.01,
+        "designHash": "6f30094ed45e1b8f0efb383a54d0f6b787ba30390e6e1141c449c259999e3ec6",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 4
+      }
+    },
+    {
+      "id": "cylinder-01",
+      "coldMs": 21.155100082978606,
+      "volumeMm3": 3392.920065876977,
+      "stepVolumeMm3": 3392.920065876977,
+      "stepBBoxMm": {
+        "x": 12.0,
+        "y": 12.0,
+        "z": 30.0
+      },
+      "meshBBoxMm": {
+        "x": 11.992541527313534,
+        "y": 30.0,
+        "z": 11.996270184009795
+      },
+      "meshVolumeMm3": 3387.298141189678,
+      "meshHash": "226ad0098e51c61bb462e355fce0419c07112e96d1bb6c32de1940ba21fd27a7",
+      "stl": {
+        "triangles": 248,
+        "bboxMm": {
+          "x": 11.992541551589966,
+          "y": 11.99627065868117,
+          "z": 30.0
+        },
+        "volumeMm3": 3387.2980986846615,
+        "bytes": 12484
+      },
+      "meshVertices": 254,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 3392.920065876977,
+        "bboxMm": {
+          "x": 12.0,
+          "y": 12.0,
+          "z": 30.0
+        },
+        "viewportBBoxMm": {
+          "x": 12.0,
+          "y": 30.0,
+          "z": 12.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 4320.0,
+        "areaMm2": 1357.1680263507908,
+        "centerOfMassMm": {
+          "x": 4.000000000000001,
+          "y": 6.0,
+          "z": 23.000000000000004
+        },
+        "cadBoundsMm": {
+          "min": [
+            -2.0,
+            0.0,
+            8.0
+          ],
+          "max": [
+            10.0,
+            12.0,
+            38.0
+          ]
+        },
+        "buildMs": 20.692,
+        "vertices": 254,
+        "triangles": 248,
+        "tolerance": 0.01,
+        "designHash": "b167aba7c12b6d16fd596049cf975d7cdeea264bd44b867758d15bfd5d8ae272",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 1
+      }
+    },
+    {
+      "id": "cylinder-02",
+      "coldMs": 21.646699868142605,
+      "volumeMm3": 8143.008158104743,
+      "stepVolumeMm3": 8143.008158104744,
+      "stepBBoxMm": {
+        "x": 18.0,
+        "y": 24.0,
+        "z": 24.0
+      },
+      "meshBBoxMm": {
+        "x": 18.0,
+        "y": 23.98508305462707,
+        "z": 23.99254036801959
+      },
+      "meshVolumeMm3": 8129.515538855243,
+      "meshHash": "a30f7547caf79fa3d024c9ffb1a2c2062f4a519dbe418e3acc3684b2494281be",
+      "stl": {
+        "triangles": 248,
+        "bboxMm": {
+          "x": 18.0,
+          "y": 23.992541313171387,
+          "z": 23.98508310317993
+        },
+        "volumeMm3": 8129.515477154882,
+        "bytes": 12484
+      },
+      "meshVertices": 254,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 8143.008158104743,
+        "bboxMm": {
+          "x": 18.0,
+          "y": 24.0,
+          "z": 24.0
+        },
+        "viewportBBoxMm": {
+          "x": 18.0,
+          "y": 24.0,
+          "z": 24.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 10368.0,
+        "areaMm2": 2261.946710584651,
+        "centerOfMassMm": {
+          "x": 13.0,
+          "y": 5.999999999999999,
+          "z": 7.999999999999997
+        },
+        "cadBoundsMm": {
+          "min": [
+            4.0,
+            -6.0,
+            -4.0
+          ],
+          "max": [
+            22.0,
+            18.0,
+            20.0
+          ]
+        },
+        "buildMs": 21.215,
+        "vertices": 254,
+        "triangles": 248,
+        "tolerance": 0.01,
+        "designHash": "8ad04d1fd8f70da97619bb844b82bb6f5892ab82b2abdc0f62473ed4bad57d92",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 1
+      }
+    },
+    {
+      "id": "cylinder-03",
+      "coldMs": 20.750900031998754,
+      "volumeMm3": 12214.512237157114,
+      "stepVolumeMm3": 12214.512237157118,
+      "stepBBoxMm": {
+        "x": 36.0,
+        "y": 12.0,
+        "z": 36.0
+      },
+      "meshBBoxMm": {
+        "x": 35.988810552029385,
+        "y": 35.9776245819406,
+        "z": 12.0
+      },
+      "meshVolumeMm3": 12194.273308282854,
+      "meshHash": "fc89e16c0c3d9a5d5a220a540d09061a6cb9d4dd6883962682fcebe6ac3c363b",
+      "stl": {
+        "triangles": 248,
+        "bboxMm": {
+          "x": 35.98881149291992,
+          "y": 12.0,
+          "z": 35.97762489318848
+        },
+        "volumeMm3": 12194.273314735852,
+        "bytes": 12484
+      },
+      "meshVertices": 254,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 12214.512237157114,
+        "bboxMm": {
+          "x": 36.0,
+          "y": 12.0,
+          "z": 36.0
+        },
+        "viewportBBoxMm": {
+          "x": 36.0,
+          "y": 36.0,
+          "z": 12.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 15552.0,
+        "areaMm2": 3392.920065876976,
+        "centerOfMassMm": {
+          "x": 4.000000000000001,
+          "y": 12.0,
+          "z": 7.999999999999997
+        },
+        "cadBoundsMm": {
+          "min": [
+            -14.0,
+            6.0,
+            -10.0
+          ],
+          "max": [
+            22.0,
+            18.0,
+            26.0
+          ]
+        },
+        "buildMs": 20.347,
+        "vertices": 254,
+        "triangles": 248,
+        "tolerance": 0.01,
+        "designHash": "c85e22d407dbd42a2b8606367ed8a7ff2828535b56adf27a93180b6ca488e0c0",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 1
+      }
+    },
+    {
+      "id": "linear-pattern-01",
+      "coldMs": 74.8012000694871,
+      "volumeMm3": 39151.769983530765,
+      "stepVolumeMm3": 39151.76998353074,
+      "stepBBoxMm": {
+        "x": 80.0,
+        "y": 50.0,
+        "z": 10.0
+      },
+      "meshBBoxMm": {
+        "x": 80.0,
+        "y": 10.0,
+        "z": 50.0
+      },
+      "meshVolumeMm3": 39153.17546470229,
+      "meshHash": "86587eb58a894e3033af9a956f4e1c3382313f7a7106bfb93a836ef2de76fa6f",
+      "stl": {
+        "triangles": 780,
+        "bboxMm": {
+          "x": 80.0,
+          "y": 50.0,
+          "z": 10.0
+        },
+        "volumeMm3": 39153.17546449843,
+        "bytes": 39084
+      },
+      "meshVertices": 786,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 39151.769983530765,
+        "bboxMm": {
+          "x": 80.0,
+          "y": 50.0,
+          "z": 10.0
+        },
+        "viewportBBoxMm": {
+          "x": 80.0,
+          "y": 10.0,
+          "z": 50.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 40000.0,
+        "areaMm2": 10995.840674352312,
+        "centerOfMassMm": {
+          "x": 2.5204524644447146e-15,
+          "y": -3.6221273161068794e-16,
+          "z": 4.999999999999999
+        },
+        "cadBoundsMm": {
+          "min": [
+            -40.0,
+            -25.0,
+            0.0
+          ],
+          "max": [
+            40.0,
+            25.0,
+            10.0
+          ]
+        },
+        "buildMs": 74.177,
+        "vertices": 786,
+        "triangles": 780,
+        "tolerance": 0.01,
+        "designHash": "f35c3005137755af4aa91c383645eeb3e49e23c24c746b92d89ba3576bd5b301",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 4
+      }
+    },
+    {
+      "id": "linear-pattern-02",
+      "coldMs": 85.2063000202179,
+      "volumeMm3": 38869.02664470768,
+      "stepVolumeMm3": 38869.02664470765,
+      "stepBBoxMm": {
+        "x": 80.0,
+        "y": 50.0,
+        "z": 10.0
+      },
+      "meshBBoxMm": {
+        "x": 80.0,
+        "y": 10.0,
+        "z": 50.0
+      },
+      "meshVolumeMm3": 38870.900619603475,
+      "meshHash": "b131643b741e511de6b794d7402e7ae442ebc5851a74c76e54fb2979dcac57cd",
+      "stl": {
+        "triangles": 1036,
+        "bboxMm": {
+          "x": 80.0,
+          "y": 50.0,
+          "z": 10.0
+        },
+        "volumeMm3": 38870.90061284644,
+        "bytes": 51884
+      },
+      "meshVertices": 1040,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 38869.02664470768,
+        "bboxMm": {
+          "x": 80.0,
+          "y": 50.0,
+          "z": 10.0
+        },
+        "viewportBBoxMm": {
+          "x": 80.0,
+          "y": 10.0,
+          "z": 50.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 40000.0,
+        "areaMm2": 11127.787565803083,
+        "centerOfMassMm": {
+          "x": -7.253676818994811e-16,
+          "y": -3.529233692780962e-16,
+          "z": 4.999999999999999
+        },
+        "cadBoundsMm": {
+          "min": [
+            -40.0,
+            -25.0,
+            0.0
+          ],
+          "max": [
+            40.0,
+            25.0,
+            10.0
+          ]
+        },
+        "buildMs": 84.624,
+        "vertices": 1040,
+        "triangles": 1036,
+        "tolerance": 0.01,
+        "designHash": "91c85d35d8fd7ee41dcf3e5db38b0a51447828a146190c678a3753ccd5a74be2",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 4
+      }
+    },
+    {
+      "id": "linear-pattern-03",
+      "coldMs": 90.07849986664951,
+      "volumeMm3": 38586.28330588461,
+      "stepVolumeMm3": 38586.283305884564,
+      "stepBBoxMm": {
+        "x": 80.0,
+        "y": 50.0,
+        "z": 10.0
+      },
+      "meshBBoxMm": {
+        "x": 80.0,
+        "y": 10.0,
+        "z": 50.0
+      },
+      "meshVolumeMm3": 38588.62577450406,
+      "meshHash": "e80c045ecd82a4ad3ef6bb4bd529576ee0140c92f13423399f2dbd4cbc9140ab",
+      "stl": {
+        "triangles": 1292,
+        "bboxMm": {
+          "x": 80.0,
+          "y": 50.0,
+          "z": 10.0
+        },
+        "volumeMm3": 38588.62577265409,
+        "bytes": 64684
+      },
+      "meshVertices": 1294,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 38586.28330588461,
+        "bboxMm": {
+          "x": 80.0,
+          "y": 50.0,
+          "z": 10.0
+        },
+        "viewportBBoxMm": {
+          "x": 80.0,
+          "y": 10.0,
+          "z": 50.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 40000.0,
+        "areaMm2": 11259.734457253855,
+        "centerOfMassMm": {
+          "x": 4.525519634946839e-15,
+          "y": -6.065810238068806e-16,
+          "z": 4.999999999999999
+        },
+        "cadBoundsMm": {
+          "min": [
+            -40.0,
+            -25.0,
+            0.0
+          ],
+          "max": [
+            40.0,
+            25.0,
+            10.0
+          ]
+        },
+        "buildMs": 89.321,
+        "vertices": 1294,
+        "triangles": 1292,
+        "tolerance": 0.01,
+        "designHash": "63b284e31c1f48c9f59bd6c59208bbc0426bf29ec8b1dd68f889f8fbe4992029",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 4
+      }
+    },
+    {
+      "id": "linear-pattern-04",
+      "coldMs": 61.23599992133677,
+      "volumeMm3": 39434.513322353836,
+      "stepVolumeMm3": 39434.51332235382,
+      "stepBBoxMm": {
+        "x": 80.0,
+        "y": 50.0,
+        "z": 10.0
+      },
+      "meshBBoxMm": {
+        "x": 80.0,
+        "y": 10.0,
+        "z": 50.0
+      },
+      "meshVolumeMm3": 39435.45030980174,
+      "meshHash": "d918ade9e716a3ba100a3f5266e397448352430cb55a31216fe9eeba161e7ac3",
+      "stl": {
+        "triangles": 524,
+        "bboxMm": {
+          "x": 80.0,
+          "y": 50.0,
+          "z": 10.0
+        },
+        "volumeMm3": 39435.45032024561,
+        "bytes": 26284
+      },
+      "meshVertices": 532,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 39434.513322353836,
+        "bboxMm": {
+          "x": 80.0,
+          "y": 50.0,
+          "z": 10.0
+        },
+        "viewportBBoxMm": {
+          "x": 80.0,
+          "y": 10.0,
+          "z": 50.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 40000.0,
+        "areaMm2": 10863.893782901541,
+        "centerOfMassMm": {
+          "x": -1.0009163457609922e-15,
+          "y": -2.65229317904623e-16,
+          "z": 5.0
+        },
+        "cadBoundsMm": {
+          "min": [
+            -40.0,
+            -25.0,
+            0.0
+          ],
+          "max": [
+            40.0,
+            25.0,
+            10.0
+          ]
+        },
+        "buildMs": 60.584,
+        "vertices": 532,
+        "triangles": 524,
+        "tolerance": 0.01,
+        "designHash": "241e66211552050724cfc2361c86cb244de91780c4fb08966be2768cf3780f8c",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 4
+      }
+    },
+    {
+      "id": "linear-pattern-05",
+      "coldMs": 104.37519988045096,
+      "volumeMm3": 38303.53996706152,
+      "stepVolumeMm3": 38303.53996706148,
+      "stepBBoxMm": {
+        "x": 80.0,
+        "y": 50.0,
+        "z": 10.0
+      },
+      "meshBBoxMm": {
+        "x": 80.0,
+        "y": 10.0,
+        "z": 50.0
+      },
+      "meshVolumeMm3": 38306.350929405045,
+      "meshHash": "8f0399e3a33104c84032a16f58cf152ca7a3f65d8b671134f3f4540dae48dc8c",
+      "stl": {
+        "triangles": 1548,
+        "bboxMm": {
+          "x": 80.0,
+          "y": 50.0,
+          "z": 10.0
+        },
+        "volumeMm3": 38306.35093010841,
+        "bytes": 77484
+      },
+      "meshVertices": 1548,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 38303.53996706152,
+        "bboxMm": {
+          "x": 80.0,
+          "y": 50.0,
+          "z": 10.0
+        },
+        "viewportBBoxMm": {
+          "x": 80.0,
+          "y": 10.0,
+          "z": 50.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 40000.0,
+        "areaMm2": 11391.681348704627,
+        "centerOfMassMm": {
+          "x": 2.5406511558302053e-15,
+          "y": -1.6165608254337494e-16,
+          "z": 4.999999999999999
+        },
+        "cadBoundsMm": {
+          "min": [
+            -40.0,
+            -25.0,
+            0.0
+          ],
+          "max": [
+            40.0,
+            25.0,
+            10.0
+          ]
+        },
+        "buildMs": 103.304,
+        "vertices": 1548,
+        "triangles": 1548,
+        "tolerance": 0.01,
+        "designHash": "2b44c683145b390fbf08caf84a634c2567975136cab2dac0ab5c1465597794c1",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 4
+      }
+    },
+    {
+      "id": "pocket-plate-01",
+      "coldMs": 57.79069988057017,
+      "volumeMm3": 18240.0,
+      "stepVolumeMm3": 18240.0,
+      "stepBBoxMm": {
+        "x": 60.0,
+        "y": 40.0,
+        "z": 8.0
+      },
+      "meshBBoxMm": {
+        "x": 60.0,
+        "y": 8.0,
+        "z": 40.0
+      },
+      "meshVolumeMm3": 18240.0,
+      "meshHash": "cc5e8fb72b2969e0125a066a3bd6e5fcb0109162ffee4093e2ebe86896bcd55c",
+      "stl": {
+        "triangles": 28,
+        "bboxMm": {
+          "x": 60.0,
+          "y": 40.0,
+          "z": 8.0
+        },
+        "volumeMm3": 18240.0,
+        "bytes": 1484
+      },
+      "meshVertices": 48,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 18240.0,
+        "bboxMm": {
+          "x": 60.0,
+          "y": 40.0,
+          "z": 8.0
+        },
+        "viewportBBoxMm": {
+          "x": 60.0,
+          "y": 8.0,
+          "z": 40.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 19200.0,
+        "areaMm2": 6656.0,
+        "centerOfMassMm": {
+          "x": -4.412893052923457e-19,
+          "y": 1.246566203087895e-16,
+          "z": 3.8947368421052633
+        },
+        "cadBoundsMm": {
+          "min": [
+            -30.0,
+            -20.0,
+            0.0
+          ],
+          "max": [
+            30.0,
+            20.0,
+            8.0
+          ]
+        },
+        "buildMs": 57.064,
+        "vertices": 48,
+        "triangles": 28,
+        "tolerance": 0.01,
+        "designHash": "408c96e5ff1a8ce56d59a6f4ec25e8c25ed148bf84032d8eb295a243ca4fbc76",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 3
+      }
+    },
+    {
+      "id": "pocket-plate-02",
+      "coldMs": 54.150099866092205,
+      "volumeMm3": 74400.0,
+      "stepVolumeMm3": 74400.0,
+      "stepBBoxMm": {
+        "x": 100.0,
+        "y": 70.0,
+        "z": 12.0
+      },
+      "meshBBoxMm": {
+        "x": 100.0,
+        "y": 12.0,
+        "z": 70.0
+      },
+      "meshVolumeMm3": 74400.0,
+      "meshHash": "f58349d8800e1ca6ce7d4f39cc06634fb595e504e614f48540d28276b051f7a3",
+      "stl": {
+        "triangles": 28,
+        "bboxMm": {
+          "x": 100.0,
+          "y": 70.0,
+          "z": 12.0
+        },
+        "volumeMm3": 74400.0,
+        "bytes": 1484
+      },
+      "meshVertices": 48,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 74400.0,
+        "bboxMm": {
+          "x": 100.0,
+          "y": 70.0,
+          "z": 12.0
+        },
+        "viewportBBoxMm": {
+          "x": 100.0,
+          "y": 12.0,
+          "z": 70.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 84000.0,
+        "areaMm2": 19200.0,
+        "centerOfMassMm": {
+          "x": -9.796524404118485e-18,
+          "y": -1.7021032134522024e-15,
+          "z": 5.741935483870968
+        },
+        "cadBoundsMm": {
+          "min": [
+            -50.0,
+            -35.0,
+            0.0
+          ],
+          "max": [
+            50.0,
+            35.0,
+            12.0
+          ]
+        },
+        "buildMs": 53.583,
+        "vertices": 48,
+        "triangles": 28,
+        "tolerance": 0.01,
+        "designHash": "0031b518a778c9c77c33ca424e4653613f4d8051a3fb48715d647c291b716a41",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 3
+      }
+    },
+    {
+      "id": "pocket-plate-03",
+      "coldMs": 54.07979991286993,
+      "volumeMm3": 37000.0,
+      "stepVolumeMm3": 37000.0,
+      "stepBBoxMm": {
+        "x": 80.0,
+        "y": 50.0,
+        "z": 10.0
+      },
+      "meshBBoxMm": {
+        "x": 80.0,
+        "y": 10.0,
+        "z": 50.0
+      },
+      "meshVolumeMm3": 37000.0,
+      "meshHash": "ac0a575227c11208d2480dba9fa95bf99ede31388fe072bf78ceabbe362626ce",
+      "stl": {
+        "triangles": 28,
+        "bboxMm": {
+          "x": 80.0,
+          "y": 50.0,
+          "z": 10.0
+        },
+        "volumeMm3": 37000.0,
+        "bytes": 1484
+      },
+      "meshVertices": 48,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 37000.0,
+        "bboxMm": {
+          "x": 80.0,
+          "y": 50.0,
+          "z": 10.0
+        },
+        "viewportBBoxMm": {
+          "x": 80.0,
+          "y": 10.0,
+          "z": 50.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 40000.0,
+        "areaMm2": 11099.999999999998,
+        "centerOfMassMm": {
+          "x": 7.900669608030309e-16,
+          "y": 3.0486124135652946e-16,
+          "z": 4.7972972972972965
+        },
+        "cadBoundsMm": {
+          "min": [
+            -40.0,
+            -25.0,
+            0.0
+          ],
+          "max": [
+            40.0,
+            25.0,
+            10.0
+          ]
+        },
+        "buildMs": 53.623,
+        "vertices": 48,
+        "triangles": 28,
+        "tolerance": 0.01,
+        "designHash": "75e1724f8e15ccc4cf6c24005d2a7bbe618ad15054e67a818703e04e988f72cb",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 3
+      }
+    },
+    {
+      "id": "pocket-plate-04",
+      "coldMs": 55.97519990988076,
+      "volumeMm3": 8925.0,
+      "stepVolumeMm3": 8925.0,
+      "stepBBoxMm": {
+        "x": 40.0,
+        "y": 40.0,
+        "z": 6.0
+      },
+      "meshBBoxMm": {
+        "x": 40.0,
+        "y": 6.0,
+        "z": 40.0
+      },
+      "meshVolumeMm3": 8925.0,
+      "meshHash": "6ccda7608238e5f68a3a9a4c008d7f8af6328508d3f85e6f8eb0186a68da22a1",
+      "stl": {
+        "triangles": 28,
+        "bboxMm": {
+          "x": 40.0,
+          "y": 40.0,
+          "z": 6.0
+        },
+        "volumeMm3": 8925.0,
+        "bytes": 1484
+      },
+      "meshVertices": 48,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 8925.0,
+        "bboxMm": {
+          "x": 40.0,
+          "y": 40.0,
+          "z": 6.0
+        },
+        "viewportBBoxMm": {
+          "x": 40.0,
+          "y": 6.0,
+          "z": 40.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 9600.0,
+        "areaMm2": 4340.0,
+        "centerOfMassMm": {
+          "x": 2.1676754695609346e-18,
+          "y": 2.944672206042208e-16,
+          "z": 2.8865546218487386
+        },
+        "cadBoundsMm": {
+          "min": [
+            -20.0,
+            -20.0,
+            0.0
+          ],
+          "max": [
+            20.0,
+            20.0,
+            6.0
+          ]
+        },
+        "buildMs": 55.376,
+        "vertices": 48,
+        "triangles": 28,
+        "tolerance": 0.01,
+        "designHash": "d80c8911ac0b4a5ee0f6b822ff0407417a746fe3d620081786b5e084b400afe9",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 3
+      }
+    },
+    {
+      "id": "pocket-plate-05",
+      "coldMs": 53.33899985998869,
+      "volumeMm3": 24400.000000000007,
+      "stepVolumeMm3": 24400.000000000007,
+      "stepBBoxMm": {
+        "x": 120.0,
+        "y": 45.0,
+        "z": 6.0
+      },
+      "meshBBoxMm": {
+        "x": 120.0,
+        "y": 6.0,
+        "z": 45.0
+      },
+      "meshVolumeMm3": 24399.999999999993,
+      "meshHash": "342faf6927c8cd7c1f75fb904ac443ad1b07b996a50f7a2ea0a81aa3ffb45cef",
+      "stl": {
+        "triangles": 28,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 45.0,
+          "z": 6.0
+        },
+        "volumeMm3": 24399.999999999993,
+        "bytes": 1484
+      },
+      "meshVertices": 48,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 24400.000000000007,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 45.0,
+          "z": 6.0
+        },
+        "viewportBBoxMm": {
+          "x": 120.0,
+          "y": 6.0,
+          "z": 45.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 32400.0,
+        "areaMm2": 13620.0,
+        "centerOfMassMm": {
+          "x": -2.311097579248702e-15,
+          "y": -4.4365240079119355e-16,
+          "z": 2.6721311475409824
+        },
+        "cadBoundsMm": {
+          "min": [
+            -60.0,
+            -22.5,
+            0.0
+          ],
+          "max": [
+            60.0,
+            22.5,
+            6.0
+          ]
+        },
+        "buildMs": 52.659,
+        "vertices": 48,
+        "triangles": 28,
+        "tolerance": 0.01,
+        "designHash": "0044b4ea83c29625060ba763ec941d6f26fa5f41e2481228ab19e6de43be0437",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 3
+      }
+    },
+    {
+      "id": "pocket-plate-06",
+      "coldMs": 52.76890005916357,
+      "volumeMm3": 66000.0,
+      "stepVolumeMm3": 66000.0,
+      "stepBBoxMm": {
+        "x": 90.0,
+        "y": 90.0,
+        "z": 10.0
+      },
+      "meshBBoxMm": {
+        "x": 90.0,
+        "y": 10.0,
+        "z": 90.0
+      },
+      "meshVolumeMm3": 65999.99999999999,
+      "meshHash": "d52a21265632ffed058cc2967cae5f95a5705da00aa2ec36d273b206fd12e95f",
+      "stl": {
+        "triangles": 28,
+        "bboxMm": {
+          "x": 90.0,
+          "y": 90.0,
+          "z": 10.0
+        },
+        "volumeMm3": 65999.99999999999,
+        "bytes": 1484
+      },
+      "meshVertices": 48,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 66000.0,
+        "bboxMm": {
+          "x": 90.0,
+          "y": 90.0,
+          "z": 10.0
+        },
+        "viewportBBoxMm": {
+          "x": 90.0,
+          "y": 10.0,
+          "z": 90.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 81000.0,
+        "areaMm2": 21000.0,
+        "centerOfMassMm": {
+          "x": 8.903450367542421e-16,
+          "y": -2.2048356406616442e-16,
+          "z": 4.545454545454546
+        },
+        "cadBoundsMm": {
+          "min": [
+            -45.0,
+            -45.0,
+            0.0
+          ],
+          "max": [
+            45.0,
+            45.0,
+            10.0
+          ]
+        },
+        "buildMs": 52.259,
+        "vertices": 48,
+        "triangles": 28,
+        "tolerance": 0.01,
+        "designHash": "e504f5ee2aa1e1e3e015cb3c444abc59564ce3a296ffbaf0326db2048dddd660",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 3
+      }
+    },
+    {
+      "id": "revolve-profile-01",
+      "coldMs": 37.821599980816245,
+      "volumeMm3": 7238.229473870882,
+      "stepVolumeMm3": 7238.229473870846,
+      "stepBBoxMm": {
+        "x": 44.0,
+        "y": 44.0,
+        "z": 8.0
+      },
+      "meshBBoxMm": {
+        "x": 43.9726522668163,
+        "y": 8.0,
+        "z": 43.986324008035915
+      },
+      "meshVolumeMm3": 7226.236034538042,
+      "meshHash": "1d068a555891c71a95d4dd1639a5ddbb9431256438e52a163c5cd8ea3c542750",
+      "stl": {
+        "triangles": 504,
+        "bboxMm": {
+          "x": 43.972652435302734,
+          "y": 43.986324310302734,
+          "z": 8.0
+        },
+        "volumeMm3": 7226.23624833491,
+        "bytes": 25284
+      },
+      "meshVertices": 508,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 7238.229473870882,
+        "bboxMm": {
+          "x": 44.0,
+          "y": 44.0,
+          "z": 8.0
+        },
+        "viewportBBoxMm": {
+          "x": 44.0,
+          "y": 8.0,
+          "z": 44.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 15488.0,
+        "areaMm2": 3619.1147369354417,
+        "centerOfMassMm": {
+          "x": -7.66474412125529e-15,
+          "y": -1.3245577474347354e-15,
+          "z": 4.0
+        },
+        "cadBoundsMm": {
+          "min": [
+            -22.0,
+            -22.0,
+            0.0
+          ],
+          "max": [
+            22.0,
+            22.0,
+            8.0
+          ]
+        },
+        "buildMs": 37.318,
+        "vertices": 508,
+        "triangles": 504,
+        "tolerance": 0.01,
+        "designHash": "2fed7aecd4768504e90baf4951e117888bfd2b48df55865deef9b6c147c6894f",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 1
+      }
+    },
+    {
+      "id": "revolve-profile-02",
+      "coldMs": 45.814699959009886,
+      "volumeMm3": 36819.46590007236,
+      "stepVolumeMm3": 36819.46590007239,
+      "stepBBoxMm": {
+        "x": 56.0,
+        "y": 56.0,
+        "z": 30.0
+      },
+      "meshBBoxMm": {
+        "x": 55.96519379412983,
+        "y": 30.0,
+        "z": 55.98259419204571
+      },
+      "meshVolumeMm3": 36758.45760624401,
+      "meshHash": "6d5bb6a51bd24cc7efac0928f6005ff5bd11b8c0766f4f5aaef41dbdefd27ea2",
+      "stl": {
+        "triangles": 756,
+        "bboxMm": {
+          "x": 55.96519470214844,
+          "y": 55.98259353637695,
+          "z": 30.0
+        },
+        "volumeMm3": 36758.45711518248,
+        "bytes": 37884
+      },
+      "meshVertices": 762,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 36819.46590007236,
+        "bboxMm": {
+          "x": 56.0,
+          "y": 56.0,
+          "z": 30.0
+        },
+        "viewportBBoxMm": {
+          "x": 56.0,
+          "y": 30.0,
+          "z": 56.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 94080.0,
+        "areaMm2": 11309.733552923255,
+        "centerOfMassMm": {
+          "x": -1.0671032334695892e-14,
+          "y": -6.768192377424764e-16,
+          "z": 13.225255972696248
+        },
+        "cadBoundsMm": {
+          "min": [
+            -28.0,
+            -28.0,
+            0.0
+          ],
+          "max": [
+            28.0,
+            28.0,
+            30.0
+          ]
+        },
+        "buildMs": 45.317,
+        "vertices": 762,
+        "triangles": 756,
+        "tolerance": 0.01,
+        "designHash": "e6bf0355348514804ea65c2bb01880edf9355e8b06c213feebbac1dc91b322dd",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 1
+      }
+    },
+    {
+      "id": "revolve-profile-03",
+      "coldMs": 49.469699850305915,
+      "volumeMm3": 19980.529276831086,
+      "stepVolumeMm3": 19980.52927683102,
+      "stepBBoxMm": {
+        "x": 52.0,
+        "y": 52.0,
+        "z": 14.0
+      },
+      "meshBBoxMm": {
+        "x": 51.967679951691984,
+        "y": 14.0,
+        "z": 51.983837464042445
+      },
+      "meshVolumeMm3": 19947.422387006074,
+      "meshHash": "44bbb02b9c6845070b622fd3635e3c4cb81645c440e907cfa9062ed651472c7a",
+      "stl": {
+        "triangles": 756,
+        "bboxMm": {
+          "x": 51.96767997741699,
+          "y": 51.98383712768555,
+          "z": 14.0
+        },
+        "volumeMm3": 19947.42238783854,
+        "bytes": 37884
+      },
+      "meshVertices": 762,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 19980.529276831086,
+        "bboxMm": {
+          "x": 52.0,
+          "y": 52.0,
+          "z": 14.0
+        },
+        "viewportBBoxMm": {
+          "x": 52.0,
+          "y": 14.0,
+          "z": 52.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 37856.0,
+        "areaMm2": 6534.51271946677,
+        "centerOfMassMm": {
+          "x": -3.778081110928682e-15,
+          "y": -4.2925132351466364e-16,
+          "z": 5.958490566037735
+        },
+        "cadBoundsMm": {
+          "min": [
+            -26.0,
+            -26.0,
+            0.0
+          ],
+          "max": [
+            26.0,
+            26.0,
+            14.0
+          ]
+        },
+        "buildMs": 49.009,
+        "vertices": 762,
+        "triangles": 756,
+        "tolerance": 0.01,
+        "designHash": "2fbb859e7d649f975358b2eca3df36d4c4e48b779da5591ce01e831dd5124ec6",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 1
+      }
+    },
+    {
+      "id": "revolve-profile-04",
+      "coldMs": 65.39239990524948,
+      "volumeMm3": 16625.30832279718,
+      "stepVolumeMm3": 16625.308322797297,
+      "stepBBoxMm": {
+        "x": 80.0,
+        "y": 80.0,
+        "z": 12.0
+      },
+      "meshBBoxMm": {
+        "x": 79.9502768487569,
+        "y": 12.0,
+        "z": 79.9751345600653
+      },
+      "meshVolumeMm3": 16597.760891829483,
+      "meshHash": "f0929e2be06e33f7758d57c6fc27f4805f5182040f1e4dbe2daffcf8536966a1",
+      "stl": {
+        "triangles": 756,
+        "bboxMm": {
+          "x": 79.95027542114258,
+          "y": 79.97513580322266,
+          "z": 12.0
+        },
+        "volumeMm3": 16597.76106638484,
+        "bytes": 37884
+      },
+      "meshVertices": 762,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 16625.30832279718,
+        "bboxMm": {
+          "x": 80.0,
+          "y": 80.0,
+          "z": 12.0
+        },
+        "viewportBBoxMm": {
+          "x": 80.0,
+          "y": 12.0,
+          "z": 80.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 76800.0,
+        "areaMm2": 9412.211590155022,
+        "centerOfMassMm": {
+          "x": -6.127008571557704e-15,
+          "y": -3.3647394100808993e-15,
+          "z": 4.531746031746031
+        },
+        "cadBoundsMm": {
+          "min": [
+            -40.0,
+            -40.0,
+            0.0
+          ],
+          "max": [
+            40.0,
+            40.0,
+            12.0
+          ]
+        },
+        "buildMs": 64.573,
+        "vertices": 762,
+        "triangles": 756,
+        "tolerance": 0.01,
+        "designHash": "0c3c810d4b66b3581cf8213e67ad3a91f30a4408d22d3359c4e1f34c459c0718",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 1
+      }
+    },
+    {
+      "id": "revolve-profile-05",
+      "coldMs": 89.94810003787279,
+      "volumeMm3": 19634.95408493621,
+      "stepVolumeMm3": 19634.954084936122,
+      "stepBBoxMm": {
+        "x": 30.0,
+        "y": 30.0,
+        "z": 50.0
+      },
+      "meshBBoxMm": {
+        "x": 29.981353818283836,
+        "y": 50.0,
+        "z": 29.990675460024487
+      },
+      "meshVolumeMm3": 19602.41979855142,
+      "meshHash": "10a47c4cb1d77e76e1e72a747b363ef3f65897fb2cd33c9cf4258b35b98512ac",
+      "stl": {
+        "triangles": 504,
+        "bboxMm": {
+          "x": 29.981353759765625,
+          "y": 29.99067497253418,
+          "z": 50.0
+        },
+        "volumeMm3": 19602.41979795089,
+        "bytes": 25284
+      },
+      "meshVertices": 508,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 19634.95408493621,
+        "bboxMm": {
+          "x": 30.0,
+          "y": 30.0,
+          "z": 50.0
+        },
+        "viewportBBoxMm": {
+          "x": 30.0,
+          "y": 50.0,
+          "z": 30.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 45000.0,
+        "areaMm2": 8639.379797371932,
+        "centerOfMassMm": {
+          "x": 1.3896055440292867e-15,
+          "y": -6.542322239511124e-16,
+          "z": 25.0
+        },
+        "cadBoundsMm": {
+          "min": [
+            -15.0,
+            -15.0,
+            0.0
+          ],
+          "max": [
+            15.0,
+            15.0,
+            50.0
+          ]
+        },
+        "buildMs": 89.033,
+        "vertices": 508,
+        "triangles": 504,
+        "tolerance": 0.01,
+        "designHash": "40ce67d4736a0e59db88e5be0541e732f0c51e59e3c5cd8a582b6e63f27e2467",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 1
+      }
+    },
+    {
+      "id": "shell-enclosure-01",
+      "coldMs": 130.4554999805987,
+      "volumeMm3": 19608.0,
+      "stepVolumeMm3": 19608.0,
+      "stepBBoxMm": {
+        "x": 50.0,
+        "y": 40.0,
+        "z": 30.0
+      },
+      "meshBBoxMm": {
+        "x": 50.0,
+        "y": 30.0,
+        "z": 40.0
+      },
+      "meshVolumeMm3": 19608.0,
+      "meshHash": "ed7128008790a776155467542ed6fedca7584d14d99177224bf21af58380191d",
+      "stl": {
+        "triangles": 28,
+        "bboxMm": {
+          "x": 50.0,
+          "y": 40.0,
+          "z": 30.0
+        },
+        "volumeMm3": 19608.0,
+        "bytes": 1484
+      },
+      "meshVertices": 48,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 19608.0,
+        "bboxMm": {
+          "x": 50.0,
+          "y": 40.0,
+          "z": 30.0
+        },
+        "viewportBBoxMm": {
+          "x": 50.0,
+          "y": 30.0,
+          "z": 40.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 60000.0,
+        "areaMm2": 13612.0,
+        "centerOfMassMm": {
+          "x": 9.554214258223629e-17,
+          "y": 8.160660143470753e-16,
+          "z": 11.910036719706243
+        },
+        "cadBoundsMm": {
+          "min": [
+            -25.0,
+            -20.0,
+            0.0
+          ],
+          "max": [
+            25.0,
+            20.0,
+            30.0
+          ]
+        },
+        "buildMs": 129.48,
+        "vertices": 48,
+        "triangles": 28,
+        "tolerance": 0.01,
+        "designHash": "74dfac813680eedaf35821d7a94866e192972cfaeb72d9c443cc10f2de2cc6a9",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 2
+      }
+    },
+    {
+      "id": "shell-enclosure-02",
+      "coldMs": 129.9131999257952,
+      "volumeMm3": 62496.0,
+      "stepVolumeMm3": 62496.0,
+      "stepBBoxMm": {
+        "x": 80.0,
+        "y": 60.0,
+        "z": 45.0
+      },
+      "meshBBoxMm": {
+        "x": 80.0,
+        "y": 45.0,
+        "z": 60.0
+      },
+      "meshVolumeMm3": 62496.0,
+      "meshHash": "c691dbd43fefc95bdaee5289cea825a0bccecebcbf9b687efd41302e35fd9478",
+      "stl": {
+        "triangles": 28,
+        "bboxMm": {
+          "x": 80.0,
+          "y": 60.0,
+          "z": 45.0
+        },
+        "volumeMm3": 62496.0,
+        "bytes": 1484
+      },
+      "meshVertices": 48,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 62496.0,
+        "bboxMm": {
+          "x": 80.0,
+          "y": 60.0,
+          "z": 45.0
+        },
+        "viewportBBoxMm": {
+          "x": 80.0,
+          "y": 45.0,
+          "z": 60.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 216000.0,
+        "areaMm2": 32368.0,
+        "centerOfMassMm": {
+          "x": 2.821546830734512e-15,
+          "y": -2.0519513720875396e-15,
+          "z": 27.412442396313363
+        },
+        "cadBoundsMm": {
+          "min": [
+            -40.0,
+            -30.0,
+            0.0
+          ],
+          "max": [
+            40.0,
+            30.0,
+            45.0
+          ]
+        },
+        "buildMs": 128.466,
+        "vertices": 48,
+        "triangles": 28,
+        "tolerance": 0.01,
+        "designHash": "411275e98c05364170fe1901e1a4b57c2362145be4fceea5f253e9c284b8661b",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 2
+      }
+    },
+    {
+      "id": "shell-enclosure-03",
+      "coldMs": 108.1063998863101,
+      "volumeMm3": 27520.00000000003,
+      "stepVolumeMm3": 27520.00000000003,
+      "stepBBoxMm": {
+        "x": 100.0,
+        "y": 50.0,
+        "z": 32.0
+      },
+      "meshBBoxMm": {
+        "x": 100.0,
+        "y": 32.0,
+        "z": 50.0
+      },
+      "meshVolumeMm3": 27520.0,
+      "meshHash": "e436b0d251370d03508cd37dfd05b69462f2bce1adbfe5430063b57542573547",
+      "stl": {
+        "triangles": 28,
+        "bboxMm": {
+          "x": 100.0,
+          "y": 50.0,
+          "z": 32.0
+        },
+        "volumeMm3": 27520.0,
+        "bytes": 1484
+      },
+      "meshVertices": 48,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 27520.00000000003,
+        "bboxMm": {
+          "x": 100.0,
+          "y": 50.0,
+          "z": 32.0
+        },
+        "viewportBBoxMm": {
+          "x": 100.0,
+          "y": 32.0,
+          "z": 50.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 160000.0,
+        "areaMm2": 28120.0,
+        "centerOfMassMm": {
+          "x": -1.7954630030798444e-15,
+          "y": -2.1151039576114586e-15,
+          "z": 11.186046511627897
+        },
+        "cadBoundsMm": {
+          "min": [
+            -50.0,
+            -25.0,
+            0.0
+          ],
+          "max": [
+            50.0,
+            25.0,
+            32.0
+          ]
+        },
+        "buildMs": 107.494,
+        "vertices": 48,
+        "triangles": 28,
+        "tolerance": 0.01,
+        "designHash": "60db53340a0ea0c56305ffc2b9dfe6793cf371f49b58da86f56904c9d1f34ea7",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 2
+      }
+    },
+    {
+      "id": "shell-enclosure-04",
+      "coldMs": 121.23749987222254,
+      "volumeMm3": 9257.5,
+      "stepVolumeMm3": 9257.5,
+      "stepBBoxMm": {
+        "x": 36.0,
+        "y": 30.0,
+        "z": 24.0
+      },
+      "meshBBoxMm": {
+        "x": 36.0,
+        "y": 24.0,
+        "z": 30.0
+      },
+      "meshVolumeMm3": 9257.5,
+      "meshHash": "78fb6f93d0216ceed1c220827e1ae88406b18210ba104023588294a1b3109858",
+      "stl": {
+        "triangles": 28,
+        "bboxMm": {
+          "x": 36.0,
+          "y": 30.0,
+          "z": 24.0
+        },
+        "volumeMm3": 9257.5,
+        "bytes": 1484
+      },
+      "meshVertices": 48,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 9257.5,
+        "bboxMm": {
+          "x": 36.0,
+          "y": 30.0,
+          "z": 24.0
+        },
+        "viewportBBoxMm": {
+          "x": 36.0,
+          "y": 24.0,
+          "z": 30.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 25920.0,
+        "areaMm2": 7736.0,
+        "centerOfMassMm": {
+          "x": -3.886230311960918e-17,
+          "y": -7.859527533549474e-16,
+          "z": 9.750135025654872
+        },
+        "cadBoundsMm": {
+          "min": [
+            -18.0,
+            -15.0,
+            0.0
+          ],
+          "max": [
+            18.0,
+            15.0,
+            24.0
+          ]
+        },
+        "buildMs": 120.391,
+        "vertices": 48,
+        "triangles": 28,
+        "tolerance": 0.01,
+        "designHash": "97d29f1f40b5d1a5ee46e91594391af4602c3a5f3fbd537d92f0299ba0262348",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 2
+      }
+    },
+    {
+      "id": "shell-enclosure-05",
+      "coldMs": 114.79500005953014,
+      "volumeMm3": 114499.99999999997,
+      "stepVolumeMm3": 114499.99999999997,
+      "stepBBoxMm": {
+        "x": 120.0,
+        "y": 80.0,
+        "z": 40.0
+      },
+      "meshBBoxMm": {
+        "x": 120.0,
+        "y": 40.0,
+        "z": 80.0
+      },
+      "meshVolumeMm3": 114500.00000000009,
+      "meshHash": "eae70737972fbeffdb80de97ce52962e0e04070fcc71b08b3c0e6b2ca44b12f3",
+      "stl": {
+        "triangles": 28,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 40.0
+        },
+        "volumeMm3": 114500.00000000009,
+        "bytes": 1484
+      },
+      "meshVertices": 48,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 114499.99999999997,
+        "bboxMm": {
+          "x": 120.0,
+          "y": 80.0,
+          "z": 40.0
+        },
+        "viewportBBoxMm": {
+          "x": 120.0,
+          "y": 40.0,
+          "z": 80.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 384000.0,
+        "areaMm2": 47800.0,
+        "centerOfMassMm": {
+          "x": -1.844882325510564e-15,
+          "y": 8.340344426738645e-16,
+          "z": 25.88427947598255
+        },
+        "cadBoundsMm": {
+          "min": [
+            -60.0,
+            -40.0,
+            0.0
+          ],
+          "max": [
+            60.0,
+            40.0,
+            40.0
+          ]
+        },
+        "buildMs": 113.721,
+        "vertices": 48,
+        "triangles": 28,
+        "tolerance": 0.01,
+        "designHash": "2c048e08472da2d3e985e45a4de887f79c28f8d3fccc6383d3a60bd633966a9f",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 2
+      }
+    },
+    {
+      "id": "stepped-shaft-01",
+      "coldMs": 138.75150005333126,
+      "volumeMm3": 22192.2105049583,
+      "stepVolumeMm3": 22192.21050495829,
+      "stepBBoxMm": {
+        "x": 30.0,
+        "y": 30.0,
+        "z": 56.0
+      },
+      "meshBBoxMm": {
+        "x": 29.981353818283836,
+        "y": 56.0,
+        "z": 29.990675460024487
+      },
+      "meshVolumeMm3": 22155.438953114677,
+      "meshHash": "8f08d8d4d4ccd420cc931b5f5431892bd72cc1aebb2e4261a752550ff70d314f",
+      "stl": {
+        "triangles": 752,
+        "bboxMm": {
+          "x": 29.981353759765625,
+          "y": 29.99067497253418,
+          "z": 56.0
+        },
+        "volumeMm3": 22155.439091944445,
+        "bytes": 37684
+      },
+      "meshVertices": 762,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 22192.2105049583,
+        "bboxMm": {
+          "x": 30.0,
+          "y": 30.0,
+          "z": 56.0
+        },
+        "viewportBBoxMm": {
+          "x": 30.0,
+          "y": 56.0,
+          "z": 30.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 50400.0,
+        "areaMm2": 5284.158843338032,
+        "centerOfMassMm": {
+          "x": 1.0655478525139634e-15,
+          "y": 1.7655555932016134e-16,
+          "z": 30.527746319365804
+        },
+        "cadBoundsMm": {
+          "min": [
+            -15.0,
+            -15.0,
+            0.0
+          ],
+          "max": [
+            15.0,
+            15.0,
+            56.0
+          ]
+        },
+        "buildMs": 137.744,
+        "vertices": 762,
+        "triangles": 752,
+        "tolerance": 0.01,
+        "designHash": "6c16815dffa946280dd8840ecadbc9e8f8e659f7fbfcf2475bea579b3a789c0a",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 4
+      }
+    },
+    {
+      "id": "stepped-shaft-02",
+      "coldMs": 177.97169997356832,
+      "volumeMm3": 17303.89233597258,
+      "stepVolumeMm3": 17303.892335972596,
+      "stepBBoxMm": {
+        "x": 32.0,
+        "y": 32.0,
+        "z": 58.0
+      },
+      "meshBBoxMm": {
+        "x": 31.98011073950276,
+        "y": 58.0,
+        "z": 31.99005382402612
+      },
+      "meshVolumeMm3": 17275.220520067287,
+      "meshHash": "26545d537c49e1639d59d32b03764daeb946771b242037db1450f19593e80732",
+      "stl": {
+        "triangles": 1004,
+        "bboxMm": {
+          "x": 31.980111122131348,
+          "y": 31.990053176879883,
+          "z": 58.0
+        },
+        "volumeMm3": 17275.22044129021,
+        "bytes": 50284
+      },
+      "meshVertices": 1016,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 17303.89233597258,
+        "bboxMm": {
+          "x": 32.0,
+          "y": 32.0,
+          "z": 58.0
+        },
+        "viewportBBoxMm": {
+          "x": 32.0,
+          "y": 58.0,
+          "z": 32.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 59392.0,
+        "areaMm2": 4988.849133900591,
+        "centerOfMassMm": {
+          "x": -9.986423284524195e-16,
+          "y": -2.4866144216724094e-16,
+          "z": 29.092592592592588
+        },
+        "cadBoundsMm": {
+          "min": [
+            -16.0,
+            -16.0,
+            0.0
+          ],
+          "max": [
+            16.0,
+            16.0,
+            58.0
+          ]
+        },
+        "buildMs": 175.972,
+        "vertices": 1016,
+        "triangles": 1004,
+        "tolerance": 0.01,
+        "designHash": "924f6eefcbc5999a6432cbb9146b67f200dc2eb6a4d54208c77e1ab5541e9649",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 5
+      }
+    },
+    {
+      "id": "stepped-shaft-03",
+      "coldMs": 79.33189999312162,
+      "volumeMm3": 52125.30530836184,
+      "stepVolumeMm3": 52125.30530836212,
+      "stepBBoxMm": {
+        "x": 40.0,
+        "y": 40.0,
+        "z": 53.0
+      },
+      "meshBBoxMm": {
+        "x": 39.97513842437845,
+        "y": 53.0,
+        "z": 39.98756728003265
+      },
+      "meshVolumeMm3": 52038.93588761043,
+      "meshHash": "fd208c861974ef6179979f968e47ec227db07af42c8b951f23736b25ac9f5f13",
+      "stl": {
+        "triangles": 500,
+        "bboxMm": {
+          "x": 39.97513771057129,
+          "y": 39.98756790161133,
+          "z": 53.0
+        },
+        "volumeMm3": 52038.93575771549,
+        "bytes": 25084
+      },
+      "meshVertices": 508,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 52125.30530836184,
+        "bboxMm": {
+          "x": 40.0,
+          "y": 40.0,
+          "z": 53.0
+        },
+        "viewportBBoxMm": {
+          "x": 40.0,
+          "y": 53.0,
+          "z": 40.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 84800.0,
+        "areaMm2": 8268.671864248336,
+        "centerOfMassMm": {
+          "x": -1.2213766182755003e-15,
+          "y": -1.504013098716201e-16,
+          "z": 21.639826422372227
+        },
+        "cadBoundsMm": {
+          "min": [
+            -20.0,
+            -20.0,
+            0.0
+          ],
+          "max": [
+            20.0,
+            20.0,
+            53.0
+          ]
+        },
+        "buildMs": 78.346,
+        "vertices": 508,
+        "triangles": 500,
+        "tolerance": 0.01,
+        "designHash": "6ba966d8682b257904fb6dc3dff054351e863d24af2dc52857f1386fa5227656",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 3
+      }
+    },
+    {
+      "id": "stepped-shaft-04",
+      "coldMs": 155.30090010724962,
+      "volumeMm3": 15305.839408289474,
+      "stepVolumeMm3": 15305.839408289574,
+      "stepBBoxMm": {
+        "x": 28.0,
+        "y": 28.0,
+        "z": 66.0
+      },
+      "meshBBoxMm": {
+        "x": 27.982596897064916,
+        "y": 66.0,
+        "z": 27.991297096022855
+      },
+      "meshVolumeMm3": 15280.47828136684,
+      "meshHash": "b15d6a6aace37c591cbb47034780541ae9f2a657dd5f85561cd7ffc18467880d",
+      "stl": {
+        "triangles": 1004,
+        "bboxMm": {
+          "x": 27.98259735107422,
+          "y": 27.991296768188477,
+          "z": 66.0
+        },
+        "volumeMm3": 15280.478197262499,
+        "bytes": 50284
+      },
+      "meshVertices": 1016,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 15305.839408289474,
+        "bboxMm": {
+          "x": 28.0,
+          "y": 28.0,
+          "z": 66.0
+        },
+        "viewportBBoxMm": {
+          "x": 28.0,
+          "y": 66.0,
+          "z": 28.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 51744.0,
+        "areaMm2": 4473.627938711865,
+        "centerOfMassMm": {
+          "x": 9.804534190477573e-16,
+          "y": -3.186684697444992e-16,
+          "z": 40.70443349753695
+        },
+        "cadBoundsMm": {
+          "min": [
+            -14.0,
+            -14.0,
+            0.0
+          ],
+          "max": [
+            14.0,
+            14.0,
+            66.0
+          ]
+        },
+        "buildMs": 154.19,
+        "vertices": 1016,
+        "triangles": 1004,
+        "tolerance": 0.01,
+        "designHash": "cb3349726afcf957bf376898a7507aa4d7570aa02ba308f10e1b83c1503e46a8",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 5
+      }
+    },
+    {
+      "id": "stepped-shaft-05",
+      "coldMs": 111.6130999289453,
+      "volumeMm3": 46916.54468870997,
+      "stepVolumeMm3": 46916.54468871012,
+      "stepBBoxMm": {
+        "x": 50.0,
+        "y": 50.0,
+        "z": 54.0
+      },
+      "meshBBoxMm": {
+        "x": 49.968923030473064,
+        "y": 54.0,
+        "z": 49.98445910004081
+      },
+      "meshVolumeMm3": 46838.80596345026,
+      "meshHash": "ff98d6bd92e47d30b9543f258c02c55aec11bf929cd1ef6c7913eaf778b0c757",
+      "stl": {
+        "triangles": 752,
+        "bboxMm": {
+          "x": 49.968923568725586,
+          "y": 49.984458923339844,
+          "z": 54.0
+        },
+        "volumeMm3": 46838.80610419736,
+        "bytes": 37684
+      },
+      "meshVertices": 762,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 46916.54468870997,
+        "bboxMm": {
+          "x": 50.0,
+          "y": 50.0,
+          "z": 54.0
+        },
+        "viewportBBoxMm": {
+          "x": 50.0,
+          "y": 54.0,
+          "z": 50.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 135000.0,
+        "areaMm2": 9242.56558686117,
+        "centerOfMassMm": {
+          "x": -1.7834542828821036e-15,
+          "y": -2.2365814985084894e-16,
+          "z": 17.550421856167137
+        },
+        "cadBoundsMm": {
+          "min": [
+            -25.0,
+            -25.0,
+            0.0
+          ],
+          "max": [
+            25.0,
+            25.0,
+            54.0
+          ]
+        },
+        "buildMs": 110.688,
+        "vertices": 762,
+        "triangles": 752,
+        "tolerance": 0.01,
+        "designHash": "c1dbe4bc4e83974c481b0a5854bc6a3ba4ba330b82f7c92500c296409d613d83",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 4
+      }
+    },
+    {
+      "id": "stepped-shaft-06",
+      "coldMs": 131.45730015821755,
+      "volumeMm3": 36379.6429285698,
+      "stepVolumeMm3": 36379.64292857001,
+      "stepBBoxMm": {
+        "x": 38.0,
+        "y": 38.0,
+        "z": 60.0
+      },
+      "meshBBoxMm": {
+        "x": 37.97638150315953,
+        "y": 60.0,
+        "z": 37.98818891603102
+      },
+      "meshVolumeMm3": 36319.36340275607,
+      "meshHash": "08166d96fad385cf8f83037e725ac8e460bd020836963005beb0b9f861664259",
+      "stl": {
+        "triangles": 752,
+        "bboxMm": {
+          "x": 37.97638130187988,
+          "y": 37.988189697265625,
+          "z": 60.0
+        },
+        "volumeMm3": 36319.36334920789,
+        "bytes": 37684
+      },
+      "meshVertices": 762,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 36379.6429285698,
+        "bboxMm": {
+          "x": 38.0,
+          "y": 38.0,
+          "z": 60.0
+        },
+        "viewportBBoxMm": {
+          "x": 38.0,
+          "y": 60.0,
+          "z": 38.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 86640.0,
+        "areaMm2": 7169.114435491908,
+        "centerOfMassMm": {
+          "x": 5.250020945706503e-16,
+          "y": 5.099697197481625e-16,
+          "z": 40.77720207253886
+        },
+        "cadBoundsMm": {
+          "min": [
+            -19.0,
+            -19.0,
+            0.0
+          ],
+          "max": [
+            19.0,
+            19.0,
+            60.0
+          ]
+        },
+        "buildMs": 130.398,
+        "vertices": 762,
+        "triangles": 752,
+        "tolerance": 0.01,
+        "designHash": "7da82b40e44a23912f5266f717a9282d181e93962e60766609dc04398c13fc03",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 4
+      }
+    },
+    {
+      "id": "stepped-shaft-07",
+      "coldMs": 265.24459989741445,
+      "volumeMm3": 14844.025288211775,
+      "stepVolumeMm3": 14844.025288211851,
+      "stepBBoxMm": {
+        "x": 34.0,
+        "y": 34.0,
+        "z": 36.0
+      },
+      "meshBBoxMm": {
+        "x": 33.97886766072168,
+        "y": 36.0,
+        "z": 33.98943218802775
+      },
+      "meshVolumeMm3": 14819.429367704923,
+      "meshHash": "d3aec0875177d7601c6e68b92d57a5be9dcf0defa2bfd83d3d0bff729b05196d",
+      "stl": {
+        "triangles": 1004,
+        "bboxMm": {
+          "x": 33.97886848449707,
+          "y": 33.98943328857422,
+          "z": 36.0
+        },
+        "volumeMm3": 14819.429416040557,
+        "bytes": 50284
+      },
+      "meshVertices": 1016,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 14844.025288211775,
+        "bboxMm": {
+          "x": 34.0,
+          "y": 34.0,
+          "z": 36.0
+        },
+        "viewportBBoxMm": {
+          "x": 34.0,
+          "y": 36.0,
+          "z": 34.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 41616.0,
+        "areaMm2": 4247.4332676534,
+        "centerOfMassMm": {
+          "x": 1.5011171000316368e-15,
+          "y": -1.4795903730185827e-16,
+          "z": 14.734285714285713
+        },
+        "cadBoundsMm": {
+          "min": [
+            -17.0,
+            -17.0,
+            0.0
+          ],
+          "max": [
+            17.0,
+            17.0,
+            36.0
+          ]
+        },
+        "buildMs": 263.464,
+        "vertices": 1016,
+        "triangles": 1004,
+        "tolerance": 0.01,
+        "designHash": "ecafc80b19d06bea71d3dd551452c7d80f5e74825d007c6feddd6464e4e0f047",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 5
+      }
+    },
+    {
+      "id": "transformed-boolean-01",
+      "coldMs": 131.5832999534905,
+      "volumeMm3": 20214.601836602553,
+      "stepVolumeMm3": 20214.60183660242,
+      "stepBBoxMm": {
+        "x": 60.0,
+        "y": 35.0,
+        "z": 10.0
+      },
+      "meshBBoxMm": {
+        "x": 60.0,
+        "y": 10.0,
+        "z": 35.0
+      },
+      "meshVolumeMm3": 20215.903208057964,
+      "meshHash": "36719c51e0d37cf13e55ec64272945eb39191cc6803391c86c98e4bab34ca5ef",
+      "stl": {
+        "triangles": 268,
+        "bboxMm": {
+          "x": 60.0,
+          "y": 35.0,
+          "z": 10.0
+        },
+        "volumeMm3": 20215.903219954736,
+        "bytes": 13484
+      },
+      "meshVertices": 278,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 20214.601836602553,
+        "bboxMm": {
+          "x": 60.0,
+          "y": 35.0,
+          "z": 10.0
+        },
+        "viewportBBoxMm": {
+          "x": 60.0,
+          "y": 10.0,
+          "z": 35.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 21000.0,
+        "areaMm2": 6257.07963267949,
+        "centerOfMassMm": {
+          "x": -0.7770602357107323,
+          "y": -0.388530117855366,
+          "z": 4.999999999999999
+        },
+        "cadBoundsMm": {
+          "min": [
+            -30.0,
+            -17.5,
+            0.0
+          ],
+          "max": [
+            30.0,
+            17.5,
+            10.0
+          ]
+        },
+        "buildMs": 129.815,
+        "vertices": 278,
+        "triangles": 268,
+        "tolerance": 0.01,
+        "designHash": "c00adef5789a9721432adbfc9a0a3f00e663401e119b104a1feba718ec5d31c6",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 4
+      }
+    },
+    {
+      "id": "transformed-boolean-02",
+      "coldMs": 113.50239999592304,
+      "volumeMm3": 20214.601836602553,
+      "stepVolumeMm3": 20214.601836602422,
+      "stepBBoxMm": {
+        "x": 60.0,
+        "y": 35.0,
+        "z": 10.0
+      },
+      "meshBBoxMm": {
+        "x": 60.0,
+        "y": 10.0,
+        "z": 35.0
+      },
+      "meshVolumeMm3": 20215.903208057967,
+      "meshHash": "1f3dda1a31bb045f0760445be2ec9086ac75c87a600d7794347c62df4852564a",
+      "stl": {
+        "triangles": 268,
+        "bboxMm": {
+          "x": 60.0,
+          "y": 35.0,
+          "z": 10.0
+        },
+        "volumeMm3": 20215.90318581975,
+        "bytes": 13484
+      },
+      "meshVertices": 278,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 20214.601836602553,
+        "bboxMm": {
+          "x": 60.0,
+          "y": 35.0,
+          "z": 10.0
+        },
+        "viewportBBoxMm": {
+          "x": 60.0,
+          "y": 10.0,
+          "z": 35.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 21000.0,
+        "areaMm2": 6257.07963267949,
+        "centerOfMassMm": {
+          "x": -0.5827951767830483,
+          "y": -0.46623614142643854,
+          "z": 4.999999999999999
+        },
+        "cadBoundsMm": {
+          "min": [
+            -30.0,
+            -17.5,
+            0.0
+          ],
+          "max": [
+            30.0,
+            17.5,
+            10.0
+          ]
+        },
+        "buildMs": 112.371,
+        "vertices": 278,
+        "triangles": 268,
+        "tolerance": 0.01,
+        "designHash": "a5d1daa06d2ea9639908cbf0f92548956b9d59ebdb97d81d2a90146f1898b613",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 4
+      }
+    },
+    {
+      "id": "transformed-boolean-03",
+      "coldMs": 102.9325001873076,
+      "volumeMm3": 20214.601836602553,
+      "stepVolumeMm3": 20214.601836602484,
+      "stepBBoxMm": {
+        "x": 60.0,
+        "y": 35.0,
+        "z": 10.0
+      },
+      "meshBBoxMm": {
+        "x": 60.0,
+        "y": 10.0,
+        "z": 35.0
+      },
+      "meshVolumeMm3": 20215.90320805797,
+      "meshHash": "a5b9c5534e3e3404240317932e361340c864429df518a417715f7757d9bd42fb",
+      "stl": {
+        "triangles": 268,
+        "bboxMm": {
+          "x": 60.0,
+          "y": 35.0,
+          "z": 10.0
+        },
+        "volumeMm3": 20215.90320554837,
+        "bytes": 13484
+      },
+      "meshVertices": 278,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 20214.601836602553,
+        "bboxMm": {
+          "x": 60.0,
+          "y": 35.0,
+          "z": 10.0
+        },
+        "viewportBBoxMm": {
+          "x": 60.0,
+          "y": 10.0,
+          "z": 35.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 21000.0,
+        "areaMm2": 6257.07963267949,
+        "centerOfMassMm": {
+          "x": -0.38853011785536457,
+          "y": -0.3108240942842936,
+          "z": 4.999999999999999
+        },
+        "cadBoundsMm": {
+          "min": [
+            -30.0,
+            -17.5,
+            0.0
+          ],
+          "max": [
+            30.0,
+            17.5,
+            10.0
+          ]
+        },
+        "buildMs": 101.897,
+        "vertices": 278,
+        "triangles": 268,
+        "tolerance": 0.01,
+        "designHash": "ab3252b5488175bf71d1ab48c069a0da993be8b6062be54ecd423a698782d1c2",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 4
+      }
+    },
+    {
+      "id": "transformed-boolean-04",
+      "coldMs": 92.98259997740388,
+      "volumeMm3": 20214.60183660255,
+      "stepVolumeMm3": 20214.601836602593,
+      "stepBBoxMm": {
+        "x": 60.0,
+        "y": 35.0,
+        "z": 10.0
+      },
+      "meshBBoxMm": {
+        "x": 60.0,
+        "y": 10.0,
+        "z": 35.0
+      },
+      "meshVolumeMm3": 20215.90320805798,
+      "meshHash": "6b8ffbc2ddf2d230928b669624b592e831e26cb74b7c72232db1b58de14c1845",
+      "stl": {
+        "triangles": 268,
+        "bboxMm": {
+          "x": 60.0,
+          "y": 35.0,
+          "z": 10.0
+        },
+        "volumeMm3": 20215.903195535066,
+        "bytes": 13484
+      },
+      "meshVertices": 278,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 20214.60183660255,
+        "bboxMm": {
+          "x": 60.0,
+          "y": 35.0,
+          "z": 10.0
+        },
+        "viewportBBoxMm": {
+          "x": 60.0,
+          "y": 10.0,
+          "z": 35.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 21000.0,
+        "areaMm2": 6257.07963267949,
+        "centerOfMassMm": {
+          "x": -0.9324722828528774,
+          "y": -0.2331180707132198,
+          "z": 4.999999999999999
+        },
+        "cadBoundsMm": {
+          "min": [
+            -30.0,
+            -17.5,
+            0.0
+          ],
+          "max": [
+            30.0,
+            17.5,
+            10.0
+          ]
+        },
+        "buildMs": 92.072,
+        "vertices": 278,
+        "triangles": 268,
+        "tolerance": 0.01,
+        "designHash": "636c859476e085851c6b8b99ca7e4821b035d41b5ed3d809bd02604be458dd8c",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 4
+      }
+    },
+    {
+      "id": "transformed-boolean-05",
+      "coldMs": 94.65990005992353,
+      "volumeMm3": 20214.601836602553,
+      "stepVolumeMm3": 20214.601836602582,
+      "stepBBoxMm": {
+        "x": 60.0,
+        "y": 35.0,
+        "z": 10.0
+      },
+      "meshBBoxMm": {
+        "x": 60.0,
+        "y": 10.0,
+        "z": 35.0
+      },
+      "meshVolumeMm3": 20215.90320805794,
+      "meshHash": "6f3137e0e6965b0db53375125dbb8423992d7eb8803276102bdf9fe7dbce6de0",
+      "stl": {
+        "triangles": 268,
+        "bboxMm": {
+          "x": 60.0,
+          "y": 35.0,
+          "z": 10.0
+        },
+        "volumeMm3": 20215.903202380177,
+        "bytes": 13484
+      },
+      "meshVertices": 278,
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 20214.601836602553,
+        "bboxMm": {
+          "x": 60.0,
+          "y": 35.0,
+          "z": 10.0
+        },
+        "viewportBBoxMm": {
+          "x": 60.0,
+          "y": 10.0,
+          "z": 35.0
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 21000.0,
+        "areaMm2": 6257.07963267949,
+        "centerOfMassMm": {
+          "x": -0.6993542121396563,
+          "y": -0.38853011785536523,
+          "z": 5.000000000000001
+        },
+        "cadBoundsMm": {
+          "min": [
+            -30.0,
+            -17.5,
+            0.0
+          ],
+          "max": [
+            30.0,
+            17.5,
+            10.0
+          ]
+        },
+        "buildMs": 93.613,
+        "vertices": 278,
+        "triangles": 268,
+        "tolerance": 0.01,
+        "designHash": "01af1807941d71bbec3cb5d7dfdf88fa29b97ca769352d1cbb08f33b34b514d8",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 4
+      }
+    }
+  ],
+  "warm": [
+    {
+      "id": "asymmetric-bracket-01",
+      "warmMs": 34.284899942576885,
+      "cacheHits": 3,
+      "meshVertices": 54,
+      "meshTriangles": 32,
+      "errorCount": 0,
+      "meshHash": "cf0e794964fb7b3bcf4e5ee5855c190808ba88cdd7a4f9005b77c8b6b166aa2f",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "asymmetric-bracket-02",
+      "warmMs": 36.46779991686344,
+      "cacheHits": 3,
+      "meshVertices": 66,
+      "meshTriangles": 40,
+      "errorCount": 0,
+      "meshHash": "b3c70627d33408256b8b7c9a46d9bd30337fcaff9dc912586d6a5e2814d76728",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "asymmetric-bracket-03",
+      "warmMs": 31.8146999925375,
+      "cacheHits": 3,
+      "meshVertices": 54,
+      "meshTriangles": 32,
+      "errorCount": 0,
+      "meshHash": "8cd8cffb4dfea0faab8d8daa51c5a43939396e86f4457d6d194260cfa308cf66",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "asymmetric-bracket-04",
+      "warmMs": 31.88989986665547,
+      "cacheHits": 3,
+      "meshVertices": 54,
+      "meshTriangles": 32,
+      "errorCount": 0,
+      "meshHash": "ccceb37a459cdb2104553af00f4506bba269ee9a646011488efa3544c13584f4",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "asymmetric-bracket-05",
+      "warmMs": 31.515900045633316,
+      "cacheHits": 3,
+      "meshVertices": 54,
+      "meshTriangles": 32,
+      "errorCount": 0,
+      "meshHash": "cd4d61e105ec18c894a362c1cc148575c1bd84cde910e326630527ee2fce728d",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "box-01",
+      "warmMs": 22.445700131356716,
+      "cacheHits": 1,
+      "meshVertices": 24,
+      "meshTriangles": 12,
+      "errorCount": 0,
+      "meshHash": "5e6d6cd99c22bf118e6f50ff7764b6d23794b2f088a3e596e4257acc2b660976",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "box-02",
+      "warmMs": 19.610799849033356,
+      "cacheHits": 1,
+      "meshVertices": 24,
+      "meshTriangles": 12,
+      "errorCount": 0,
+      "meshHash": "cbd20db287f6f25b4f3390d06a09d4831033a2f1dc1adacd203ba4a1f7529469",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "box-03",
+      "warmMs": 20.88269987143576,
+      "cacheHits": 1,
+      "meshVertices": 24,
+      "meshTriangles": 12,
+      "errorCount": 0,
+      "meshHash": "efa5e806e87264909dd112b04add47c13aeae78b75bcf8dffe5761ea361cd69b",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "box-04",
+      "warmMs": 19.812799990177155,
+      "cacheHits": 1,
+      "meshVertices": 24,
+      "meshTriangles": 12,
+      "errorCount": 0,
+      "meshHash": "f68700e1684c7cdb81537a3296f1c42e08d7a78be8bc55868b0120b56884f989",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "circular-pattern-01",
+      "warmMs": 53.96539997309446,
+      "cacheHits": 4,
+      "meshVertices": 1270,
+      "meshTriangles": 1272,
+      "errorCount": 0,
+      "meshHash": "f246152aec864666eb93078ed4a1b99e2e32d0bbb8059225332442927fc2d40b",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "circular-pattern-02",
+      "warmMs": 76.98709983378649,
+      "cacheHits": 4,
+      "meshVertices": 1778,
+      "meshTriangles": 1784,
+      "errorCount": 0,
+      "meshHash": "1ae93a7e5d45488e11e1831bc4881cf598036f2b48d326bcd816b37f87986e43",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "circular-pattern-03",
+      "warmMs": 86.80119994096458,
+      "cacheHits": 4,
+      "meshVertices": 2286,
+      "meshTriangles": 2296,
+      "errorCount": 0,
+      "meshHash": "76aea7e7f5a9a7614ac60b61ef46748ea001943e0b548ad7bb7c8741da25a90b",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "circular-pattern-04",
+      "warmMs": 62.64240015298128,
+      "cacheHits": 4,
+      "meshVertices": 1524,
+      "meshTriangles": 1528,
+      "errorCount": 0,
+      "meshHash": "f07ad466a7d303165823aa203a2bbe8e09bc05f5c80ea3b0e48d14d015961b53",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "circular-pattern-05",
+      "warmMs": 115.86869996972382,
+      "cacheHits": 4,
+      "meshVertices": 2794,
+      "meshTriangles": 2808,
+      "errorCount": 0,
+      "meshHash": "ffbe1dbeb070ee0ca9a857f1a2881470bbbeb9169322595025cf5063e590b23e",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "cylinder-01",
+      "warmMs": 21.771400002762675,
+      "cacheHits": 1,
+      "meshVertices": 254,
+      "meshTriangles": 248,
+      "errorCount": 0,
+      "meshHash": "226ad0098e51c61bb462e355fce0419c07112e96d1bb6c32de1940ba21fd27a7",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "cylinder-02",
+      "warmMs": 19.945300184190273,
+      "cacheHits": 1,
+      "meshVertices": 254,
+      "meshTriangles": 248,
+      "errorCount": 0,
+      "meshHash": "a30f7547caf79fa3d024c9ffb1a2c2062f4a519dbe418e3acc3684b2494281be",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "cylinder-03",
+      "warmMs": 21.905099973082542,
+      "cacheHits": 1,
+      "meshVertices": 254,
+      "meshTriangles": 248,
+      "errorCount": 0,
+      "meshHash": "fc89e16c0c3d9a5d5a220a540d09061a6cb9d4dd6883962682fcebe6ac3c363b",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "linear-pattern-01",
+      "warmMs": 48.09299996122718,
+      "cacheHits": 4,
+      "meshVertices": 786,
+      "meshTriangles": 780,
+      "errorCount": 0,
+      "meshHash": "86587eb58a894e3033af9a956f4e1c3382313f7a7106bfb93a836ef2de76fa6f",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "linear-pattern-02",
+      "warmMs": 54.21169986948371,
+      "cacheHits": 4,
+      "meshVertices": 1040,
+      "meshTriangles": 1036,
+      "errorCount": 0,
+      "meshHash": "b131643b741e511de6b794d7402e7ae442ebc5851a74c76e54fb2979dcac57cd",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "linear-pattern-03",
+      "warmMs": 67.21850018948317,
+      "cacheHits": 4,
+      "meshVertices": 1294,
+      "meshTriangles": 1292,
+      "errorCount": 0,
+      "meshHash": "e80c045ecd82a4ad3ef6bb4bd529576ee0140c92f13423399f2dbd4cbc9140ab",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "linear-pattern-04",
+      "warmMs": 39.57489994354546,
+      "cacheHits": 4,
+      "meshVertices": 532,
+      "meshTriangles": 524,
+      "errorCount": 0,
+      "meshHash": "d918ade9e716a3ba100a3f5266e397448352430cb55a31216fe9eeba161e7ac3",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "linear-pattern-05",
+      "warmMs": 71.50219986215234,
+      "cacheHits": 4,
+      "meshVertices": 1548,
+      "meshTriangles": 1548,
+      "errorCount": 0,
+      "meshHash": "8f0399e3a33104c84032a16f58cf152ca7a3f65d8b671134f3f4540dae48dc8c",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "pocket-plate-01",
+      "warmMs": 32.46549982577562,
+      "cacheHits": 3,
+      "meshVertices": 48,
+      "meshTriangles": 28,
+      "errorCount": 0,
+      "meshHash": "cc5e8fb72b2969e0125a066a3bd6e5fcb0109162ffee4093e2ebe86896bcd55c",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "pocket-plate-02",
+      "warmMs": 33.16029999405146,
+      "cacheHits": 3,
+      "meshVertices": 48,
+      "meshTriangles": 28,
+      "errorCount": 0,
+      "meshHash": "f58349d8800e1ca6ce7d4f39cc06634fb595e504e614f48540d28276b051f7a3",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "pocket-plate-03",
+      "warmMs": 33.57299999333918,
+      "cacheHits": 3,
+      "meshVertices": 48,
+      "meshTriangles": 28,
+      "errorCount": 0,
+      "meshHash": "ac0a575227c11208d2480dba9fa95bf99ede31388fe072bf78ceabbe362626ce",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "pocket-plate-04",
+      "warmMs": 30.702200019732118,
+      "cacheHits": 3,
+      "meshVertices": 48,
+      "meshTriangles": 28,
+      "errorCount": 0,
+      "meshHash": "6ccda7608238e5f68a3a9a4c008d7f8af6328508d3f85e6f8eb0186a68da22a1",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "pocket-plate-05",
+      "warmMs": 33.63540000282228,
+      "cacheHits": 3,
+      "meshVertices": 48,
+      "meshTriangles": 28,
+      "errorCount": 0,
+      "meshHash": "342faf6927c8cd7c1f75fb904ac443ad1b07b996a50f7a2ea0a81aa3ffb45cef",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "pocket-plate-06",
+      "warmMs": 35.29589995741844,
+      "cacheHits": 3,
+      "meshVertices": 48,
+      "meshTriangles": 28,
+      "errorCount": 0,
+      "meshHash": "d52a21265632ffed058cc2967cae5f95a5705da00aa2ec36d273b206fd12e95f",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "revolve-profile-01",
+      "warmMs": 26.931399945169687,
+      "cacheHits": 1,
+      "meshVertices": 508,
+      "meshTriangles": 504,
+      "errorCount": 0,
+      "meshHash": "1d068a555891c71a95d4dd1639a5ddbb9431256438e52a163c5cd8ea3c542750",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "revolve-profile-02",
+      "warmMs": 37.38230001181364,
+      "cacheHits": 1,
+      "meshVertices": 762,
+      "meshTriangles": 756,
+      "errorCount": 0,
+      "meshHash": "6d5bb6a51bd24cc7efac0928f6005ff5bd11b8c0766f4f5aaef41dbdefd27ea2",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "revolve-profile-03",
+      "warmMs": 35.501400008797646,
+      "cacheHits": 1,
+      "meshVertices": 762,
+      "meshTriangles": 756,
+      "errorCount": 0,
+      "meshHash": "44bbb02b9c6845070b622fd3635e3c4cb81645c440e907cfa9062ed651472c7a",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "revolve-profile-04",
+      "warmMs": 72.15119991451502,
+      "cacheHits": 1,
+      "meshVertices": 762,
+      "meshTriangles": 756,
+      "errorCount": 0,
+      "meshHash": "f0929e2be06e33f7758d57c6fc27f4805f5182040f1e4dbe2daffcf8536966a1",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "revolve-profile-05",
+      "warmMs": 76.13539998419583,
+      "cacheHits": 1,
+      "meshVertices": 508,
+      "meshTriangles": 504,
+      "errorCount": 0,
+      "meshHash": "10a47c4cb1d77e76e1e72a747b363ef3f65897fb2cd33c9cf4258b35b98512ac",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "shell-enclosure-01",
+      "warmMs": 69.19630011543632,
+      "cacheHits": 2,
+      "meshVertices": 48,
+      "meshTriangles": 28,
+      "errorCount": 0,
+      "meshHash": "ed7128008790a776155467542ed6fedca7584d14d99177224bf21af58380191d",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "shell-enclosure-02",
+      "warmMs": 78.89409991912544,
+      "cacheHits": 2,
+      "meshVertices": 48,
+      "meshTriangles": 28,
+      "errorCount": 0,
+      "meshHash": "c691dbd43fefc95bdaee5289cea825a0bccecebcbf9b687efd41302e35fd9478",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "shell-enclosure-03",
+      "warmMs": 56.929599959403276,
+      "cacheHits": 2,
+      "meshVertices": 48,
+      "meshTriangles": 28,
+      "errorCount": 0,
+      "meshHash": "e436b0d251370d03508cd37dfd05b69462f2bce1adbfe5430063b57542573547",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "shell-enclosure-04",
+      "warmMs": 65.85839996114373,
+      "cacheHits": 2,
+      "meshVertices": 48,
+      "meshTriangles": 28,
+      "errorCount": 0,
+      "meshHash": "78fb6f93d0216ceed1c220827e1ae88406b18210ba104023588294a1b3109858",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "shell-enclosure-05",
+      "warmMs": 76.41450013034046,
+      "cacheHits": 2,
+      "meshVertices": 48,
+      "meshTriangles": 28,
+      "errorCount": 0,
+      "meshHash": "eae70737972fbeffdb80de97ce52962e0e04070fcc71b08b3c0e6b2ca44b12f3",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "stepped-shaft-01",
+      "warmMs": 99.3947999086231,
+      "cacheHits": 4,
+      "meshVertices": 762,
+      "meshTriangles": 752,
+      "errorCount": 0,
+      "meshHash": "8f08d8d4d4ccd420cc931b5f5431892bd72cc1aebb2e4261a752550ff70d314f",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "stepped-shaft-02",
+      "warmMs": 117.13159992359579,
+      "cacheHits": 5,
+      "meshVertices": 1016,
+      "meshTriangles": 1004,
+      "errorCount": 0,
+      "meshHash": "26545d537c49e1639d59d32b03764daeb946771b242037db1450f19593e80732",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "stepped-shaft-03",
+      "warmMs": 69.5189000107348,
+      "cacheHits": 3,
+      "meshVertices": 508,
+      "meshTriangles": 500,
+      "errorCount": 0,
+      "meshHash": "fd208c861974ef6179979f968e47ec227db07af42c8b951f23736b25ac9f5f13",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "stepped-shaft-04",
+      "warmMs": 97.05780004151165,
+      "cacheHits": 5,
+      "meshVertices": 1016,
+      "meshTriangles": 1004,
+      "errorCount": 0,
+      "meshHash": "b15d6a6aace37c591cbb47034780541ae9f2a657dd5f85561cd7ffc18467880d",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "stepped-shaft-05",
+      "warmMs": 101.81660018861294,
+      "cacheHits": 4,
+      "meshVertices": 762,
+      "meshTriangles": 752,
+      "errorCount": 0,
+      "meshHash": "ff98d6bd92e47d30b9543f258c02c55aec11bf929cd1ef6c7913eaf778b0c757",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "stepped-shaft-06",
+      "warmMs": 89.06399994157255,
+      "cacheHits": 4,
+      "meshVertices": 762,
+      "meshTriangles": 752,
+      "errorCount": 0,
+      "meshHash": "08166d96fad385cf8f83037e725ac8e460bd020836963005beb0b9f861664259",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "stepped-shaft-07",
+      "warmMs": 102.49019996263087,
+      "cacheHits": 5,
+      "meshVertices": 1016,
+      "meshTriangles": 1004,
+      "errorCount": 0,
+      "meshHash": "d3aec0875177d7601c6e68b92d57a5be9dcf0defa2bfd83d3d0bff729b05196d",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "transformed-boolean-01",
+      "warmMs": 67.26770009845495,
+      "cacheHits": 4,
+      "meshVertices": 278,
+      "meshTriangles": 268,
+      "errorCount": 0,
+      "meshHash": "36719c51e0d37cf13e55ec64272945eb39191cc6803391c86c98e4bab34ca5ef",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "transformed-boolean-02",
+      "warmMs": 69.0407999791205,
+      "cacheHits": 4,
+      "meshVertices": 278,
+      "meshTriangles": 268,
+      "errorCount": 0,
+      "meshHash": "1f3dda1a31bb045f0760445be2ec9086ac75c87a600d7794347c62df4852564a",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "transformed-boolean-03",
+      "warmMs": 61.2425000872463,
+      "cacheHits": 4,
+      "meshVertices": 278,
+      "meshTriangles": 268,
+      "errorCount": 0,
+      "meshHash": "a5b9c5534e3e3404240317932e361340c864429df518a417715f7757d9bd42fb",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "transformed-boolean-04",
+      "warmMs": 60.096700210124254,
+      "cacheHits": 4,
+      "meshVertices": 278,
+      "meshTriangles": 268,
+      "errorCount": 0,
+      "meshHash": "6b8ffbc2ddf2d230928b669624b592e831e26cb74b7c72232db1b58de14c1845",
+      "identicalColdMesh": true
+    },
+    {
+      "id": "transformed-boolean-05",
+      "warmMs": 69.44450014270842,
+      "cacheHits": 4,
+      "meshVertices": 278,
+      "meshTriangles": 268,
+      "errorCount": 0,
+      "meshHash": "6f3137e0e6965b0db53375125dbb8423992d7eb8803276102bdf9fe7dbce6de0",
+      "identicalColdMesh": true
+    }
+  ],
+  "fuzz": {
+    "iterations": 10000,
+    "seed": 20261012,
+    "accepted": 0,
+    "rejected": 10000,
+    "crashed": 0,
+    "kernelCalls": 0,
+    "positiveControlsAccepted": 50,
+    "mutationCounts": {
+      "0": 715,
+      "1": 715,
+      "2": 715,
+      "3": 715,
+      "4": 714,
+      "5": 714,
+      "6": 714,
+      "7": 714,
+      "8": 714,
+      "9": 714,
+      "10": 714,
+      "11": 714,
+      "12": 714,
+      "13": 714
+    }
+  },
+  "fixtureCorpusSha256": "6483bf68839b0e8d00ecd9b223db37d3d0788cfbcff5dcfd47160650d10d4114",
+  "drift": {
+    "stepBBoxMaxMm": 7.105427357601002e-15,
+    "meshBBoxMaxMm": 0.049723151243100006,
+    "stlBBoxMaxMm": 0.049724578857421875,
+    "stepVolumeMaxFraction": 2.859638418581169e-14,
+    "meshVolumeMaxFraction": 0.0016569575994077673,
+    "stlVolumeMaxFraction": 0.0016569709363916637
+  },
+  "latencyMs": {
+    "coldP50": 83.90560001134872,
+    "coldP95": 152.47413500910625,
+    "warmP50": 55.57064991444349,
+    "warmP95": 102.1870800643228
+  },
+  "cache": {
+    "entries": 4,
+    "maxEntries": 128
+  },
+  "limits": {
+    "stepBBoxMm": 0.01,
+    "meshBBoxMm": 0.1,
+    "stepVolumeFraction": 1e-08,
+    "stlVolumeFraction": 0.005,
+    "meshVolumeFraction": 0.005
+  },
+  "runtime": {
+    "python": "3.12.2",
+    "platform": "win32",
+    "versions": {
+      "cadquery": "2.8.0",
+      "occt": "7.9.3.1",
+      "python": "3.12.2"
+    }
+  },
+  "resources": {
+    "processRssStartBytes": 355651584,
+    "processRssMaxObservedBytes": 380608512,
+    "rssSamplingIntervalSeconds": 0.05,
+    "processCpuSeconds": 3.9375,
+    "measurementScope": "entire release verifier process; not exact per-worker peak"
+  },
+  "scopeNotes": [
+    "50 independently varied non-template GenericDocument v2 DAGs across 10 composition families.",
+    "STEP readback is performed by the same OCCT/CadQuery family; independent SolidWorks/FreeCAD import is not claimed.",
+    "The provider/cloud path is excluded; these are local deterministic geometry and validation gates.",
+    "RSS/CPU hard limits are covered by the separate supervised jobs gate; this report records synchronous same-process execution.",
+    "Warm cache measurements share one Python process; job workers intentionally use fresh processes and do not share this cache."
+  ],
+  "totalSeconds": 10.461584800155833
+}

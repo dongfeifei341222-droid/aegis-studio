@@ -1,0 +1,112 @@
+{
+  "id": "bracket-default",
+  "request": {
+    "template": "bracket",
+    "model": {
+      "width": 120,
+      "depth": 80,
+      "height": 8,
+      "wallHeight": 90,
+      "wallThickness": 8,
+      "radius": 0,
+      "holeDiameter": 10,
+      "holeCount": 4,
+      "spacingX": 80,
+      "spacingY": 40,
+      "ribCount": 2
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "solidCount": 1,
+    "bboxMm": {
+      "x": 120,
+      "y": 80,
+      "z": 98
+    },
+    "meshBBoxToleranceMm": 0.1,
+    "stepBBoxToleranceMm": 0.05,
+    "stepVolumeRelativeTolerance": 0.001,
+    "probes": [
+      {
+        "label": "base material",
+        "pointMm": [
+          59.0,
+          0,
+          4.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "upright material",
+        "pointMm": [
+          -56.0,
+          0,
+          53.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "rectangular bore 1",
+        "pointMm": [
+          -40.0,
+          -20.0,
+          4.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "rectangular bore 2",
+        "pointMm": [
+          40.0,
+          -20.0,
+          4.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "rectangular bore 3",
+        "pointMm": [
+          -40.0,
+          20.0,
+          4.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "rectangular bore 4",
+        "pointMm": [
+          40.0,
+          20.0,
+          4.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "rib 1 above base",
+        "pointMm": [
+          -44.35,
+          -13.333333333333332,
+          21.049999999999997
+        ],
+        "inside": true
+      },
+      {
+        "label": "rib 2 above base",
+        "pointMm": [
+          -44.35,
+          13.333333333333336,
+          21.049999999999997
+        ],
+        "inside": true
+      }
+    ],
+    "meshVolumeRelativeTolerance": 0.005
+  },
+  "purpose": "Default bracket with two integrated ribs and four through holes.",
+  "suite": "phase1-initial"
+}

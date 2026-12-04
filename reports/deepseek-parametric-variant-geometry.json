@@ -1,0 +1,152 @@
+{
+  "artifact": "reports/deepseek-parametric-l-variant.step",
+  "limitation": "STEP readback uses same OCCT family, not independent CAD acceptance",
+  "passed": true,
+  "checks": [
+    {
+      "id": "single-valid-solid",
+      "passed": true
+    },
+    {
+      "id": "bbox120x100x22",
+      "passed": true,
+      "actual": [
+        120.0,
+        100.0,
+        22.0
+      ]
+    },
+    {
+      "id": "bigHole18-at20x80",
+      "passed": true,
+      "expectedCenter": [
+        20,
+        80
+      ],
+      "actual": [
+        {
+          "radius": 9.0,
+          "center": [
+            20.0,
+            80.0
+          ],
+          "zRange": [
+            0.0,
+            10.0
+          ],
+          "area": 565.4866776462002
+        }
+      ],
+      "expectedZRange": [
+        0,
+        10
+      ]
+    },
+    {
+      "id": "boss24-at100x20",
+      "passed": true,
+      "expectedCenter": [
+        100,
+        20
+      ],
+      "actual": [
+        {
+          "radius": 12.0,
+          "center": [
+            100.0,
+            20.0
+          ],
+          "zRange": [
+            10.0,
+            22.0
+          ],
+          "area": 904.7786842339199
+        }
+      ],
+      "expectedZRange": [
+        10,
+        22
+      ]
+    },
+    {
+      "id": "bossHole8-at100x20",
+      "passed": true,
+      "expectedCenter": [
+        100,
+        20
+      ],
+      "actual": [
+        {
+          "radius": 4.0,
+          "center": [
+            100.0,
+            20.0
+          ],
+          "zRange": [
+            0.0,
+            22.0
+          ],
+          "area": 552.92030703184
+        }
+      ],
+      "expectedZRange": [
+        0,
+        22
+      ]
+    },
+    {
+      "id": "L-profile-width120-height100-arms40",
+      "passed": true,
+      "samples": 120,
+      "failures": []
+    },
+    {
+      "id": "boss-bottom-z10",
+      "passed": true
+    },
+    {
+      "id": "analytical-volume-chamfered-variant",
+      "passed": true,
+      "expected": 73758.14144193183,
+      "actual": 73758.14144193266
+    }
+  ],
+  "cylinders": [
+    {
+      "radius": 4.0,
+      "center": [
+        100.0,
+        20.0
+      ],
+      "zRange": [
+        0.0,
+        22.0
+      ],
+      "area": 552.92030703184
+    },
+    {
+      "radius": 9.0,
+      "center": [
+        20.0,
+        80.0
+      ],
+      "zRange": [
+        0.0,
+        10.0
+      ],
+      "area": 565.4866776462002
+    },
+    {
+      "radius": 12.0,
+      "center": [
+        100.0,
+        20.0
+      ],
+      "zRange": [
+        10.0,
+        22.0
+      ],
+      "area": 904.7786842339199
+    }
+  ]
+}

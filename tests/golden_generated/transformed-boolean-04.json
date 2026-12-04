@@ -1,0 +1,78 @@
+{
+  "id": "transformed-boolean-04",
+  "document": {
+    "schemaVersion": "2.0",
+    "documentId": "1b7763b9-e23d-4f4c-8250-23bcc13f666a",
+    "name": "generated transformed boolean",
+    "units": "mm",
+    "coordinateSystem": "RH_Z_UP",
+    "tolerance": 0.01,
+    "parameters": {},
+    "features": [
+      {
+        "id": "base",
+        "op": "box",
+        "label": "base",
+        "params": {
+          "width": 60,
+          "depth": 35,
+          "height": 10
+        },
+        "inputs": [],
+        "suppressed": false
+      },
+      {
+        "id": "tool",
+        "op": "cylinder",
+        "label": "tool",
+        "params": {
+          "diameter": 10,
+          "height": 14,
+          "position": [
+            0,
+            0,
+            -2
+          ]
+        },
+        "inputs": [],
+        "suppressed": false
+      },
+      {
+        "id": "moved",
+        "op": "transform",
+        "label": "moved",
+        "params": {
+          "rotation": [
+            0,
+            0,
+            135
+          ],
+          "translation": [
+            24,
+            6,
+            0
+          ]
+        },
+        "inputs": [
+          "tool"
+        ],
+        "suppressed": false
+      },
+      {
+        "id": "cut",
+        "op": "cut",
+        "label": "cut",
+        "params": {},
+        "inputs": [
+          "base",
+          "moved"
+        ],
+        "suppressed": false
+      }
+    ],
+    "outputId": "cut"
+  },
+  "expected": {
+    "volumeMm3": 20214.601836602553
+  }
+}

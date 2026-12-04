@@ -1,0 +1,102 @@
+{
+  "id": "flange-one-hole",
+  "suite": "extended-geometry",
+  "request": {
+    "template": "flange",
+    "model": {
+      "shaftLength": 180.0,
+      "shaftDiameter": 30.0,
+      "flangeDiameter": 60.0,
+      "flangeThickness": 12.0,
+      "holeDiameter": 8.0,
+      "holeCount": 1,
+      "pitchDiameter": 45.0,
+      "keyWidth": 8.0,
+      "keyDepth": 4.0,
+      "keyLength": 50.0
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "solidCount": 1,
+    "bboxMm": {
+      "x": 60.0,
+      "y": 60.0,
+      "z": 180.0
+    },
+    "meshBBoxToleranceMm": 0.1,
+    "stepBBoxToleranceMm": 0.05,
+    "stepVolumeRelativeTolerance": 0.001,
+    "probes": [
+      {
+        "label": "shaft center",
+        "pointMm": [
+          0,
+          0,
+          90.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "near-end shaft core",
+        "pointMm": [
+          0,
+          0,
+          6.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "keyway midsection",
+        "pointMm": [
+          0,
+          13.0,
+          90.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 1 at z 6.0",
+        "pointMm": [
+          22.5,
+          0.0,
+          6.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "opposite uncut flange at z 6.0",
+        "pointMm": [
+          -22.5,
+          0,
+          6.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "circular bore 1 at z 174.0",
+        "pointMm": [
+          22.5,
+          0.0,
+          174.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "opposite uncut flange at z 174.0",
+        "pointMm": [
+          -22.5,
+          0,
+          174.0
+        ],
+        "inside": true
+      }
+    ],
+    "meshVolumeRelativeTolerance": 0.005
+  },
+  "purpose": "One bolt bore per flange; the diametrically opposite location stays solid."
+}

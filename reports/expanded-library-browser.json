@@ -1,0 +1,96 @@
+{
+  "status": "passed",
+  "familyCount": 24,
+  "sizeCount": 391,
+  "variantCount": 1728,
+  "searchByBearingDesignation": true,
+  "categories": true,
+  "inserted": [
+    {
+      "family": "din1662",
+      "name": "DIN 1662 小六角法兰螺栓 M8 × 1.25 × 20（简化光杆）",
+      "valid": true,
+      "solidCount": 1
+    },
+    {
+      "family": "din1665",
+      "name": "DIN 1665 六角法兰螺栓 M8 × 1.25 × 20（简化光杆）",
+      "valid": true,
+      "solidCount": 1
+    },
+    {
+      "family": "iso7380_1",
+      "name": "ISO 7380-1 内六角圆头螺钉 M8 × 1.25 × 20（简化光杆）",
+      "valid": true,
+      "solidCount": 1
+    },
+    {
+      "family": "iso7380_2",
+      "name": "ISO 7380-2 带法兰内六角圆头螺钉 M8 × 1.25 × 20（简化光杆）",
+      "valid": true,
+      "solidCount": 1
+    },
+    {
+      "family": "iso1207",
+      "name": "ISO 1207 一字槽圆柱头螺钉 M8 × 1.25 × 20（简化光杆）",
+      "valid": true,
+      "solidCount": 1
+    },
+    {
+      "family": "iso1580",
+      "name": "ISO 1580 一字槽盘头螺钉 M8 × 1.25 × 20（简化光杆）",
+      "valid": true,
+      "solidCount": 1
+    },
+    {
+      "family": "iso4026",
+      "name": "ISO 4026 内六角平端紧定螺钉 M8 × 1.25 × 20（简化光杆）",
+      "valid": true,
+      "solidCount": 1
+    },
+    {
+      "family": "din557",
+      "name": "DIN 557 方螺母 M8 × 1.25（简化光孔）",
+      "valid": true,
+      "solidCount": 1
+    },
+    {
+      "family": "din1665_nut",
+      "name": "DIN 1665 六角法兰螺母 M8 × 1（简化光孔）",
+      "valid": true,
+      "solidCount": 1
+    },
+    {
+      "family": "bearing_deep",
+      "name": "开源尺寸表 深沟球轴承（包络） 618/8 · 8 × 16 × 4 mm",
+      "valid": true,
+      "solidCount": 1
+    },
+    {
+      "family": "bearing_capped",
+      "name": "开源尺寸表 双面防尘深沟球轴承（包络） 628/8-2Z · 8 × 16 × 5 mm",
+      "valid": true,
+      "solidCount": 1
+    },
+    {
+      "family": "bearing_angular",
+      "name": "开源尺寸表 角接触球轴承（包络） 7200 BECBP · 10 × 30 × 9 mm",
+      "valid": true,
+      "solidCount": 1
+    },
+    {
+      "family": "bearing_roller",
+      "name": "开源尺寸表 圆柱滚子轴承（包络） NJ 202 ECP · 15 × 35 × 11 mm",
+      "valid": true,
+      "solidCount": 1
+    },
+    {
+      "family": "bearing_tapered",
+      "name": "开源尺寸表 圆锥滚子轴承（包络） 30302 J2 · 15 × 42 × 14.25 mm",
+      "valid": true,
+      "solidCount": 1
+    }
+  ],
+  "mobile": true,
+  "pageErrors": []
+}

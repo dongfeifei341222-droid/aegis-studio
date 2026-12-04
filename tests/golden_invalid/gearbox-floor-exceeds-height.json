@@ -1,0 +1,23 @@
+{
+  "id": "gearbox-floor-exceeds-height",
+  "request": {
+    "template": "gearbox",
+    "model": {
+      "wallThicknessBox": 80
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "kind": "schema",
+    "httpStatus": 422,
+    "status": "error",
+    "diagnosticCode": "PARAM_OUT_OF_RANGE",
+    "requireFeatureId": true,
+    "operation": "shell",
+    "field": "model.wallThicknessBox"
+  }
+}

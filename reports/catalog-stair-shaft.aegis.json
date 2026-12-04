@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "2.0",
+  "documentId": "aa2125e4-8ba1-40bc-b6d7-76ebdb7a2b8b",
+  "name": "阶梯轴",
+  "units": "mm",
+  "coordinateSystem": "RH_Z_UP",
+  "tolerance": 0.01,
+  "parameters": {
+    "segment1Diameter": 40,
+    "segment1Length": 25,
+    "segment2Diameter": 24,
+    "segment2Length": 80,
+    "segment3Diameter": 18,
+    "segment3Length": 20
+  },
+  "parameterExpressions": {
+    "segment1Radius": {
+      "op": "divide",
+      "args": [
+        "$segment1Diameter",
+        2
+      ]
+    },
+    "segment1StartZ": {
+      "op": "multiply",
+      "args": [
+        0,
+        1
+      ]
+    },
+    "segment1EndZ": {
+      "op": "add",
+      "args": [
+        "$segment1StartZ",
+        "$segment1Length"
+      ]
+    },
+    "segment2Radius": {
+      "op": "divide",
+      "args": [
+        "$segment2Diameter",
+        2
+      ]
+    },
+    "segment2StartZ": {
+      "op": "multiply",
+      "args": [
+        "$segment1EndZ",
+        1
+      ]
+    },
+    "segment2EndZ": {
+      "op": "add",
+      "args": [
+        "$segment2StartZ",
+        "$segment2Length"
+      ]
+    },
+    "segment3Radius": {
+      "op": "divide",
+      "args": [
+        "$segment3Diameter",
+        2
+      ]
+    },
+    "segment3StartZ": {
+      "op": "multiply",
+      "args": [
+        "$segment2EndZ",
+        1
+      ]
+    },
+    "segment3EndZ": {
+      "op": "add",
+      "args": [
+        "$segment3StartZ",
+        "$segment3Length"
+      ]
+    }
+  },
+  "readOnlyParameters": [],
+  "features": [
+    {
+      "id": "turned_shaft",
+      "op": "revolve_profile",
+      "label": "描述各段生成的旋转轮廓",
+      "inputs": [],
+      "params": {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            "$segment1Radius",
+            "$segment1StartZ"
+          ],
+          [
+            "$segment1Radius",
+            "$segment1EndZ"
+          ],
+          [
+            "$segment2Radius",
+            "$segment2StartZ"
+          ],
+          [
+            "$segment2Radius",
+            "$segment2EndZ"
+          ],
+          [
+            "$segment3Radius",
+            "$segment3StartZ"
+          ],
+          [
+            "$segment3Radius",
+            "$segment3EndZ"
+          ],
+          [
+            0,
+            "$segment3EndZ"
+          ]
+        ]
+      },
+      "suppressed": false
+    }
+  ],
+  "outputId": "turned_shaft"
+}

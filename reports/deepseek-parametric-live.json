@@ -1,0 +1,198 @@
+{
+  "scope": "One live DeepSeek image+explicit-coordinate parametric plan; no manual feature edits, source-parameter variant only",
+  "provider": "deepseek",
+  "planRequests": 1,
+  "kernelRepairRequests": 0,
+  "startedUtc": "2026-10-12T04:41:50Z",
+  "planHttpStatus": 200,
+  "needsClarification": false,
+  "questions": [],
+  "warnings": [
+    "图片为单一视图，未标注绝对尺寸、公差和材质；所有尺寸来自文字描述",
+    "凸台和凸台通孔为文字新增特征，图片中不可见"
+  ],
+  "observations": [
+    "图片显示L形轮廓，左竖臂较宽、底横臂向右延伸",
+    "左竖臂上部有一个圆形通孔",
+    "图片中未见凸台或凸台通孔"
+  ],
+  "featureCount": 8,
+  "resolvedParameters": {
+    "totalWidth": 100.0,
+    "totalHeight": 100.0,
+    "verticalArmWidth": 40.0,
+    "horizontalArmHeight": 40.0,
+    "baseThickness": 8.0,
+    "bigHoleDiameter": 18.0,
+    "bossDiameter": 24.0,
+    "bossHeight": 12.0,
+    "bossHoleDiameter": 8.0,
+    "chamferDistance": 1.0,
+    "bigHoleEdgeMargin": 20.0,
+    "bossEdgeMargin": 20.0,
+    "bigHoleX": 20.0,
+    "bigHoleY": 80.0,
+    "bossX": 80.0,
+    "bossY": 20.0,
+    "bossTopZ": 20.0,
+    "bigHoleToolHeight": 10.0,
+    "bossHoleToolHeight": 22.0,
+    "bossHoleToolZ": -1.0,
+    "bigHoleToolZ": -1.0
+  },
+  "sourceParameters": {
+    "totalWidth": 100.0,
+    "totalHeight": 100.0,
+    "verticalArmWidth": 40.0,
+    "horizontalArmHeight": 40.0,
+    "baseThickness": 8.0,
+    "bigHoleDiameter": 18.0,
+    "bossDiameter": 24.0,
+    "bossHeight": 12.0,
+    "bossHoleDiameter": 8.0,
+    "chamferDistance": 1.0,
+    "bigHoleEdgeMargin": 20.0,
+    "bossEdgeMargin": 20.0
+  },
+  "documentPath": "reports/deepseek-parametric-l-part.aegis.json",
+  "originalJobId": "ce025c4af0a045f79e07c974daf44781",
+  "originalJobState": "succeeded",
+  "originalStats": {
+    "valid": true,
+    "solidCount": 1,
+    "volumeMm3": 53571.61041672824,
+    "bboxMm": {
+      "x": 100.0,
+      "y": 100.0,
+      "z": 20.0
+    },
+    "viewportBBoxMm": {
+      "x": 100.0,
+      "y": 20.0,
+      "z": 100.0
+    },
+    "units": "mm",
+    "outerEnvelopeVolumeMm3": 200000.0,
+    "areaMm2": 17218.23612712264,
+    "centerOfMassMm": {
+      "x": 42.86517811417964,
+      "y": 35.63099443494827,
+      "z": 4.9007543880755025
+    },
+    "cadBoundsMm": {
+      "min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max": [
+        100.0,
+        100.0,
+        20.0
+      ]
+    },
+    "buildMs": 160.576,
+    "vertices": 834,
+    "triangles": 808,
+    "tolerance": 0.01,
+    "designHash": "7909419e79dd918a7931ac53ddd768841812ec127471c6e5f290051370e2e37f",
+    "meshLinearToleranceMm": 0.1,
+    "meshAngularToleranceRad": 0.2,
+    "cacheHits": 0,
+    "cacheEntries": 8
+  },
+  "originalDiagnostics": [],
+  "originalFiles": {
+    "step": "/api/export/0bb7d6d79088?format=step",
+    "stl": "/api/export/0bb7d6d79088?format=stl"
+  },
+  "variantJobId": "95463b3f1f634e21a110d7234ceab4cf",
+  "variantChangedSourceParameters": {
+    "totalWidth": 120,
+    "baseThickness": 10
+  },
+  "variantJobState": "succeeded",
+  "variantStats": {
+    "valid": true,
+    "solidCount": 1,
+    "volumeMm3": 73758.14144193182,
+    "bboxMm": {
+      "x": 120.0,
+      "y": 100.0,
+      "z": 22.0
+    },
+    "viewportBBoxMm": {
+      "x": 120.0,
+      "y": 22.0,
+      "z": 100.0
+    },
+    "units": "mm",
+    "outerEnvelopeVolumeMm3": 264000.0,
+    "areaMm2": 20174.56950785779,
+    "centerOfMassMm": {
+      "x": 50.708879160461315,
+      "y": 34.19127312464795,
+      "z": 5.719654107836247
+    },
+    "cadBoundsMm": {
+      "min": [
+        -4.440892098500626e-16,
+        0.0,
+        0.0
+      ],
+      "max": [
+        120.0,
+        100.0,
+        22.0
+      ]
+    },
+    "buildMs": 154.95,
+    "vertices": 834,
+    "triangles": 808,
+    "tolerance": 0.01,
+    "designHash": "14149d5dbe1c8218a3b586989dadf0e48d2d50c8eb0244149be4d8146421002a",
+    "meshLinearToleranceMm": 0.1,
+    "meshAngularToleranceRad": 0.2,
+    "cacheHits": 0,
+    "cacheEntries": 8
+  },
+  "variantDiagnostics": [],
+  "variantFiles": {
+    "step": "/api/export/c5f62cfd4d25?format=step",
+    "stl": "/api/export/c5f62cfd4d25?format=stl"
+  },
+  "variantResolvedParameters": {
+    "totalWidth": 120.0,
+    "totalHeight": 100.0,
+    "verticalArmWidth": 40.0,
+    "horizontalArmHeight": 40.0,
+    "baseThickness": 10.0,
+    "bigHoleDiameter": 18.0,
+    "bossDiameter": 24.0,
+    "bossHeight": 12.0,
+    "bossHoleDiameter": 8.0,
+    "chamferDistance": 1.0,
+    "bigHoleEdgeMargin": 20.0,
+    "bossEdgeMargin": 20.0,
+    "bigHoleX": 20.0,
+    "bigHoleY": 80.0,
+    "bossX": 100.0,
+    "bossY": 20.0,
+    "bossTopZ": 22.0,
+    "bigHoleToolHeight": 12.0,
+    "bossHoleToolHeight": 24.0,
+    "bossHoleToolZ": -1.0,
+    "bigHoleToolZ": -1.0
+  },
+  "originalGeometryPassed": true,
+  "variantGeometryPassed": true,
+  "variantGeometryReport": "reports/deepseek-parametric-variant-geometry.json",
+  "manualFeatureEdits": false,
+  "parametricOuterShapeReferences": true,
+  "originalGeometryReport": "reports/deepseek-parametric-original-geometry.json",
+  "successLimitations": [
+    "One controlled reference image plus explicit coordinates; not arbitrary photograph validation",
+    "Only totalWidth and baseThickness source edits independently checked; all source parameter relationships are not certified",
+    "STEP import validation is same OCCT family"
+  ]
+}

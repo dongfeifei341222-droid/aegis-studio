@@ -1,0 +1,366 @@
+{
+  "plan": {
+    "provider": "local",
+    "intent": "screw",
+    "document": {
+      "schemaVersion": "2.0",
+      "documentId": "d2a954fe-43b8-4727-bbf6-80527c957980",
+      "name": "六角头螺丝（无真实螺纹）",
+      "units": "mm",
+      "coordinateSystem": "RH_Z_UP",
+      "tolerance": 0.01,
+      "parameters": {
+        "screwDiameter": 8.0,
+        "screwLength": 40.0,
+        "headDiameter": 15.2,
+        "headHeight": 5.2
+      },
+      "parameterExpressions": {
+        "head0X": {
+          "op": "multiply",
+          "args": [
+            "$headDiameter",
+            0.5
+          ]
+        },
+        "head1X": {
+          "op": "multiply",
+          "args": [
+            "$headDiameter",
+            0.25000000000000006
+          ]
+        },
+        "head1Y": {
+          "op": "multiply",
+          "args": [
+            "$headDiameter",
+            0.4330127018922193
+          ]
+        },
+        "head2X": {
+          "op": "multiply",
+          "args": [
+            "$headDiameter",
+            -0.2499999999999999
+          ]
+        },
+        "head2Y": {
+          "op": "multiply",
+          "args": [
+            "$headDiameter",
+            0.43301270189221935
+          ]
+        },
+        "head3X": {
+          "op": "multiply",
+          "args": [
+            "$headDiameter",
+            -0.5
+          ]
+        },
+        "head4X": {
+          "op": "multiply",
+          "args": [
+            "$headDiameter",
+            -0.2500000000000002
+          ]
+        },
+        "head4Y": {
+          "op": "multiply",
+          "args": [
+            "$headDiameter",
+            -0.43301270189221924
+          ]
+        },
+        "head5X": {
+          "op": "multiply",
+          "args": [
+            "$headDiameter",
+            0.25000000000000006
+          ]
+        },
+        "head5Y": {
+          "op": "multiply",
+          "args": [
+            "$headDiameter",
+            -0.4330127018922193
+          ]
+        }
+      },
+      "readOnlyParameters": [],
+      "features": [
+        {
+          "id": "screw_shaft",
+          "op": "cylinder",
+          "label": "螺杆（无真实螺纹）",
+          "inputs": [],
+          "params": {
+            "diameter": "$screwDiameter",
+            "height": "$screwLength"
+          },
+          "suppressed": false
+        },
+        {
+          "id": "screw_head",
+          "op": "polygon_extrude",
+          "label": "六角螺丝头",
+          "inputs": [],
+          "params": {
+            "points": [
+              [
+                "$head0X",
+                0
+              ],
+              [
+                "$head1X",
+                "$head1Y"
+              ],
+              [
+                "$head2X",
+                "$head2Y"
+              ],
+              [
+                "$head3X",
+                0
+              ],
+              [
+                "$head4X",
+                "$head4Y"
+              ],
+              [
+                "$head5X",
+                "$head5Y"
+              ]
+            ],
+            "height": "$headHeight",
+            "position": [
+              0,
+              0,
+              "$screwLength"
+            ]
+          },
+          "suppressed": false
+        },
+        {
+          "id": "screw_union",
+          "op": "union",
+          "label": "头杆融合为单一实体",
+          "inputs": [
+            "screw_shaft",
+            "screw_head"
+          ],
+          "params": {},
+          "suppressed": false
+        }
+      ],
+      "outputId": "screw_union"
+    },
+    "resolvedParameters": {
+      "screwDiameter": 8.0,
+      "screwLength": 40.0,
+      "headDiameter": 15.2,
+      "headHeight": 5.2,
+      "head0X": 7.6,
+      "head1X": 3.8000000000000007,
+      "head1Y": 6.581793068761733,
+      "head2X": -3.799999999999998,
+      "head2Y": 6.581793068761734,
+      "head3X": -7.6,
+      "head4X": -3.8000000000000034,
+      "head4Y": -6.5817930687617325,
+      "head5X": 3.8000000000000007,
+      "head5Y": -6.581793068761733
+    },
+    "parameters": [
+      {
+        "field": "screwDiameter",
+        "value": 8,
+        "unit": "mm",
+        "source": "engineering_assumption",
+        "confidence": 0.5,
+        "evidence": "明确标注的初始尺寸，需用户检查"
+      },
+      {
+        "field": "screwLength",
+        "value": 40,
+        "unit": "mm",
+        "source": "engineering_assumption",
+        "confidence": 0.5,
+        "evidence": "明确标注的初始尺寸，需用户检查"
+      },
+      {
+        "field": "headDiameter",
+        "value": 15.2,
+        "unit": "mm",
+        "source": "engineering_assumption",
+        "confidence": 0.5,
+        "evidence": "明确标注的初始尺寸，需用户检查"
+      },
+      {
+        "field": "headHeight",
+        "value": 5.2,
+        "unit": "mm",
+        "source": "engineering_assumption",
+        "confidence": 0.5,
+        "evidence": "明确标注的初始尺寸，需用户检查"
+      },
+      {
+        "field": "head0X",
+        "value": 7.6,
+        "unit": "mm",
+        "source": "derived",
+        "confidence": 1.0,
+        "evidence": "六角头顶点随头径重算"
+      },
+      {
+        "field": "head1X",
+        "value": 3.8000000000000007,
+        "unit": "mm",
+        "source": "derived",
+        "confidence": 1.0,
+        "evidence": "六角头顶点随头径重算"
+      },
+      {
+        "field": "head1Y",
+        "value": 6.581793068761733,
+        "unit": "mm",
+        "source": "derived",
+        "confidence": 1.0,
+        "evidence": "六角头顶点随头径重算"
+      },
+      {
+        "field": "head2X",
+        "value": -3.799999999999998,
+        "unit": "mm",
+        "source": "derived",
+        "confidence": 1.0,
+        "evidence": "六角头顶点随头径重算"
+      },
+      {
+        "field": "head2Y",
+        "value": 6.581793068761734,
+        "unit": "mm",
+        "source": "derived",
+        "confidence": 1.0,
+        "evidence": "六角头顶点随头径重算"
+      },
+      {
+        "field": "head3X",
+        "value": -7.6,
+        "unit": "mm",
+        "source": "derived",
+        "confidence": 1.0,
+        "evidence": "六角头顶点随头径重算"
+      },
+      {
+        "field": "head4X",
+        "value": -3.8000000000000034,
+        "unit": "mm",
+        "source": "derived",
+        "confidence": 1.0,
+        "evidence": "六角头顶点随头径重算"
+      },
+      {
+        "field": "head4Y",
+        "value": -6.5817930687617325,
+        "unit": "mm",
+        "source": "derived",
+        "confidence": 1.0,
+        "evidence": "六角头顶点随头径重算"
+      },
+      {
+        "field": "head5X",
+        "value": 3.8000000000000007,
+        "unit": "mm",
+        "source": "derived",
+        "confidence": 1.0,
+        "evidence": "六角头顶点随头径重算"
+      },
+      {
+        "field": "head5Y",
+        "value": -6.581793068761733,
+        "unit": "mm",
+        "source": "derived",
+        "confidence": 1.0,
+        "evidence": "六角头顶点随头径重算"
+      }
+    ],
+    "missingDimensions": [],
+    "questions": [],
+    "needsClarification": false,
+    "imageEvidence": null,
+    "assumptions": [
+      "未指定螺杆公称直径，暂用 8 mm；可在参数面板修改。",
+      "未指定头下螺杆长度，暂用 40 mm；可在参数面板修改。",
+      "未指定六角头外接圆直径，暂用 15.2 mm；可在参数面板修改。",
+      "未指定螺丝头高度，暂用 5.2 mm；可在参数面板修改。",
+      "未指定头型时采用外六角头；长度从头下计算，头部比例为初始建模值，未按紧固件标准认证。"
+    ],
+    "warnings": [
+      "当前为无真实螺纹的简化模型，仅包含螺杆和六角头；不能作为已完成螺纹的制造文件。"
+    ],
+    "readOnlyParameters": [],
+    "summary": "已生成包含 3 个实际几何特征的建模计划。",
+    "planningRoute": "local-fast-path",
+    "requestMetrics": {
+      "elapsedMs": 1.228,
+      "callCount": 0,
+      "calls": [],
+      "usageReported": false
+    }
+  },
+  "status": "ok",
+  "stats": {
+    "valid": true,
+    "solidCount": 1,
+    "volumeMm3": 2790.9566845298596,
+    "bboxMm": {
+      "x": 15.2,
+      "y": 13.163586137523467,
+      "z": 45.2
+    },
+    "viewportBBoxMm": {
+      "x": 15.2,
+      "y": 45.2,
+      "z": 13.163586137523467
+    },
+    "units": "mm",
+    "outerEnvelopeVolumeMm3": 9043.910219924122,
+    "areaMm2": 1542.5594130842687,
+    "centerOfMassMm": {
+      "x": 2.5458751821502814e-17,
+      "y": -2.224097968877606e-16,
+      "z": 26.31884580173009
+    },
+    "cadBoundsMm": {
+      "min": [
+        -7.6,
+        -6.581793068761733,
+        0.0
+      ],
+      "max": [
+        7.6,
+        6.581793068761734,
+        45.2
+      ]
+    },
+    "buildMs": 186.907,
+    "vertices": 290,
+    "triangles": 272,
+    "tolerance": 0.01,
+    "designHash": "2e3789cd3a99d5c0d4c8c379050a417dfb981464259d3bbb6f30fda09e2966c9",
+    "meshLinearToleranceMm": 0.1,
+    "meshAngularToleranceRad": 0.2,
+    "cacheHits": 0,
+    "cacheEntries": 3,
+    "timings": {
+      "featureGraphMs": 58.075,
+      "validationMs": 5.317,
+      "meshMs": 38.596,
+      "exportMs": 84.569
+    }
+  },
+  "files": {
+    "step": "/api/export/27fc0d4d5b02?format=step"
+  }
+}

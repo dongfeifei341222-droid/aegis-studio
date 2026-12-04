@@ -1,0 +1,354 @@
+{
+  "id": "flange-sixteen-holes-small-bore",
+  "suite": "extended-geometry",
+  "request": {
+    "template": "flange",
+    "model": {
+      "shaftLength": 180.0,
+      "shaftDiameter": 30.0,
+      "flangeDiameter": 60.0,
+      "flangeThickness": 12.0,
+      "holeDiameter": 3.0,
+      "holeCount": 16,
+      "pitchDiameter": 45.0,
+      "keyWidth": 8.0,
+      "keyDepth": 4.0,
+      "keyLength": 50.0
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "solidCount": 1,
+    "bboxMm": {
+      "x": 60.0,
+      "y": 60.0,
+      "z": 180.0
+    },
+    "meshBBoxToleranceMm": 0.1,
+    "stepBBoxToleranceMm": 0.05,
+    "stepVolumeRelativeTolerance": 0.001,
+    "probes": [
+      {
+        "label": "shaft center",
+        "pointMm": [
+          0,
+          0,
+          90.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "near-end shaft core",
+        "pointMm": [
+          0,
+          0,
+          6.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "keyway midsection",
+        "pointMm": [
+          0,
+          13.0,
+          90.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 1 at z 6.0",
+        "pointMm": [
+          22.5,
+          0.0,
+          6.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 2 at z 6.0",
+        "pointMm": [
+          20.78728948150395,
+          8.61037722821452,
+          6.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 3 at z 6.0",
+        "pointMm": [
+          15.90990257669732,
+          15.90990257669732,
+          6.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 4 at z 6.0",
+        "pointMm": [
+          8.61037722821452,
+          20.78728948150395,
+          6.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 5 at z 6.0",
+        "pointMm": [
+          1.3777276490407724e-15,
+          22.5,
+          6.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 6 at z 6.0",
+        "pointMm": [
+          -8.610377228214519,
+          20.78728948150395,
+          6.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 7 at z 6.0",
+        "pointMm": [
+          -15.909902576697318,
+          15.90990257669732,
+          6.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 8 at z 6.0",
+        "pointMm": [
+          -20.78728948150395,
+          8.610377228214523,
+          6.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 9 at z 6.0",
+        "pointMm": [
+          -22.5,
+          2.7554552980815448e-15,
+          6.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 10 at z 6.0",
+        "pointMm": [
+          -20.787289481503954,
+          -8.610377228214517,
+          6.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 11 at z 6.0",
+        "pointMm": [
+          -15.909902576697323,
+          -15.909902576697318,
+          6.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 12 at z 6.0",
+        "pointMm": [
+          -8.610377228214533,
+          -20.787289481503947,
+          6.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 13 at z 6.0",
+        "pointMm": [
+          -4.133182947122317e-15,
+          -22.5,
+          6.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 14 at z 6.0",
+        "pointMm": [
+          8.610377228214524,
+          -20.78728948150395,
+          6.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 15 at z 6.0",
+        "pointMm": [
+          15.909902576697315,
+          -15.909902576697323,
+          6.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 16 at z 6.0",
+        "pointMm": [
+          20.787289481503947,
+          -8.610377228214533,
+          6.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 1 at z 174.0",
+        "pointMm": [
+          22.5,
+          0.0,
+          174.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 2 at z 174.0",
+        "pointMm": [
+          20.78728948150395,
+          8.61037722821452,
+          174.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 3 at z 174.0",
+        "pointMm": [
+          15.90990257669732,
+          15.90990257669732,
+          174.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 4 at z 174.0",
+        "pointMm": [
+          8.61037722821452,
+          20.78728948150395,
+          174.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 5 at z 174.0",
+        "pointMm": [
+          1.3777276490407724e-15,
+          22.5,
+          174.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 6 at z 174.0",
+        "pointMm": [
+          -8.610377228214519,
+          20.78728948150395,
+          174.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 7 at z 174.0",
+        "pointMm": [
+          -15.909902576697318,
+          15.90990257669732,
+          174.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 8 at z 174.0",
+        "pointMm": [
+          -20.78728948150395,
+          8.610377228214523,
+          174.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 9 at z 174.0",
+        "pointMm": [
+          -22.5,
+          2.7554552980815448e-15,
+          174.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 10 at z 174.0",
+        "pointMm": [
+          -20.787289481503954,
+          -8.610377228214517,
+          174.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 11 at z 174.0",
+        "pointMm": [
+          -15.909902576697323,
+          -15.909902576697318,
+          174.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 12 at z 174.0",
+        "pointMm": [
+          -8.610377228214533,
+          -20.787289481503947,
+          174.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 13 at z 174.0",
+        "pointMm": [
+          -4.133182947122317e-15,
+          -22.5,
+          174.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 14 at z 174.0",
+        "pointMm": [
+          8.610377228214524,
+          -20.78728948150395,
+          174.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 15 at z 174.0",
+        "pointMm": [
+          15.909902576697315,
+          -15.909902576697323,
+          174.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 16 at z 174.0",
+        "pointMm": [
+          20.787289481503947,
+          -8.610377228214533,
+          174.0
+        ],
+        "inside": false
+      }
+    ],
+    "meshVolumeRelativeTolerance": 0.005
+  },
+  "purpose": "Maximum supported sixteen-bore array, no touching holes."
+}

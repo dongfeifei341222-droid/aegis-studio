@@ -1,0 +1,24 @@
+{
+  "id": "flange-no-shaft-between-ends",
+  "request": {
+    "template": "flange",
+    "model": {
+      "shaftLength": 24,
+      "flangeThickness": 12
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "kind": "schema",
+    "httpStatus": 422,
+    "status": "error",
+    "diagnosticCode": "PARAM_OUT_OF_RANGE",
+    "requireFeatureId": true,
+    "operation": "flange",
+    "field": "model.flangeThickness"
+  }
+}

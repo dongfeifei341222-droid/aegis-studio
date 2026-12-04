@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0",
+  "documentId": "01c39f04-d708-547d-9e72-c260504ea98d",
+  "units": "mm",
+  "coordinateSystem": "RH_Z_UP",
+  "tolerance": 0.01,
+  "template": "flange",
+  "model": {
+    "shaftLength": 180.0,
+    "shaftDiameter": 30.0,
+    "flangeDiameter": 60.0,
+    "flangeThickness": 12.0,
+    "holeDiameter": 8.0,
+    "holeCount": 6,
+    "pitchDiameter": 45.0,
+    "keyWidth": 8.0,
+    "keyDepth": 4.0,
+    "keyLength": 50.0
+  },
+  "features": [
+    {
+      "id": "e6cc78eb-ad52-5b19-ba45-c1e21a2a44d2",
+      "op": "revolve",
+      "label": "生成轴体",
+      "parentIds": [],
+      "parameters": {
+        "diameter": 30.0,
+        "length": 180.0
+      },
+      "references": [],
+      "state": "active"
+    },
+    {
+      "id": "3096958e-59d5-549b-9b9e-83cb11de29d6",
+      "op": "flange",
+      "label": "融合两端法兰",
+      "parentIds": [
+        "e6cc78eb-ad52-5b19-ba45-c1e21a2a44d2"
+      ],
+      "parameters": {
+        "diameter": 60.0,
+        "thickness": 12.0
+      },
+      "references": [],
+      "state": "active"
+    },
+    {
+      "id": "5c6fcd75-3247-588a-a81f-602ff1b09059",
+      "op": "hole_wizard",
+      "label": "两端法兰圆周通孔",
+      "parentIds": [
+        "3096958e-59d5-549b-9b9e-83cb11de29d6"
+      ],
+      "parameters": {
+        "diameter": 8.0,
+        "count": 6,
+        "pitchDiameter": 45.0,
+        "pattern": "circular"
+      },
+      "references": [],
+      "state": "active"
+    },
+    {
+      "id": "f2c5bba1-447c-5a01-a0b7-20966edaa8f1",
+      "op": "keyway",
+      "label": "切除键槽",
+      "parentIds": [
+        "5c6fcd75-3247-588a-a81f-602ff1b09059"
+      ],
+      "parameters": {
+        "width": 8.0,
+        "depth": 4.0,
+        "length": 50.0
+      },
+      "references": [],
+      "state": "active"
+    }
+  ]
+}

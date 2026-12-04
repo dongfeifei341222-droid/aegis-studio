@@ -1,0 +1,98 @@
+{
+  "id": "gearbox-near-solid-wall",
+  "suite": "extended-geometry",
+  "request": {
+    "template": "gearbox",
+    "model": {
+      "width": 100.0,
+      "depth": 80.0,
+      "height": 60.0,
+      "wallThicknessBox": 30.0,
+      "radius": 2.0,
+      "holeDiameter": 6.0
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "solidCount": 1,
+    "bboxMm": {
+      "x": 100.0,
+      "y": 80.0,
+      "z": 60.0
+    },
+    "meshBBoxToleranceMm": 0.1,
+    "stepBBoxToleranceMm": 0.05,
+    "stepVolumeRelativeTolerance": 0.001,
+    "probes": [
+      {
+        "label": "closed cavity floor",
+        "pointMm": [
+          0,
+          0,
+          15.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "top cavity center",
+        "pointMm": [
+          0,
+          0,
+          59.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "side wall",
+        "pointMm": [
+          35.0,
+          0,
+          30.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "mount bore 1-1",
+        "pointMm": [
+          -41.0,
+          -31.0,
+          22.5
+        ],
+        "inside": false
+      },
+      {
+        "label": "mount bore 1-2",
+        "pointMm": [
+          -41.0,
+          31.0,
+          22.5
+        ],
+        "inside": false
+      },
+      {
+        "label": "mount bore 2-1",
+        "pointMm": [
+          41.0,
+          -31.0,
+          22.5
+        ],
+        "inside": false
+      },
+      {
+        "label": "mount bore 2-2",
+        "pointMm": [
+          41.0,
+          31.0,
+          22.5
+        ],
+        "inside": false
+      }
+    ],
+    "meshVolumeRelativeTolerance": 0.005
+  },
+  "purpose": "Small cavity at thick-wall boundary remains open with intact floor."
+}

@@ -1,0 +1,15 @@
+{
+  "prompt": "帮我生成个螺丝",
+  "planMs": 63,
+  "planningRoute": "local-fast-path",
+  "parameters": {
+    "screwDiameter": 8,
+    "screwLength": 40,
+    "headDiameter": 15.2,
+    "headHeight": 5.2
+  },
+  "featureCount": 3,
+  "stepBytes": 27094,
+  "pageErrors": [],
+  "status": "passed"
+}

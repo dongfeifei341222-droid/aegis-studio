@@ -1,0 +1,35 @@
+{
+  "frozen": true,
+  "status": "error",
+  "remoteModelCalls": 0,
+  "health": {
+    "ok": true,
+    "service": "aegis-cad",
+    "version": "0.3.0",
+    "engine": "cadquery-occt",
+    "cadquery": true,
+    "versions": {
+      "cadquery": "2.8.0",
+      "occt": "7.9.3.1",
+      "python": "3.12.2"
+    },
+    "capabilities": {
+      "templates": [
+        "bracket",
+        "flange",
+        "gearbox",
+        "box"
+      ],
+      "documentSchema": "1.0",
+      "documentSchemas": [
+        "1.0",
+        "2.0"
+      ],
+      "geometrySource": "B-Rep",
+      "generalFeatureExecution": true,
+      "imageDescriptionPlanning": true
+    }
+  },
+  "error": "Remote end closed connection without response",
+  "elapsedSeconds": 0.76
+}

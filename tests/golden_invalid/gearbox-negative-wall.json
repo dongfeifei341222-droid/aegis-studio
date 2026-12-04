@@ -1,0 +1,23 @@
+{
+  "id": "gearbox-negative-wall",
+  "request": {
+    "template": "gearbox",
+    "model": {
+      "wallThicknessBox": -2
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "kind": "schema",
+    "httpStatus": 422,
+    "status": "error",
+    "diagnosticCode": "PARAM_OUT_OF_RANGE",
+    "requireFeatureId": true,
+    "operation": "shell",
+    "field": "model.wallThicknessBox"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "2.0",
+  "documentId": "00000000-0000-4000-8000-000000000001",
+  "name": "三段同轴阶梯轴",
+  "units": "mm",
+  "coordinateSystem": "RH_Z_UP",
+  "tolerance": 0.01,
+  "parameters": {
+    "bottomDiameter": 40.0,
+    "bottomLength": 25.0,
+    "middleDiameter": 24.0,
+    "middleLength": 80.0,
+    "topDiameter": 18.0,
+    "topLength": 20.0
+  },
+  "parameterExpressions": {
+    "middleZ": {
+      "op": "add",
+      "args": [
+        "$bottomLength",
+        0
+      ]
+    },
+    "topZ": {
+      "op": "add",
+      "args": [
+        "$bottomLength",
+        "$middleLength"
+      ]
+    },
+    "totalLength": {
+      "op": "add",
+      "args": [
+        "$bottomLength",
+        "$middleLength",
+        "$topLength"
+      ]
+    }
+  },
+  "readOnlyParameters": [],
+  "features": [
+    {
+      "id": "bottomSegment",
+      "op": "cylinder",
+      "label": "下段",
+      "inputs": [],
+      "params": {
+        "diameter": "$bottomDiameter",
+        "height": "$bottomLength",
+        "axis": "Z",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "middleSegment",
+      "op": "cylinder",
+      "label": "中段",
+      "inputs": [],
+      "params": {
+        "diameter": "$middleDiameter",
+        "height": "$middleLength",
+        "axis": "Z",
+        "position": [
+          0,
+          0,
+          "$middleZ"
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "topSegment",
+      "op": "cylinder",
+      "label": "上段",
+      "inputs": [],
+      "params": {
+        "diameter": "$topDiameter",
+        "height": "$topLength",
+        "axis": "Z",
+        "position": [
+          0,
+          0,
+          "$topZ"
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "shaft",
+      "op": "union",
+      "label": "阶梯轴合并",
+      "inputs": [
+        "bottomSegment",
+        "middleSegment",
+        "topSegment"
+      ],
+      "params": {},
+      "suppressed": false
+    }
+  ],
+  "outputId": "shaft"
+}

@@ -1,0 +1,2581 @@
+{
+  "artifact": "C:\\Users\\win\\Documents\\ChatGPT\\工业设计软件\\reports\\deepseek-parametric-l-part.step",
+  "checkedAtUtc": "2026-10-12T07:28:39.505762+00:00",
+  "scope": "Measured STEP geometry against the fixed image-plus-description L-part request",
+  "limitation": "STEP read-back uses the same OCCT kernel family; independent CAD interoperability remains unverified.",
+  "units": "mm",
+  "request": {
+    "width": 120.0,
+    "height": 100,
+    "verticalArmWidth": 40,
+    "horizontalArmHeight": 40,
+    "plateThickness": 10.0,
+    "plateHole": {
+      "diameter": 18,
+      "centerFromLowerLeft": [
+        20,
+        80
+      ]
+    },
+    "boss": {
+      "diameter": 24,
+      "heightAbovePlate": 12,
+      "centerFromLowerLeft": [
+        100.0,
+        20
+      ]
+    },
+    "bossHole": {
+      "diameter": 8,
+      "throughHeight": 22.0
+    },
+    "outerVerticalEdgeChamfer": 1,
+    "alignment": "L arms point upward and rightward in XY; translation is allowed, rotation is not"
+  },
+  "tolerances": {
+    "dimensionsMm": 0.03,
+    "pointClassifierMm": 1e-06
+  },
+  "checks": [
+    {
+      "id": "valid-single-solid",
+      "passed": true,
+      "valid": true,
+      "solidCount": 1
+    },
+    {
+      "id": "overall-envelope",
+      "passed": false,
+      "expected": [
+        120.0,
+        100,
+        22.0
+      ],
+      "actual": [
+        100.0,
+        100.0,
+        20.0
+      ]
+    },
+    {
+      "id": "plate-cross-section-grid",
+      "passed": false,
+      "sampleCount": 120,
+      "failures": [
+        {
+          "pointFromBoundingBoxMinimum": [
+            105,
+            5,
+            5.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            105,
+            15,
+            5.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            105,
+            25,
+            5.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            105,
+            35,
+            5.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            115,
+            5,
+            5.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            115,
+            15,
+            5.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            115,
+            25,
+            5.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            115,
+            35,
+            5.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        }
+      ]
+    },
+    {
+      "id": "forty-millimetre-arm-boundaries",
+      "passed": false,
+      "sampleCount": 24,
+      "failures": [
+        {
+          "pointFromBoundingBoxMinimum": [
+            100,
+            39.8,
+            5.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            110,
+            39.8,
+            5.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        }
+      ]
+    },
+    {
+      "id": "plate-thickness-and-boss-height",
+      "passed": false,
+      "sampleCount": 7,
+      "failures": [
+        {
+          "pointFromBoundingBoxMinimum": [
+            20,
+            40,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            107.0,
+            20,
+            10.2
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            107.0,
+            20,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        }
+      ]
+    },
+    {
+      "id": "eighteen-millimetre-hole-through-plate",
+      "passed": false,
+      "sampleCount": 144,
+      "failures": [
+        {
+          "pointFromBoundingBoxMinimum": [
+            29.2,
+            80.0,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            28.499691699103835,
+            83.52068757775882,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            26.50538238691624,
+            86.50538238691624,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            23.520687577758828,
+            88.49969169910383,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            20.0,
+            89.2,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            16.479312422241176,
+            88.49969169910383,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            13.494617613083765,
+            86.50538238691624,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            11.500308300896164,
+            83.52068757775882,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            10.8,
+            80.0,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            11.500308300896162,
+            76.47931242224118,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            13.494617613083761,
+            73.49461761308376,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            16.47931242224117,
+            71.50030830089617,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            20.0,
+            70.8,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            23.520687577758828,
+            71.50030830089617,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            26.505382386916235,
+            73.49461761308376,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            28.499691699103835,
+            76.47931242224116,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        }
+      ]
+    },
+    {
+      "id": "eight-millimetre-hole-through-boss-and-plate",
+      "passed": false,
+      "sampleCount": 288,
+      "failures": [
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            0.2
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            0.2
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            0.2
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            0.2
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            0.2
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            0.2
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            0.2
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            0.2
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            0.2
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            0.2
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            0.2
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            0.2
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            0.2
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            0.2
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            0.2
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            0.2
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            23.8,
+            0.2
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            98.54580295701265,
+            23.51074222354289,
+            0.2
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            97.31299423149112,
+            22.687005768508882,
+            0.2
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            96.48925777645711,
+            21.454197042987342,
+            0.2
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            96.2,
+            20.0,
+            0.2
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            96.48925777645711,
+            18.545802957012658,
+            0.2
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            97.31299423149112,
+            17.31299423149112,
+            0.2
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            98.54580295701265,
+            16.489257776457112,
+            0.2
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            16.2,
+            0.2
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            104.2,
+            20.0,
+            0.2
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            103.88029403654741,
+            21.607270415933378,
+            0.2
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            102.9698484809835,
+            22.9698484809835,
+            0.2
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            101.60727041593337,
+            23.880294036547404,
+            0.2
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            101.60727041593339,
+            16.119705963452596,
+            0.2
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            102.9698484809835,
+            17.0301515190165,
+            0.2
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            103.8802940365474,
+            18.392729584066622,
+            0.2
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            5.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            5.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            5.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            5.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            5.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            5.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            5.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            5.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            5.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            5.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            5.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            5.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            5.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            5.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            5.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            20.0,
+            5.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            23.8,
+            5.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            98.54580295701265,
+            23.51074222354289,
+            5.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            97.31299423149112,
+            22.687005768508882,
+            5.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            96.48925777645711,
+            21.454197042987342,
+            5.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            96.2,
+            20.0,
+            5.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            96.48925777645711,
+            18.545802957012658,
+            5.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            97.31299423149112,
+            17.31299423149112,
+            5.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            98.54580295701265,
+            16.489257776457112,
+            5.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            16.2,
+            5.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            104.2,
+            20.0,
+            5.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            103.88029403654741,
+            21.607270415933378,
+            5.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            102.9698484809835,
+            22.9698484809835,
+            5.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            101.60727041593337,
+            23.880294036547404,
+            5.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            101.60727041593339,
+            16.119705963452596,
+            5.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            102.9698484809835,
+            17.0301515190165,
+            5.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            103.8802940365474,
+            18.392729584066622,
+            5.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            104.2,
+            20.0,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            103.88029403654741,
+            21.607270415933378,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            102.9698484809835,
+            22.9698484809835,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            101.60727041593337,
+            23.880294036547404,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            24.2,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            98.39272958406663,
+            23.880294036547404,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            97.0301515190165,
+            22.9698484809835,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            96.11970596345259,
+            21.607270415933378,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            95.8,
+            20.0,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            96.11970596345259,
+            18.392729584066622,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            97.0301515190165,
+            17.0301515190165,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            98.39272958406661,
+            16.119705963452596,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            15.8,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            101.60727041593339,
+            16.119705963452596,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            102.9698484809835,
+            17.0301515190165,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            103.8802940365474,
+            18.392729584066622,
+            9.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            104.2,
+            20.0,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            103.88029403654741,
+            21.607270415933378,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            102.9698484809835,
+            22.9698484809835,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            101.60727041593337,
+            23.880294036547404,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            24.2,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            98.39272958406663,
+            23.880294036547404,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            97.0301515190165,
+            22.9698484809835,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            96.11970596345259,
+            21.607270415933378,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            95.8,
+            20.0,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            96.11970596345259,
+            18.392729584066622,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            97.0301515190165,
+            17.0301515190165,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            98.39272958406661,
+            16.119705963452596,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            15.8,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            101.60727041593339,
+            16.119705963452596,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            102.9698484809835,
+            17.0301515190165,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            103.8802940365474,
+            18.392729584066622,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            104.2,
+            20.0,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            103.88029403654741,
+            21.607270415933378,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            102.9698484809835,
+            22.9698484809835,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            101.60727041593337,
+            23.880294036547404,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            24.2,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            98.39272958406663,
+            23.880294036547404,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            97.0301515190165,
+            22.9698484809835,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            96.11970596345259,
+            21.607270415933378,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            95.8,
+            20.0,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            96.11970596345259,
+            18.392729584066622,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            97.0301515190165,
+            17.0301515190165,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            98.39272958406661,
+            16.119705963452596,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            15.8,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            101.60727041593339,
+            16.119705963452596,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            102.9698484809835,
+            17.0301515190165,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            103.8802940365474,
+            18.392729584066622,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            104.2,
+            20.0,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            103.88029403654741,
+            21.607270415933378,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            102.9698484809835,
+            22.9698484809835,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            101.60727041593337,
+            23.880294036547404,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            24.2,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            98.39272958406663,
+            23.880294036547404,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            97.0301515190165,
+            22.9698484809835,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            96.11970596345259,
+            21.607270415933378,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            95.8,
+            20.0,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            96.11970596345259,
+            18.392729584066622,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            97.0301515190165,
+            17.0301515190165,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            98.39272958406661,
+            16.119705963452596,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            15.8,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            101.60727041593339,
+            16.119705963452596,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            102.9698484809835,
+            17.0301515190165,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            103.8802940365474,
+            18.392729584066622,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        }
+      ]
+    },
+    {
+      "id": "twenty-four-millimetre-boss-cross-sections",
+      "passed": false,
+      "sampleCount": 144,
+      "failures": [
+        {
+          "pointFromBoundingBoxMinimum": [
+            107.0,
+            20.0,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            106.46715672757901,
+            22.67878402655563,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            104.94974746830583,
+            24.949747468305834,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            102.67878402655563,
+            26.467156727579006,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            27.0,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            97.32121597344437,
+            26.467156727579006,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            95.05025253169417,
+            24.949747468305834,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            93.53284327242099,
+            22.67878402655563,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            93.0,
+            20.0,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            93.53284327242099,
+            17.32121597344437,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            95.05025253169417,
+            15.050252531694168,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            97.32121597344437,
+            13.532843272420994,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            13.0,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            102.67878402655563,
+            13.532843272420994,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            104.94974746830583,
+            15.050252531694166,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            106.46715672757901,
+            17.321215973444367,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            111.8,
+            20.0,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            110.90177848363318,
+            24.51566450190806,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            108.34386001800127,
+            28.343860018001262,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            104.51566450190806,
+            30.901778483633183,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            31.8,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            95.48433549809194,
+            30.901778483633183,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            91.65613998199873,
+            28.343860018001262,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            91.65613998199873,
+            11.65613998199874,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            95.48433549809194,
+            9.098221516366818,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            8.2,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            104.51566450190806,
+            9.098221516366817,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            108.34386001800127,
+            11.656139981998736,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            110.90177848363318,
+            15.484335498091934,
+            11.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            88.7286697033623,
+            24.668737874854095,
+            11.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            87.8,
+            20.0,
+            11.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            88.7286697033623,
+            15.331262125145907,
+            11.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            107.0,
+            20.0,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            106.46715672757901,
+            22.67878402655563,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            104.94974746830583,
+            24.949747468305834,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            102.67878402655563,
+            26.467156727579006,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            27.0,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            97.32121597344437,
+            26.467156727579006,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            95.05025253169417,
+            24.949747468305834,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            93.53284327242099,
+            22.67878402655563,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            93.0,
+            20.0,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            93.53284327242099,
+            17.32121597344437,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            95.05025253169417,
+            15.050252531694168,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            97.32121597344437,
+            13.532843272420994,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            13.0,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            102.67878402655563,
+            13.532843272420994,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            104.94974746830583,
+            15.050252531694166,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            106.46715672757901,
+            17.321215973444367,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            111.8,
+            20.0,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            110.90177848363318,
+            24.51566450190806,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            108.34386001800127,
+            28.343860018001262,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            104.51566450190806,
+            30.901778483633183,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            31.8,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            95.48433549809194,
+            30.901778483633183,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            91.65613998199873,
+            28.343860018001262,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            91.65613998199873,
+            11.65613998199874,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            95.48433549809194,
+            9.098221516366818,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            8.2,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            104.51566450190806,
+            9.098221516366817,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            108.34386001800127,
+            11.656139981998736,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            110.90177848363318,
+            15.484335498091934,
+            16.0
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            88.7286697033623,
+            24.668737874854095,
+            16.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            87.8,
+            20.0,
+            16.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            88.7286697033623,
+            15.331262125145907,
+            16.0
+          ],
+          "expectedMaterial": false,
+          "actualMaterial": true
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            107.0,
+            20.0,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            106.46715672757901,
+            22.67878402655563,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            104.94974746830583,
+            24.949747468305834,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            102.67878402655563,
+            26.467156727579006,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            27.0,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            97.32121597344437,
+            26.467156727579006,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            95.05025253169417,
+            24.949747468305834,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            93.53284327242099,
+            22.67878402655563,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            93.0,
+            20.0,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            93.53284327242099,
+            17.32121597344437,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            95.05025253169417,
+            15.050252531694168,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            97.32121597344437,
+            13.532843272420994,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            13.0,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            102.67878402655563,
+            13.532843272420994,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            104.94974746830583,
+            15.050252531694166,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            106.46715672757901,
+            17.321215973444367,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            111.8,
+            20.0,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            110.90177848363318,
+            24.51566450190806,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            108.34386001800127,
+            28.343860018001262,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            104.51566450190806,
+            30.901778483633183,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            31.8,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            95.48433549809194,
+            30.901778483633183,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            91.65613998199873,
+            28.343860018001262,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            89.09822151636682,
+            24.515664501908063,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            88.2,
+            20.0,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            89.09822151636682,
+            15.48433549809194,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            91.65613998199873,
+            11.65613998199874,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            95.48433549809194,
+            9.098221516366818,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            100.0,
+            8.2,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            104.51566450190806,
+            9.098221516366817,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            108.34386001800127,
+            11.656139981998736,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        },
+        {
+          "pointFromBoundingBoxMinimum": [
+            110.90177848363318,
+            15.484335498091934,
+            21.8
+          ],
+          "expectedMaterial": true,
+          "actualMaterial": false
+        }
+      ]
+    },
+    {
+      "id": "plate-hole-cylinder",
+      "passed": false,
+      "radius": 9,
+      "centerFromBoundingBoxMinimum": [
+        20,
+        80
+      ],
+      "expectedZRange": [
+        0,
+        10.0
+      ],
+      "actualZRange": [
+        0.0,
+        8.0
+      ],
+      "expectedWallAreaMm2": 565.4866776461628,
+      "actualWallAreaMm2": 452.38934211696017,
+      "matchingFaces": 1
+    },
+    {
+      "id": "boss-outer-cylinder",
+      "passed": false,
+      "radius": 12,
+      "centerFromBoundingBoxMinimum": [
+        100.0,
+        20
+      ],
+      "expectedZRange": [
+        10.0,
+        22.0
+      ],
+      "actualZRange": null,
+      "expectedWallAreaMm2": 904.7786842338604,
+      "actualWallAreaMm2": 0,
+      "matchingFaces": 0
+    },
+    {
+      "id": "boss-hole-cylinder",
+      "passed": false,
+      "radius": 4,
+      "centerFromBoundingBoxMinimum": [
+        100.0,
+        20
+      ],
+      "expectedZRange": [
+        0,
+        22.0
+      ],
+      "actualZRange": null,
+      "expectedWallAreaMm2": 552.9203070318035,
+      "actualWallAreaMm2": 0,
+      "matchingFaces": 0
+    },
+    {
+      "id": "six-one-millimetre-vertical-corner-chamfers",
+      "passed": false,
+      "corners": [
+        {
+          "minimumFromBoundingBoxMinimum": [
+            0,
+            0,
+            0
+          ],
+          "faceCount": 0
+        },
+        {
+          "minimumFromBoundingBoxMinimum": [
+            119.0,
+            0,
+            0
+          ],
+          "faceCount": 0
+        },
+        {
+          "minimumFromBoundingBoxMinimum": [
+            119.0,
+            39,
+            0
+          ],
+          "faceCount": 0
+        },
+        {
+          "minimumFromBoundingBoxMinimum": [
+            40,
+            40,
+            0
+          ],
+          "faceCount": 0
+        },
+        {
+          "minimumFromBoundingBoxMinimum": [
+            39,
+            99,
+            0
+          ],
+          "faceCount": 0
+        },
+        {
+          "minimumFromBoundingBoxMinimum": [
+            0,
+            99,
+            0
+          ],
+          "faceCount": 0
+        }
+      ]
+    },
+    {
+      "id": "analytical-volume-with-six-corner-chamfers",
+      "passed": false,
+      "formula": "(40*100+40*(width-40))*thickness - pi*9^2*thickness + pi*12^2*12 - pi*4^2*(thickness+12) - 2*thickness",
+      "unchamferedVolumeMm3": 73778.14144193183,
+      "expectedVolumeMm3": 73758.14144193183,
+      "actualVolumeMm3": 53571.61041672891,
+      "toleranceMm3": 0.5
+    }
+  ],
+  "sha256": "4728a0fd69efe34e800ffe9566cd7d42b1d131612e3e03789450e588f74fefe8",
+  "fileBytes": 54851,
+  "measured": {
+    "boundingBoxMinimum": [
+      -1.1102230246251565e-16,
+      -1.1102230246251565e-16,
+      0.0
+    ],
+    "boundingBoxSize": [
+      100.0,
+      100.0,
+      20.0
+    ],
+    "volumeMm3": 53571.61041672891,
+    "faceCount": 18,
+    "cylindricalFaces": [
+      {
+        "radius": 4.0,
+        "axisXYFromBoundingBoxMinimum": [
+          80.0,
+          20.0
+        ],
+        "axisDirection": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "zRange": [
+          0.0,
+          20.0
+        ],
+        "areaMm2": 502.6548245744
+      },
+      {
+        "radius": 9.0,
+        "axisXYFromBoundingBoxMinimum": [
+          20.0,
+          80.0
+        ],
+        "axisDirection": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "zRange": [
+          0.0,
+          8.0
+        ],
+        "areaMm2": 452.38934211696017
+      },
+      {
+        "radius": 12.0,
+        "axisXYFromBoundingBoxMinimum": [
+          80.0,
+          20.0
+        ],
+        "axisDirection": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "zRange": [
+          8.0,
+          20.0
+        ],
+        "areaMm2": 904.7786842339199
+      }
+    ]
+  },
+  "passed": false,
+  "failedChecks": [
+    "overall-envelope",
+    "plate-cross-section-grid",
+    "forty-millimetre-arm-boundaries",
+    "plate-thickness-and-boss-height",
+    "eighteen-millimetre-hole-through-plate",
+    "eight-millimetre-hole-through-boss-and-plate",
+    "twenty-four-millimetre-boss-cross-sections",
+    "plate-hole-cylinder",
+    "boss-outer-cylinder",
+    "boss-hole-cylinder",
+    "six-one-millimetre-vertical-corner-chamfers",
+    "analytical-volume-with-six-corner-chamfers"
+  ]
+}

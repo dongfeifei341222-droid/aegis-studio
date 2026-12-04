@@ -1,0 +1,58 @@
+{
+  "id": "pocket-plate-06",
+  "document": {
+    "schemaVersion": "2.0",
+    "documentId": "b6188cd8-222c-4ef4-988e-208e040d71d4",
+    "name": "generated pocketed plate",
+    "units": "mm",
+    "coordinateSystem": "RH_Z_UP",
+    "tolerance": 0.01,
+    "parameters": {},
+    "features": [
+      {
+        "id": "plate",
+        "op": "box",
+        "label": "plate",
+        "params": {
+          "width": 90,
+          "depth": 90,
+          "height": 10
+        },
+        "inputs": [],
+        "suppressed": false
+      },
+      {
+        "id": "pocket",
+        "op": "box",
+        "label": "pocket",
+        "params": {
+          "width": 50,
+          "depth": 50,
+          "height": 6,
+          "position": [
+            0,
+            0,
+            4
+          ]
+        },
+        "inputs": [],
+        "suppressed": false
+      },
+      {
+        "id": "cut",
+        "op": "cut",
+        "label": "cut",
+        "params": {},
+        "inputs": [
+          "plate",
+          "pocket"
+        ],
+        "suppressed": false
+      }
+    ],
+    "outputId": "cut"
+  },
+  "expected": {
+    "volumeMm3": 66000
+  }
+}

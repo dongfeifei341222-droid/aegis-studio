@@ -1,0 +1,61 @@
+{
+  "id": "stepped-shaft-03",
+  "document": {
+    "schemaVersion": "2.0",
+    "documentId": "1dddb691-2418-4299-9eef-5c35bb613e3f",
+    "name": "generated stepped shaft",
+    "units": "mm",
+    "coordinateSystem": "RH_Z_UP",
+    "tolerance": 0.01,
+    "parameters": {},
+    "features": [
+      {
+        "id": "s0",
+        "op": "cylinder",
+        "label": "s0",
+        "params": {
+          "diameter": 40,
+          "height": 35,
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        "inputs": [],
+        "suppressed": false
+      },
+      {
+        "id": "s1",
+        "op": "cylinder",
+        "label": "s1",
+        "params": {
+          "diameter": 24,
+          "height": 18,
+          "position": [
+            0,
+            0,
+            35
+          ]
+        },
+        "inputs": [],
+        "suppressed": false
+      },
+      {
+        "id": "joined",
+        "op": "union",
+        "label": "joined",
+        "params": {},
+        "inputs": [
+          "s0",
+          "s1"
+        ],
+        "suppressed": false
+      }
+    ],
+    "outputId": "joined"
+  },
+  "expected": {
+    "volumeMm3": 52125.30530836185
+  }
+}

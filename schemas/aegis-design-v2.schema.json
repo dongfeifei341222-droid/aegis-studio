@@ -1,0 +1,149 @@
+{
+  "$defs": {
+    "GenericFeature": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[A-Za-z][A-Za-z0-9_\\-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "op": {
+          "enum": [
+            "box",
+            "cylinder",
+            "polygon_extrude",
+            "revolve_profile",
+            "union",
+            "cut",
+            "intersect",
+            "transform",
+            "fillet",
+            "chamfer",
+            "shell",
+            "linear_pattern",
+            "circular_pattern",
+            "external_thread"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "label": {
+          "default": "",
+          "maxLength": 160,
+          "title": "Label",
+          "type": "string"
+        },
+        "inputs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Inputs",
+          "type": "array"
+        },
+        "params": {
+          "additionalProperties": true,
+          "title": "Params",
+          "type": "object"
+        },
+        "suppressed": {
+          "default": false,
+          "title": "Suppressed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "op"
+      ],
+      "title": "GenericFeature",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "2.0",
+      "default": "2.0",
+      "title": "Schemaversion",
+      "type": "string"
+    },
+    "documentId": {
+      "format": "uuid",
+      "title": "Documentid",
+      "type": "string"
+    },
+    "name": {
+      "default": "自动生成零件",
+      "maxLength": 160,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "units": {
+      "const": "mm",
+      "default": "mm",
+      "title": "Units",
+      "type": "string"
+    },
+    "coordinateSystem": {
+      "const": "RH_Z_UP",
+      "default": "RH_Z_UP",
+      "title": "Coordinatesystem",
+      "type": "string"
+    },
+    "tolerance": {
+      "default": 0.01,
+      "maximum": 1,
+      "minimum": 0.001,
+      "title": "Tolerance",
+      "type": "number"
+    },
+    "parameters": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "maxProperties": 128,
+      "title": "Parameters",
+      "type": "object"
+    },
+    "parameterExpressions": {
+      "additionalProperties": true,
+      "maxProperties": 64,
+      "title": "Parameterexpressions",
+      "type": "object"
+    },
+    "readOnlyParameters": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 128,
+      "title": "Readonlyparameters",
+      "type": "array"
+    },
+    "features": {
+      "items": {
+        "$ref": "#/$defs/GenericFeature"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "title": "Features",
+      "type": "array"
+    },
+    "outputId": {
+      "title": "Outputid",
+      "type": "string"
+    }
+  },
+  "required": [
+    "features",
+    "outputId"
+  ],
+  "title": "GenericDocument",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Structural v2 schema; semantic AST/graph/range checks enforced by validate_generic_document."
+}

@@ -1,0 +1,238 @@
+{
+  "schemaVersion": "2.0",
+  "documentId": "00000000-0000-4000-8000-000000000001",
+  "name": "带凸台和孔的底板",
+  "units": "mm",
+  "coordinateSystem": "RH_Z_UP",
+  "tolerance": 0.01,
+  "parameters": {
+    "baseWidth": 120.0,
+    "baseDepth": 80.0,
+    "baseHeight": 10.0,
+    "bossDiameter": 40.0,
+    "bossHeight": 15.0,
+    "centerHoleDiameter": 16.0,
+    "cornerHoleDiameter": 6.0,
+    "cornerHoleX": 45.0,
+    "cornerHoleY": 25.0
+  },
+  "parameterExpressions": {
+    "bossTopZ": {
+      "op": "add",
+      "args": [
+        "$baseHeight",
+        "$bossHeight"
+      ]
+    },
+    "centerHoleToolHeight": {
+      "op": "add",
+      "args": [
+        "$baseHeight",
+        "$bossHeight",
+        2
+      ]
+    },
+    "cornerHoleToolHeight": {
+      "op": "add",
+      "args": [
+        "$baseHeight",
+        2
+      ]
+    },
+    "cornerHoleXNeg": {
+      "op": "negate",
+      "args": [
+        "$cornerHoleX"
+      ]
+    },
+    "cornerHoleYNeg": {
+      "op": "negate",
+      "args": [
+        "$cornerHoleY"
+      ]
+    }
+  },
+  "readOnlyParameters": [],
+  "features": [
+    {
+      "id": "base",
+      "op": "box",
+      "label": "底板",
+      "inputs": [],
+      "params": {
+        "width": "$baseWidth",
+        "depth": "$baseDepth",
+        "height": "$baseHeight",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "boss",
+      "op": "cylinder",
+      "label": "中央圆柱凸台",
+      "inputs": [],
+      "params": {
+        "diameter": "$bossDiameter",
+        "height": "$bossHeight",
+        "position": [
+          0,
+          0,
+          "$baseHeight"
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "baseWithBoss",
+      "op": "union",
+      "label": "底板与凸台合并",
+      "inputs": [
+        "base",
+        "boss"
+      ],
+      "params": {},
+      "suppressed": false
+    },
+    {
+      "id": "centerHoleTool",
+      "op": "cylinder",
+      "label": "中央贯通孔刀具",
+      "inputs": [],
+      "params": {
+        "diameter": "$centerHoleDiameter",
+        "height": "$centerHoleToolHeight",
+        "position": [
+          0,
+          0,
+          -1
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "afterCenterHole",
+      "op": "cut",
+      "label": "切除中央贯通孔",
+      "inputs": [
+        "baseWithBoss",
+        "centerHoleTool"
+      ],
+      "params": {},
+      "suppressed": false
+    },
+    {
+      "id": "cornerHoleTool1",
+      "op": "cylinder",
+      "label": "角孔刀具1",
+      "inputs": [],
+      "params": {
+        "diameter": "$cornerHoleDiameter",
+        "height": "$cornerHoleToolHeight",
+        "position": [
+          "$cornerHoleXNeg",
+          "$cornerHoleYNeg",
+          -1
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "cornerHoleTool2",
+      "op": "cylinder",
+      "label": "角孔刀具2",
+      "inputs": [],
+      "params": {
+        "diameter": "$cornerHoleDiameter",
+        "height": "$cornerHoleToolHeight",
+        "position": [
+          "$cornerHoleX",
+          "$cornerHoleYNeg",
+          -1
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "cornerHoleTool3",
+      "op": "cylinder",
+      "label": "角孔刀具3",
+      "inputs": [],
+      "params": {
+        "diameter": "$cornerHoleDiameter",
+        "height": "$cornerHoleToolHeight",
+        "position": [
+          "$cornerHoleXNeg",
+          "$cornerHoleY",
+          -1
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "cornerHoleTool4",
+      "op": "cylinder",
+      "label": "角孔刀具4",
+      "inputs": [],
+      "params": {
+        "diameter": "$cornerHoleDiameter",
+        "height": "$cornerHoleToolHeight",
+        "position": [
+          "$cornerHoleX",
+          "$cornerHoleY",
+          -1
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "afterCornerHole1",
+      "op": "cut",
+      "label": "切除角孔1",
+      "inputs": [
+        "afterCenterHole",
+        "cornerHoleTool1"
+      ],
+      "params": {},
+      "suppressed": false
+    },
+    {
+      "id": "afterCornerHole2",
+      "op": "cut",
+      "label": "切除角孔2",
+      "inputs": [
+        "afterCornerHole1",
+        "cornerHoleTool2"
+      ],
+      "params": {},
+      "suppressed": false
+    },
+    {
+      "id": "afterCornerHole3",
+      "op": "cut",
+      "label": "切除角孔3",
+      "inputs": [
+        "afterCornerHole2",
+        "cornerHoleTool3"
+      ],
+      "params": {},
+      "suppressed": false
+    },
+    {
+      "id": "finalPart",
+      "op": "cut",
+      "label": "切除角孔4",
+      "inputs": [
+        "afterCornerHole3",
+        "cornerHoleTool4"
+      ],
+      "params": {},
+      "suppressed": false
+    }
+  ],
+  "outputId": "finalPart"
+}

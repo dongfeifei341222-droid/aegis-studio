@@ -1,0 +1,105 @@
+{
+  "id": "bracket-no-rib",
+  "request": {
+    "template": "bracket",
+    "model": {
+      "width": 120,
+      "depth": 80,
+      "height": 8,
+      "wallHeight": 90,
+      "wallThickness": 8,
+      "radius": 0,
+      "holeDiameter": 8,
+      "holeCount": 4,
+      "spacingX": 70,
+      "spacingY": 35,
+      "ribCount": 0
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "solidCount": 1,
+    "bboxMm": {
+      "x": 120,
+      "y": 80,
+      "z": 98
+    },
+    "meshBBoxToleranceMm": 0.1,
+    "stepBBoxToleranceMm": 0.05,
+    "stepVolumeRelativeTolerance": 0.001,
+    "volumeMm3": 132791.50456136203,
+    "volumeAbsoluteToleranceMm3": 0.05,
+    "probes": [
+      {
+        "label": "base material",
+        "pointMm": [
+          59.0,
+          0,
+          4.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "upright material",
+        "pointMm": [
+          -56.0,
+          0,
+          53.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "rectangular bore 1",
+        "pointMm": [
+          -35.0,
+          -17.5,
+          4.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "rectangular bore 2",
+        "pointMm": [
+          35.0,
+          -17.5,
+          4.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "rectangular bore 3",
+        "pointMm": [
+          -35.0,
+          17.5,
+          4.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "rectangular bore 4",
+        "pointMm": [
+          35.0,
+          17.5,
+          4.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "absent reinforcement space",
+        "pointMm": [
+          -44.35,
+          0,
+          21.049999999999997
+        ],
+        "inside": false
+      }
+    ],
+    "meshVolumeRelativeTolerance": 0.005
+  },
+  "purpose": "Bracket without ribs verifies optional zero-count branch. Its analytic volume equals base + wall - four through holes; no rib/fillet ambiguity.",
+  "suite": "phase1-initial"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "gearbox-no-inner-cavity",
+  "request": {
+    "template": "gearbox",
+    "model": {
+      "wallThicknessBox": 60
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "kind": "schema",
+    "httpStatus": 422,
+    "status": "error",
+    "diagnosticCode": "PARAM_OUT_OF_RANGE",
+    "requireFeatureId": true,
+    "operation": "shell",
+    "field": "model.wallThicknessBox"
+  }
+}

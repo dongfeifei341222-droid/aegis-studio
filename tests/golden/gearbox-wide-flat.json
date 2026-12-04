@@ -1,0 +1,98 @@
+{
+  "id": "gearbox-wide-flat",
+  "suite": "extended-geometry",
+  "request": {
+    "template": "gearbox",
+    "model": {
+      "width": 400.0,
+      "depth": 120.0,
+      "height": 35.0,
+      "wallThicknessBox": 5.0,
+      "radius": 2.0,
+      "holeDiameter": 8.0
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "solidCount": 1,
+    "bboxMm": {
+      "x": 400.0,
+      "y": 120.0,
+      "z": 35.0
+    },
+    "meshBBoxToleranceMm": 0.1,
+    "stepBBoxToleranceMm": 0.05,
+    "stepVolumeRelativeTolerance": 0.001,
+    "probes": [
+      {
+        "label": "closed cavity floor",
+        "pointMm": [
+          0,
+          0,
+          2.5
+        ],
+        "inside": true
+      },
+      {
+        "label": "top cavity center",
+        "pointMm": [
+          0,
+          0,
+          34.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "side wall",
+        "pointMm": [
+          197.5,
+          0,
+          17.5
+        ],
+        "inside": true
+      },
+      {
+        "label": "mount bore 1-1",
+        "pointMm": [
+          -188.0,
+          -48.0,
+          3.75
+        ],
+        "inside": false
+      },
+      {
+        "label": "mount bore 1-2",
+        "pointMm": [
+          -188.0,
+          48.0,
+          3.75
+        ],
+        "inside": false
+      },
+      {
+        "label": "mount bore 2-1",
+        "pointMm": [
+          188.0,
+          -48.0,
+          3.75
+        ],
+        "inside": false
+      },
+      {
+        "label": "mount bore 2-2",
+        "pointMm": [
+          188.0,
+          48.0,
+          3.75
+        ],
+        "inside": false
+      }
+    ],
+    "meshVolumeRelativeTolerance": 0.005
+  },
+  "purpose": "Wide shallow housing with top cavity and four mounting bores."
+}

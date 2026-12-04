@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "2.1",
+  "documentId": "9c2e38f0-687f-4444-a467-fc4431aa2191",
+  "name": "branch dependencies",
+  "units": "mm",
+  "coordinateSystem": "RH_Z_UP",
+  "tolerance": 0.01,
+  "revision": 0,
+  "parameters": {
+    "width": 40.0,
+    "thickness": 10.0,
+    "diameter": 6.0
+  },
+  "parameterExpressions": {
+    "through": {
+      "op": "add",
+      "args": [
+        "$thickness",
+        2
+      ]
+    }
+  },
+  "readOnlyParameters": [],
+  "sketches": [],
+  "features": [
+    {
+      "id": "c620d05b-a613-4338-8cc2-fc0670476d46",
+      "type": "legacy.box",
+      "name": "plate",
+      "params": {
+        "width": "$width",
+        "depth": 30,
+        "height": "$thickness"
+      },
+      "inputFeatureIds": [],
+      "inputSketchIds": [],
+      "inputReferenceIds": [],
+      "suppressed": false,
+      "copiedFrom": null,
+      "legacyNodeId": "plate"
+    },
+    {
+      "id": "1753c426-4e9b-42f4-ae1a-1d93b826bc0c",
+      "type": "legacy.cylinder",
+      "name": "cutter",
+      "params": {
+        "diameter": "$diameter",
+        "height": "$through",
+        "position": [
+          0,
+          0,
+          -1
+        ]
+      },
+      "inputFeatureIds": [],
+      "inputSketchIds": [],
+      "inputReferenceIds": [],
+      "suppressed": false,
+      "copiedFrom": null,
+      "legacyNodeId": "cutter"
+    },
+    {
+      "id": "cf766ed3-9dd5-40a2-b649-ad4984b72b8a",
+      "type": "legacy.cut",
+      "name": "cut",
+      "params": {},
+      "inputFeatureIds": [
+        "c620d05b-a613-4338-8cc2-fc0670476d46",
+        "1753c426-4e9b-42f4-ae1a-1d93b826bc0c"
+      ],
+      "inputSketchIds": [],
+      "inputReferenceIds": [],
+      "suppressed": false,
+      "copiedFrom": null,
+      "legacyNodeId": "cut"
+    },
+    {
+      "id": "126b72f5-c434-4f15-80e5-27e3fc727c07",
+      "type": "legacy.chamfer",
+      "name": "finish",
+      "params": {
+        "distance": 1,
+        "selector": "top"
+      },
+      "inputFeatureIds": [
+        "cf766ed3-9dd5-40a2-b649-ad4984b72b8a"
+      ],
+      "inputSketchIds": [],
+      "inputReferenceIds": [],
+      "suppressed": false,
+      "copiedFrom": null,
+      "legacyNodeId": "finish"
+    }
+  ],
+  "references": [],
+  "history": [],
+  "retiredIds": [],
+  "outputFeatureId": "126b72f5-c434-4f15-80e5-27e3fc727c07"
+}

@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "2.0",
+  "documentId": "00000000-0000-4000-8000-000000000001",
+  "name": "L形轮廓平板",
+  "units": "mm",
+  "coordinateSystem": "RH_Z_UP",
+  "tolerance": 0.01,
+  "parameters": {
+    "totalWidth": 100,
+    "totalHeight": 100,
+    "verticalArmWidth": 40,
+    "horizontalArmHeight": 40,
+    "thickness": 8,
+    "holeDiameter": 18,
+    "holeEdgeMargin": 20
+  },
+  "parameterExpressions": {
+    "holeX": {
+      "op": "subtract",
+      "args": [
+        "$holeEdgeMargin",
+        {
+          "op": "divide",
+          "args": [
+            "$totalWidth",
+            2
+          ]
+        }
+      ]
+    },
+    "holeY": {
+      "op": "subtract",
+      "args": [
+        {
+          "op": "divide",
+          "args": [
+            "$totalHeight",
+            2
+          ]
+        },
+        "$holeEdgeMargin"
+      ]
+    },
+    "holeToolHeight": {
+      "op": "add",
+      "args": [
+        "$thickness",
+        2
+      ]
+    },
+    "holeToolZ": {
+      "op": "negate",
+      "args": [
+        1
+      ]
+    },
+    "ledgeX": {
+      "op": "subtract",
+      "args": [
+        "$verticalArmWidth",
+        {
+          "op": "divide",
+          "args": [
+            "$totalWidth",
+            2
+          ]
+        }
+      ]
+    },
+    "ledgeY": {
+      "op": "subtract",
+      "args": [
+        "$horizontalArmHeight",
+        {
+          "op": "divide",
+          "args": [
+            "$totalHeight",
+            2
+          ]
+        }
+      ]
+    }
+  },
+  "readOnlyParameters": [],
+  "features": [
+    {
+      "id": "lPlate",
+      "op": "box",
+      "label": "L形平板",
+      "inputs": [],
+      "params": {
+        "width": "$totalWidth",
+        "depth": "$totalHeight",
+        "height": "$thickness",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "cutLedge",
+      "op": "box",
+      "label": "切出L形缺口",
+      "inputs": [],
+      "params": {
+        "width": "$totalWidth",
+        "depth": "$totalHeight",
+        "height": "$thickness",
+        "position": [
+          "$ledgeX",
+          "$ledgeY",
+          0
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "lShape",
+      "op": "cut",
+      "label": "L形轮廓",
+      "inputs": [
+        "lPlate",
+        "cutLedge"
+      ],
+      "params": {},
+      "suppressed": false
+    },
+    {
+      "id": "holeTool",
+      "op": "cylinder",
+      "label": "圆孔刀具",
+      "inputs": [],
+      "params": {
+        "diameter": "$holeDiameter",
+        "height": "$holeToolHeight",
+        "position": [
+          "$holeX",
+          "$holeY",
+          "$holeToolZ"
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "output",
+      "op": "cut",
+      "label": "打孔后L形平板",
+      "inputs": [
+        "lShape",
+        "holeTool"
+      ],
+      "params": {},
+      "suppressed": false
+    }
+  ],
+  "outputId": "output"
+}

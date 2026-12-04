@@ -1,0 +1,117 @@
+{
+  "status": "passed",
+  "choices": {
+    "mode": "real",
+    "diameter": 8,
+    "length": null,
+    "pitch": 1.25,
+    "threadExtent": "partial",
+    "threadLength": 12,
+    "handedness": "left",
+    "profile": "metric60",
+    "headDiameter": null,
+    "headHeight": null
+  },
+  "realStats": {
+    "valid": true,
+    "solidCount": 1,
+    "volumeMm3": 1674.1277126684656,
+    "bboxMm": {
+      "x": 15.2,
+      "y": 13.163586137523467,
+      "z": 25.200000100369895
+    },
+    "viewportBBoxMm": {
+      "x": 15.2,
+      "y": 25.200000100369895,
+      "z": 13.163586137523467
+    },
+    "units": "mm",
+    "outerEnvelopeVolumeMm3": 5042.18005419965,
+    "areaMm2": 1203.384728793883,
+    "centerOfMassMm": {
+      "x": -0.0029804636722762117,
+      "y": 0.0020881867231362845,
+      "z": 16.139513867048766
+    },
+    "cadBoundsMm": {
+      "min": [
+        -7.6,
+        -6.581793068761733,
+        -1.00369894657185e-7
+      ],
+      "max": [
+        7.6,
+        6.581793068761734,
+        25.2
+      ]
+    },
+    "buildMs": 1777.578,
+    "vertices": 6280,
+    "triangles": 6236,
+    "tolerance": 0.01,
+    "designHash": "df190526a7ca2b41a24a9d72232985264d1f2a2ff946408f2a08d0c36a2d74af",
+    "meshLinearToleranceMm": 0.1,
+    "meshAngularToleranceRad": 0.2,
+    "cacheHits": 0,
+    "cacheEntries": 4,
+    "timings": {
+      "featureGraphMs": 992.27,
+      "validationMs": 100.048,
+      "meshMs": 444.571,
+      "exportMs": 240.487
+    }
+  },
+  "simplifiedStats": {
+    "valid": true,
+    "solidCount": 1,
+    "volumeMm3": 1785.647035381125,
+    "bboxMm": {
+      "x": 15.2,
+      "y": 13.163586137523467,
+      "z": 25.2
+    },
+    "viewportBBoxMm": {
+      "x": 15.2,
+      "y": 25.2,
+      "z": 13.163586137523467
+    },
+    "units": "mm",
+    "outerEnvelopeVolumeMm3": 5042.180034116988,
+    "areaMm2": 1039.904588509902,
+    "centerOfMassMm": {
+      "x": -1.1937567531790122e-17,
+      "y": -1.0740205946320559e-16,
+      "z": 15.506267964334592
+    },
+    "cadBoundsMm": {
+      "min": [
+        -7.6,
+        -6.581793068761733,
+        0
+      ],
+      "max": [
+        7.6,
+        6.581793068761734,
+        25.2
+      ]
+    },
+    "buildMs": 93.699,
+    "vertices": 290,
+    "triangles": 272,
+    "tolerance": 0.01,
+    "designHash": "7a067ee7dcbe436204d4cdd373e6145c31c5d6a605f90b37a521907cc91bbc49",
+    "meshLinearToleranceMm": 0.1,
+    "meshAngularToleranceRad": 0.2,
+    "cacheHits": 0,
+    "cacheEntries": 3,
+    "timings": {
+      "featureGraphMs": 39.798,
+      "validationMs": 4.202,
+      "meshMs": 24.343,
+      "exportMs": 25.156
+    }
+  },
+  "documentIdPreserved": true,
+  "pageErrors": []
+}

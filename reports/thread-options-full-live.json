@@ -1,0 +1,74 @@
+{
+  "parameters": {
+    "screwDiameter": 8.0,
+    "screwLength": 40.0,
+    "headDiameter": 15.2,
+    "headHeight": 5.2,
+    "threadPitch": 1.25,
+    "head0X": 7.6,
+    "head1X": 3.8000000000000007,
+    "head1Y": 6.581793068761733,
+    "head2X": -3.799999999999998,
+    "head2Y": 6.581793068761734,
+    "head3X": -7.6,
+    "head4X": -3.8000000000000034,
+    "head4Y": -6.5817930687617325,
+    "head5X": 3.8000000000000007,
+    "head5Y": -6.581793068761733,
+    "threadLength": 40.0
+  },
+  "stats": {
+    "valid": true,
+    "solidCount": 1,
+    "volumeMm3": 2419.2217345282256,
+    "bboxMm": {
+      "x": 15.2000002,
+      "y": 13.16358633752347,
+      "z": 45.20000010036965
+    },
+    "viewportBBoxMm": {
+      "x": 15.2000002,
+      "y": 45.20000010036965,
+      "z": 13.16358633752347
+    },
+    "units": "mm",
+    "outerEnvelopeVolumeMm3": 9043.910496413559,
+    "areaMm2": 2087.487752545062,
+    "centerOfMassMm": {
+      "x": -0.003738695539743887,
+      "y": -0.00835183404463972,
+      "z": 27.289803971394683
+    },
+    "cadBoundsMm": {
+      "min": [
+        -7.6000001,
+        -6.581793168761734,
+        -1.0036964364485578e-07
+      ],
+      "max": [
+        7.6000001,
+        6.581793168761735,
+        45.2
+      ]
+    },
+    "buildMs": 5927.114,
+    "vertices": 18978,
+    "triangles": 18890,
+    "tolerance": 0.01,
+    "designHash": "4699887ec05722d5f5f295800e1b0f8aef190b766ac4aa3fa3fb737b6c645264",
+    "meshLinearToleranceMm": 0.1,
+    "meshAngularToleranceRad": 0.2,
+    "cacheHits": 0,
+    "cacheEntries": 4,
+    "timings": {
+      "featureGraphMs": 4115.67,
+      "validationMs": 195.262,
+      "meshMs": 1066.848,
+      "exportMs": 549.119
+    }
+  },
+  "files": {
+    "step": "/api/export/3d3ce1395ad4?format=step",
+    "stl": "/api/export/3d3ce1395ad4?format=stl"
+  }
+}

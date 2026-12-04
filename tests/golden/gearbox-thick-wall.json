@@ -1,0 +1,98 @@
+{
+  "id": "gearbox-thick-wall",
+  "suite": "extended-geometry",
+  "request": {
+    "template": "gearbox",
+    "model": {
+      "width": 160.0,
+      "depth": 120.0,
+      "height": 80.0,
+      "wallThicknessBox": 15.0,
+      "radius": 0.0,
+      "holeDiameter": 10.0
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "solidCount": 1,
+    "bboxMm": {
+      "x": 160.0,
+      "y": 120.0,
+      "z": 80.0
+    },
+    "meshBBoxToleranceMm": 0.1,
+    "stepBBoxToleranceMm": 0.05,
+    "stepVolumeRelativeTolerance": 0.001,
+    "probes": [
+      {
+        "label": "closed cavity floor",
+        "pointMm": [
+          0,
+          0,
+          7.5
+        ],
+        "inside": true
+      },
+      {
+        "label": "top cavity center",
+        "pointMm": [
+          0,
+          0,
+          79.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "side wall",
+        "pointMm": [
+          72.5,
+          0,
+          40.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "mount bore 1-1",
+        "pointMm": [
+          -65.0,
+          -45.0,
+          11.25
+        ],
+        "inside": false
+      },
+      {
+        "label": "mount bore 1-2",
+        "pointMm": [
+          -65.0,
+          45.0,
+          11.25
+        ],
+        "inside": false
+      },
+      {
+        "label": "mount bore 2-1",
+        "pointMm": [
+          65.0,
+          -45.0,
+          11.25
+        ],
+        "inside": false
+      },
+      {
+        "label": "mount bore 2-2",
+        "pointMm": [
+          65.0,
+          45.0,
+          11.25
+        ],
+        "inside": false
+      }
+    ],
+    "meshVolumeRelativeTolerance": 0.005
+  },
+  "purpose": "Thicker wall remains single solid; corner fillet unsupported combination tracked separately."
+}

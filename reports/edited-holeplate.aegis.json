@@ -1,0 +1,276 @@
+{
+  "schemaVersion": "2.0",
+  "documentId": "700d8c6f-837b-45fa-90a5-8991f6ec31c0",
+  "name": "安装板",
+  "units": "mm",
+  "coordinateSystem": "RH_Z_UP",
+  "tolerance": 0.01,
+  "parameters": {
+    "width": 161,
+    "depth": 90,
+    "thickness": 18,
+    "bossDiameter": 50,
+    "bossHeight": 18,
+    "centralBoreDiameter": 32,
+    "holeCount": 4,
+    "holeDiameter": 6,
+    "holeEdgeMargin": 12
+  },
+  "parameterExpressions": {
+    "centralBoreCutHeight": {
+      "op": "add",
+      "args": [
+        "$thickness",
+        "$bossHeight",
+        2
+      ]
+    },
+    "holeCutHeight": {
+      "op": "add",
+      "args": [
+        "$thickness",
+        2
+      ]
+    },
+    "spacingX": {
+      "op": "subtract",
+      "args": [
+        "$width",
+        {
+          "op": "multiply",
+          "args": [
+            2,
+            "$holeEdgeMargin"
+          ]
+        }
+      ]
+    },
+    "spacingY": {
+      "op": "subtract",
+      "args": [
+        "$depth",
+        {
+          "op": "multiply",
+          "args": [
+            2,
+            "$holeEdgeMargin"
+          ]
+        }
+      ]
+    },
+    "hole1X": {
+      "op": "multiply",
+      "args": [
+        -0.5,
+        "$spacingX"
+      ]
+    },
+    "hole1Y": {
+      "op": "multiply",
+      "args": [
+        -0.5,
+        "$spacingY"
+      ]
+    },
+    "hole2X": {
+      "op": "multiply",
+      "args": [
+        0.5,
+        "$spacingX"
+      ]
+    },
+    "hole2Y": {
+      "op": "multiply",
+      "args": [
+        -0.5,
+        "$spacingY"
+      ]
+    },
+    "hole3X": {
+      "op": "multiply",
+      "args": [
+        -0.5,
+        "$spacingX"
+      ]
+    },
+    "hole3Y": {
+      "op": "multiply",
+      "args": [
+        0.5,
+        "$spacingY"
+      ]
+    },
+    "hole4X": {
+      "op": "multiply",
+      "args": [
+        0.5,
+        "$spacingX"
+      ]
+    },
+    "hole4Y": {
+      "op": "multiply",
+      "args": [
+        0.5,
+        "$spacingY"
+      ]
+    }
+  },
+  "readOnlyParameters": [],
+  "features": [
+    {
+      "id": "base",
+      "op": "box",
+      "label": "描述尺寸生成的基础实体",
+      "inputs": [],
+      "params": {
+        "width": "$width",
+        "depth": "$depth",
+        "height": "$thickness"
+      },
+      "suppressed": false
+    },
+    {
+      "id": "central_boss",
+      "op": "cylinder",
+      "label": "顶面中央圆柱凸台",
+      "inputs": [],
+      "params": {
+        "diameter": "$bossDiameter",
+        "height": "$bossHeight",
+        "position": [
+          0,
+          0,
+          "$thickness"
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "boss_union",
+      "op": "union",
+      "label": "底板与中央凸台融合",
+      "inputs": [
+        "base",
+        "central_boss"
+      ],
+      "params": {},
+      "suppressed": false
+    },
+    {
+      "id": "central_bore_tool",
+      "op": "cylinder",
+      "label": "中央通孔刀具",
+      "inputs": [],
+      "params": {
+        "diameter": "$centralBoreDiameter",
+        "height": "$centralBoreCutHeight",
+        "position": [
+          0,
+          0,
+          -1
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "central_bore",
+      "op": "cut",
+      "label": "中央通孔切除",
+      "inputs": [
+        "boss_union",
+        "central_bore_tool"
+      ],
+      "params": {},
+      "suppressed": false
+    },
+    {
+      "id": "hole_1",
+      "op": "cylinder",
+      "label": "安装孔刀具 1",
+      "inputs": [],
+      "params": {
+        "diameter": "$holeDiameter",
+        "height": "$holeCutHeight",
+        "position": [
+          "$hole1X",
+          "$hole1Y",
+          -1
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "hole_2",
+      "op": "cylinder",
+      "label": "安装孔刀具 2",
+      "inputs": [],
+      "params": {
+        "diameter": "$holeDiameter",
+        "height": "$holeCutHeight",
+        "position": [
+          "$hole2X",
+          "$hole2Y",
+          -1
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "hole_3",
+      "op": "cylinder",
+      "label": "安装孔刀具 3",
+      "inputs": [],
+      "params": {
+        "diameter": "$holeDiameter",
+        "height": "$holeCutHeight",
+        "position": [
+          "$hole3X",
+          "$hole3Y",
+          -1
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "hole_4",
+      "op": "cylinder",
+      "label": "安装孔刀具 4",
+      "inputs": [],
+      "params": {
+        "diameter": "$holeDiameter",
+        "height": "$holeCutHeight",
+        "position": [
+          "$hole4X",
+          "$hole4Y",
+          -1
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "hole_tools",
+      "op": "union",
+      "label": "安装孔刀具组合",
+      "inputs": [
+        "hole_1",
+        "hole_2",
+        "hole_3",
+        "hole_4"
+      ],
+      "params": {},
+      "suppressed": false
+    },
+    {
+      "id": "drilled_part",
+      "op": "cut",
+      "label": "安装孔切除",
+      "inputs": [
+        "central_bore",
+        "hole_tools"
+      ],
+      "params": {},
+      "suppressed": false
+    }
+  ],
+  "outputId": "drilled_part"
+}

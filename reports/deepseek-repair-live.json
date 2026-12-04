@@ -1,0 +1,105 @@
+{
+  "scope": "Exactly one live remote kernel-feedback repair, no manual document edits; old document has 5 nodes and omits new boss requirements",
+  "oldFeatureCount": 5,
+  "oldJobState": "failed",
+  "oldDiagnostics": [
+    {
+      "code": "CUT_NO_EFFECT",
+      "featureId": "output",
+      "operation": "cut",
+      "message": "切除工具没有从输入零件移除材料",
+      "suggestion": "检查刀具坐标、轴向和深度；通孔刀具必须穿过对应实体，不能只与外表面相切"
+    }
+  ],
+  "repairAttempts": 1,
+  "provider": "deepseek",
+  "startedUtc": "2026-10-12T04:36:00Z",
+  "repairHttpStatus": 200,
+  "needsClarification": false,
+  "questions": [],
+  "warnings": [
+    "图片为无标注示意图，绝对尺寸和厚度来自用户文字描述",
+    "凸台和通孔为文字新增特征，图片中不可见",
+    "这是一次几何失败修复计划；旧文档已通过 v2 校验，内核执行前会再次校验并只接受完整替换文档。"
+  ],
+  "observations": [
+    "图片显示L形平面轮廓，竖臂在左侧，横臂在底部，右上角为缺口",
+    "圆孔位于左侧竖臂上部，靠近左上角",
+    "L形轮廓的凹角朝向右侧和上方"
+  ],
+  "newFeatureCount": 10,
+  "documentPath": "reports/deepseek-repair-returned.aegis.json",
+  "finishedUtc": "2026-10-12T04:36:05Z",
+  "newJobId": "ff55cebd1a6341d081af8fb7ce79c7f5",
+  "newJobState": "failed",
+  "newDiagnostics": [
+    {
+      "code": "CUT_NO_EFFECT",
+      "featureId": "withHole",
+      "operation": "cut",
+      "message": "切除工具没有从输入零件移除材料",
+      "suggestion": "检查刀具坐标、轴向和深度；通孔刀具必须穿过对应实体，不能只与外表面相切",
+      "severity": "error"
+    }
+  ],
+  "filesPublished": {},
+  "geometryValid": false,
+  "volumeMm3": null,
+  "featureStates": [
+    {
+      "id": "lPlate",
+      "state": "succeeded"
+    },
+    {
+      "id": "cutLedge",
+      "state": "succeeded"
+    },
+    {
+      "id": "lShape",
+      "state": "succeeded"
+    },
+    {
+      "id": "chamfered",
+      "state": "succeeded"
+    },
+    {
+      "id": "holeTool",
+      "state": "succeeded"
+    },
+    {
+      "id": "withHole",
+      "state": "failed"
+    },
+    {
+      "id": "boss",
+      "state": "pending"
+    },
+    {
+      "id": "withBoss",
+      "state": "pending"
+    },
+    {
+      "id": "throughHoleTool",
+      "state": "pending"
+    },
+    {
+      "id": "output",
+      "state": "pending"
+    }
+  ],
+  "returnedPlanResolvedParameters": {
+    "holeX": -30,
+    "holeY": 30,
+    "ledgeX": -10,
+    "ledgeY": -10,
+    "bossX": 30,
+    "bossY": 30,
+    "bossZ": 20
+  },
+  "returnedPlanReview": {
+    "featureCount": 10,
+    "cutLedgeBox": "width/ depth 100 x 100 at (-10,-10), overlaps unintended extent; kernel correctly blocked later hole cut",
+    "holeCenter": "(-30,30) is in intended left arm but prior cutLedge geometry removes/changes that region",
+    "manualDocumentEdits": false
+  }
+}

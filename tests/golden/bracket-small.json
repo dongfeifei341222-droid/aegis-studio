@@ -1,0 +1,103 @@
+{
+  "id": "bracket-small",
+  "request": {
+    "template": "bracket",
+    "model": {
+      "width": 80,
+      "depth": 60,
+      "height": 6,
+      "wallHeight": 60,
+      "wallThickness": 6,
+      "radius": 0,
+      "holeDiameter": 6,
+      "holeCount": 4,
+      "spacingX": 40,
+      "spacingY": 30,
+      "ribCount": 1
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "solidCount": 1,
+    "bboxMm": {
+      "x": 80,
+      "y": 60,
+      "z": 66
+    },
+    "meshBBoxToleranceMm": 0.1,
+    "stepBBoxToleranceMm": 0.05,
+    "stepVolumeRelativeTolerance": 0.001,
+    "probes": [
+      {
+        "label": "base material",
+        "pointMm": [
+          39.0,
+          0,
+          3.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "upright material",
+        "pointMm": [
+          -37.0,
+          0,
+          36.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "rectangular bore 1",
+        "pointMm": [
+          -20.0,
+          -15.0,
+          3.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "rectangular bore 2",
+        "pointMm": [
+          20.0,
+          -15.0,
+          3.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "rectangular bore 3",
+        "pointMm": [
+          -20.0,
+          15.0,
+          3.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "rectangular bore 4",
+        "pointMm": [
+          20.0,
+          15.0,
+          3.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "rib 1 above base",
+        "pointMm": [
+          -28.9,
+          0.0,
+          14.7
+        ],
+        "inside": true
+      }
+    ],
+    "meshVolumeRelativeTolerance": 0.005
+  },
+  "purpose": "Small bracket with one rib; legal smaller hole spacing.",
+  "suite": "phase1-initial"
+}

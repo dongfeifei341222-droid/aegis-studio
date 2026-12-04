@@ -1,0 +1,68 @@
+{
+  "suite": "B stage sketch UI behavior",
+  "total": 14,
+  "passed": 14,
+  "failed": 0,
+  "generatedAt": "2026-10-16T08:12:26.654Z",
+  "limitations": [
+    "Minimal DOM; pointer rendering verified separately in browser"
+  ],
+  "results": [
+    {
+      "name": "empty workbench can create standalone sketch without a solid document or template",
+      "status": "passed"
+    },
+    {
+      "name": "all four entity kinds and rectangle keep stable UUIDs across undo redo and save",
+      "status": "passed"
+    },
+    {
+      "name": "valid editor change clears previous solver result and is undoable",
+      "status": "passed"
+    },
+    {
+      "name": "constraint add delete and redo keep constraint ID without building solids",
+      "status": "passed"
+    },
+    {
+      "name": "inconsistent solve preserves source geometry and exposes conflict without deleting constraints",
+      "status": "passed"
+    },
+    {
+      "name": "solve is single flight and late result cannot write into another part",
+      "status": "passed"
+    },
+    {
+      "name": "switching part cancels validation and restores its independent sketch and history",
+      "status": "passed"
+    },
+    {
+      "name": "saved workspace opens with stable IDs and never submits an empty solid",
+      "status": "passed"
+    },
+    {
+      "name": "late opened workspace cannot replace newer selected part",
+      "status": "passed"
+    },
+    {
+      "name": "failed validation leaves IDs geometry and history intact",
+      "status": "passed"
+    },
+    {
+      "name": "parameter edit sends binding intact and derived parameters remain read only",
+      "status": "passed"
+    },
+    {
+      "name": "solve timeout unlocks controls and preserves original geometry",
+      "status": "passed"
+    },
+    {
+      "name": "switch to empty part hides sketch and disables controls until restored",
+      "status": "passed"
+    },
+    {
+      "name": "hostile workspace and sketch names render as plain text",
+      "status": "passed"
+    }
+  ]
+}

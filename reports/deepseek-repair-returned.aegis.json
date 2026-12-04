@@ -1,0 +1,284 @@
+{
+  "schemaVersion": "2.0",
+  "documentId": "00000000-0000-4000-8000-000000000001",
+  "name": "L形轮廓平板",
+  "units": "mm",
+  "coordinateSystem": "RH_Z_UP",
+  "tolerance": 0.01,
+  "parameters": {
+    "totalWidth": 100.0,
+    "totalHeight": 100.0,
+    "verticalArmWidth": 40.0,
+    "horizontalArmHeight": 40.0,
+    "thickness": 8.0,
+    "holeDiameter": 18.0,
+    "holeEdgeMargin": 20.0,
+    "bossDiameter": 24.0,
+    "bossHeight": 12.0,
+    "bossEdgeMargin": 20.0,
+    "throughHoleDiameter": 8.0,
+    "chamferDistance": 1.0
+  },
+  "parameterExpressions": {
+    "holeX": {
+      "op": "subtract",
+      "args": [
+        "$holeEdgeMargin",
+        {
+          "op": "divide",
+          "args": [
+            "$totalWidth",
+            2
+          ]
+        }
+      ]
+    },
+    "holeY": {
+      "op": "subtract",
+      "args": [
+        {
+          "op": "divide",
+          "args": [
+            "$totalHeight",
+            2
+          ]
+        },
+        "$holeEdgeMargin"
+      ]
+    },
+    "holeToolHeight": {
+      "op": "add",
+      "args": [
+        "$thickness",
+        2
+      ]
+    },
+    "holeToolZ": {
+      "op": "negate",
+      "args": [
+        1
+      ]
+    },
+    "ledgeX": {
+      "op": "subtract",
+      "args": [
+        "$verticalArmWidth",
+        {
+          "op": "divide",
+          "args": [
+            "$totalWidth",
+            2
+          ]
+        }
+      ]
+    },
+    "ledgeY": {
+      "op": "subtract",
+      "args": [
+        "$horizontalArmHeight",
+        {
+          "op": "divide",
+          "args": [
+            "$totalHeight",
+            2
+          ]
+        }
+      ]
+    },
+    "bossX": {
+      "op": "subtract",
+      "args": [
+        {
+          "op": "divide",
+          "args": [
+            "$totalWidth",
+            2
+          ]
+        },
+        "$bossEdgeMargin"
+      ]
+    },
+    "bossY": {
+      "op": "subtract",
+      "args": [
+        {
+          "op": "divide",
+          "args": [
+            "$totalHeight",
+            2
+          ]
+        },
+        "$bossEdgeMargin"
+      ]
+    },
+    "bossZ": {
+      "op": "add",
+      "args": [
+        "$thickness",
+        "$bossHeight"
+      ]
+    },
+    "throughHoleToolHeight": {
+      "op": "add",
+      "args": [
+        {
+          "op": "add",
+          "args": [
+            "$thickness",
+            "$bossHeight"
+          ]
+        },
+        2
+      ]
+    },
+    "throughHoleToolZ": {
+      "op": "negate",
+      "args": [
+        1
+      ]
+    }
+  },
+  "readOnlyParameters": [],
+  "features": [
+    {
+      "id": "lPlate",
+      "op": "box",
+      "label": "L形平板",
+      "inputs": [],
+      "params": {
+        "width": "$totalWidth",
+        "depth": "$totalHeight",
+        "height": "$thickness",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "cutLedge",
+      "op": "box",
+      "label": "切出L形缺口",
+      "inputs": [],
+      "params": {
+        "width": "$totalWidth",
+        "depth": "$totalHeight",
+        "height": "$thickness",
+        "position": [
+          "$ledgeX",
+          "$ledgeY",
+          0
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "lShape",
+      "op": "cut",
+      "label": "L形轮廓",
+      "inputs": [
+        "lPlate",
+        "cutLedge"
+      ],
+      "params": {},
+      "suppressed": false
+    },
+    {
+      "id": "chamfered",
+      "op": "chamfer",
+      "label": "外轮廓竖直棱倒角",
+      "inputs": [
+        "lShape"
+      ],
+      "params": {
+        "distance": "$chamferDistance",
+        "selector": "vertical"
+      },
+      "suppressed": false
+    },
+    {
+      "id": "holeTool",
+      "op": "cylinder",
+      "label": "圆孔刀具",
+      "inputs": [],
+      "params": {
+        "diameter": "$holeDiameter",
+        "height": "$holeToolHeight",
+        "position": [
+          "$holeX",
+          "$holeY",
+          "$holeToolZ"
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "withHole",
+      "op": "cut",
+      "label": "打孔后L形平板",
+      "inputs": [
+        "chamfered",
+        "holeTool"
+      ],
+      "params": {},
+      "suppressed": false
+    },
+    {
+      "id": "boss",
+      "op": "cylinder",
+      "label": "圆柱凸台",
+      "inputs": [],
+      "params": {
+        "diameter": "$bossDiameter",
+        "height": "$bossHeight",
+        "position": [
+          "$bossX",
+          "$bossY",
+          "$thickness"
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "withBoss",
+      "op": "union",
+      "label": "增加凸台",
+      "inputs": [
+        "withHole",
+        "boss"
+      ],
+      "params": {},
+      "suppressed": false
+    },
+    {
+      "id": "throughHoleTool",
+      "op": "cylinder",
+      "label": "凸台通孔刀具",
+      "inputs": [],
+      "params": {
+        "diameter": "$throughHoleDiameter",
+        "height": "$throughHoleToolHeight",
+        "position": [
+          "$bossX",
+          "$bossY",
+          "$throughHoleToolZ"
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "output",
+      "op": "cut",
+      "label": "最终零件",
+      "inputs": [
+        "withBoss",
+        "throughHoleTool"
+      ],
+      "params": {},
+      "suppressed": false
+    }
+  ],
+  "outputId": "output"
+}

@@ -1,0 +1,43 @@
+# --- Python ------------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.benchmarks/
+pytest-of-win/
+.pytest-of-win/
+
+# --- Build output -------------------------------------------------------------
+dist/
+build/
+*.spec
+
+# --- Runtime artefacts --------------------------------------------------------
+# Generated CAD artefacts: hundreds of MB of STEP/STL/SVG per build session.
+backend/exports/
+backend/runtime/
+backend/plan-failures/
+data/cadgen/
+cadgen-daemon/
+cadgen-views/
+
+# --- Scratch ------------------------------------------------------------------
+tmp/
+*.log
+reports/*.log
+
+# --- Secrets ------------------------------------------------------------------
+.env
+.env.local
+.env.*.local
+
+# --- Editor / OS --------------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+desktop.ini

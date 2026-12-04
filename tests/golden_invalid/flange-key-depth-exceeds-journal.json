@@ -1,0 +1,23 @@
+{
+  "id": "flange-key-depth-exceeds-journal",
+  "request": {
+    "template": "flange",
+    "model": {
+      "keyDepth": 15
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "kind": "schema",
+    "httpStatus": 422,
+    "status": "error",
+    "diagnosticCode": "PARAM_OUT_OF_RANGE",
+    "requireFeatureId": true,
+    "operation": "keyway",
+    "field": "model.keyDepth"
+  }
+}

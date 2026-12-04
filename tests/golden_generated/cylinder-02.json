@@ -1,0 +1,35 @@
+{
+  "id": "cylinder-02",
+  "document": {
+    "schemaVersion": "2.0",
+    "documentId": "564c36a1-edac-46af-8af4-6d017c000c85",
+    "name": "generated cylinder",
+    "units": "mm",
+    "coordinateSystem": "RH_Z_UP",
+    "tolerance": 0.01,
+    "parameters": {},
+    "features": [
+      {
+        "id": "body",
+        "op": "cylinder",
+        "label": "body",
+        "params": {
+          "diameter": 24,
+          "height": 18,
+          "axis": "X",
+          "position": [
+            4,
+            6,
+            8
+          ]
+        },
+        "inputs": [],
+        "suppressed": false
+      }
+    ],
+    "outputId": "body"
+  },
+  "expected": {
+    "volumeMm3": 8143.008158104743
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "id": "stepped-shaft-04",
+  "document": {
+    "schemaVersion": "2.0",
+    "documentId": "955bd45e-71a9-43e4-bdad-dcb71003c756",
+    "name": "generated stepped shaft",
+    "units": "mm",
+    "coordinateSystem": "RH_Z_UP",
+    "tolerance": 0.01,
+    "parameters": {},
+    "features": [
+      {
+        "id": "s0",
+        "op": "cylinder",
+        "label": "s0",
+        "params": {
+          "diameter": 8,
+          "height": 18,
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        "inputs": [],
+        "suppressed": false
+      },
+      {
+        "id": "s1",
+        "op": "cylinder",
+        "label": "s1",
+        "params": {
+          "diameter": 16,
+          "height": 22,
+          "position": [
+            0,
+            0,
+            18
+          ]
+        },
+        "inputs": [],
+        "suppressed": false
+      },
+      {
+        "id": "s2",
+        "op": "cylinder",
+        "label": "s2",
+        "params": {
+          "diameter": 28,
+          "height": 14,
+          "position": [
+            0,
+            0,
+            40
+          ]
+        },
+        "inputs": [],
+        "suppressed": false
+      },
+      {
+        "id": "s3",
+        "op": "cylinder",
+        "label": "s3",
+        "params": {
+          "diameter": 12,
+          "height": 12,
+          "position": [
+            0,
+            0,
+            54
+          ]
+        },
+        "inputs": [],
+        "suppressed": false
+      },
+      {
+        "id": "joined",
+        "op": "union",
+        "label": "joined",
+        "params": {},
+        "inputs": [
+          "s0",
+          "s1",
+          "s2",
+          "s3"
+        ],
+        "suppressed": false
+      }
+    ],
+    "outputId": "joined"
+  },
+  "expected": {
+    "volumeMm3": 15305.83940828947
+  }
+}

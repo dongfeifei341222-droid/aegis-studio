@@ -1,0 +1,112 @@
+{
+  "id": "bracket-wide-shallow",
+  "suite": "extended-geometry",
+  "request": {
+    "template": "bracket",
+    "model": {
+      "width": 400.0,
+      "depth": 50.0,
+      "height": 4.0,
+      "wallHeight": 40.0,
+      "wallThickness": 4.0,
+      "radius": 2.0,
+      "holeDiameter": 6.0,
+      "holeCount": 4,
+      "spacingX": 300.0,
+      "spacingY": 25.0,
+      "ribCount": 2
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "solidCount": 1,
+    "bboxMm": {
+      "x": 400.0,
+      "y": 50.0,
+      "z": 44.0
+    },
+    "meshBBoxToleranceMm": 0.1,
+    "stepBBoxToleranceMm": 0.05,
+    "stepVolumeRelativeTolerance": 0.001,
+    "probes": [
+      {
+        "label": "base material",
+        "pointMm": [
+          199.0,
+          0,
+          2.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "upright material",
+        "pointMm": [
+          -198.0,
+          0,
+          24.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "rectangular bore 1",
+        "pointMm": [
+          -150.0,
+          -12.5,
+          2.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "rectangular bore 2",
+        "pointMm": [
+          150.0,
+          -12.5,
+          2.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "rectangular bore 3",
+        "pointMm": [
+          -150.0,
+          12.5,
+          2.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "rectangular bore 4",
+        "pointMm": [
+          150.0,
+          12.5,
+          2.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "rib 1 above base",
+        "pointMm": [
+          -192.6,
+          -8.333333333333332,
+          9.8
+        ],
+        "inside": true
+      },
+      {
+        "label": "rib 2 above base",
+        "pointMm": [
+          -192.6,
+          8.333333333333336,
+          9.8
+        ],
+        "inside": true
+      }
+    ],
+    "meshVolumeRelativeTolerance": 0.005
+  },
+  "purpose": "8:1 plate aspect ratio with thin base, two ribs and internal fillet."
+}

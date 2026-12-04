@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "documentId": "dc5c5635-5101-53a6-9664-b3872d79e6a4",
+  "units": "mm",
+  "coordinateSystem": "RH_Z_UP",
+  "tolerance": 0.01,
+  "template": "box",
+  "model": {
+    "width": 120.0,
+    "depth": 80.0,
+    "height": 40.0
+  },
+  "features": [
+    {
+      "id": "5dc62194-5f8a-5ad2-bff1-f1306b6f3513",
+      "op": "create_box",
+      "label": "创建基础盒体",
+      "parentIds": [],
+      "parameters": {
+        "width": 120.0,
+        "depth": 80.0,
+        "height": 40.0
+      },
+      "references": [],
+      "state": "active"
+    }
+  ]
+}

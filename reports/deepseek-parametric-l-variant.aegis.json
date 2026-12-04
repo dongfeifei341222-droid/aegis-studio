@@ -1,0 +1,235 @@
+{
+  "schemaVersion": "2.0",
+  "documentId": "00000000-0000-4000-8000-000000000001",
+  "name": "L形带凸台零件",
+  "units": "mm",
+  "coordinateSystem": "RH_Z_UP",
+  "tolerance": 0.01,
+  "parameters": {
+    "totalWidth": 120,
+    "totalHeight": 100.0,
+    "verticalArmWidth": 40.0,
+    "horizontalArmHeight": 40.0,
+    "baseThickness": 10,
+    "bigHoleDiameter": 18.0,
+    "bossDiameter": 24.0,
+    "bossHeight": 12.0,
+    "bossHoleDiameter": 8.0,
+    "chamferDistance": 1.0,
+    "bigHoleEdgeMargin": 20.0,
+    "bossEdgeMargin": 20.0
+  },
+  "parameterExpressions": {
+    "bigHoleX": {
+      "op": "subtract",
+      "args": [
+        "$verticalArmWidth",
+        {
+          "op": "divide",
+          "args": [
+            "$verticalArmWidth",
+            2
+          ]
+        }
+      ]
+    },
+    "bigHoleY": {
+      "op": "subtract",
+      "args": [
+        "$totalHeight",
+        "$bigHoleEdgeMargin"
+      ]
+    },
+    "bossX": {
+      "op": "subtract",
+      "args": [
+        "$totalWidth",
+        "$bossEdgeMargin"
+      ]
+    },
+    "bossY": {
+      "op": "add",
+      "args": [
+        "$bossEdgeMargin",
+        0
+      ]
+    },
+    "bossTopZ": {
+      "op": "add",
+      "args": [
+        "$baseThickness",
+        "$bossHeight"
+      ]
+    },
+    "bigHoleToolHeight": {
+      "op": "add",
+      "args": [
+        "$baseThickness",
+        2
+      ]
+    },
+    "bossHoleToolHeight": {
+      "op": "add",
+      "args": [
+        "$bossTopZ",
+        2
+      ]
+    },
+    "bossHoleToolZ": {
+      "op": "subtract",
+      "args": [
+        0,
+        1
+      ]
+    },
+    "bigHoleToolZ": {
+      "op": "subtract",
+      "args": [
+        0,
+        1
+      ]
+    }
+  },
+  "readOnlyParameters": [],
+  "features": [
+    {
+      "id": "base",
+      "op": "polygon_extrude",
+      "label": "L形底板",
+      "inputs": [],
+      "params": {
+        "height": "$baseThickness",
+        "points": [
+          [
+            "$totalWidth",
+            0
+          ],
+          [
+            "$totalWidth",
+            "$horizontalArmHeight"
+          ],
+          [
+            "$verticalArmWidth",
+            "$horizontalArmHeight"
+          ],
+          [
+            "$verticalArmWidth",
+            "$totalHeight"
+          ],
+          [
+            0,
+            "$totalHeight"
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "chamfer_base",
+      "op": "chamfer",
+      "label": "底板外竖直棱倒角",
+      "inputs": [
+        "base"
+      ],
+      "params": {
+        "distance": "$chamferDistance",
+        "selector": "vertical"
+      },
+      "suppressed": false
+    },
+    {
+      "id": "big_hole_tool",
+      "op": "cylinder",
+      "label": "大孔刀具",
+      "inputs": [],
+      "params": {
+        "diameter": "$bigHoleDiameter",
+        "height": "$bigHoleToolHeight",
+        "axis": "Z",
+        "position": [
+          "$bigHoleX",
+          "$bigHoleY",
+          "$bigHoleToolZ"
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "base_with_big_hole",
+      "op": "cut",
+      "label": "切大孔",
+      "inputs": [
+        "chamfer_base",
+        "big_hole_tool"
+      ],
+      "params": {},
+      "suppressed": false
+    },
+    {
+      "id": "boss",
+      "op": "cylinder",
+      "label": "圆柱凸台",
+      "inputs": [],
+      "params": {
+        "diameter": "$bossDiameter",
+        "height": "$bossHeight",
+        "axis": "Z",
+        "position": [
+          "$bossX",
+          "$bossY",
+          "$baseThickness"
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "with_boss",
+      "op": "union",
+      "label": "加凸台",
+      "inputs": [
+        "base_with_big_hole",
+        "boss"
+      ],
+      "params": {},
+      "suppressed": false
+    },
+    {
+      "id": "boss_hole_tool",
+      "op": "cylinder",
+      "label": "凸台通孔刀具",
+      "inputs": [],
+      "params": {
+        "diameter": "$bossHoleDiameter",
+        "height": "$bossHoleToolHeight",
+        "axis": "Z",
+        "position": [
+          "$bossX",
+          "$bossY",
+          "$bossHoleToolZ"
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "final",
+      "op": "cut",
+      "label": "切凸台通孔",
+      "inputs": [
+        "with_boss",
+        "boss_hole_tool"
+      ],
+      "params": {},
+      "suppressed": false
+    }
+  ],
+  "outputId": "final"
+}

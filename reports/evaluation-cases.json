@@ -1,0 +1,241 @@
+{
+  "cases": [
+    {
+      "id": "blind-pocket",
+      "prompt": "所有尺寸单位mm。生成居中矩形底板，长60、宽40、厚8，底面Z=0。顶面中央开20×12矩形盲槽，槽深4，槽底Z=4。保留底部材料，无圆角、无其他孔。",
+      "source": {
+        "kind": "synthetic-text",
+        "rights": "project-authored"
+      },
+      "engineerApproved": false,
+      "expected": {
+        "bboxMm": {
+          "x": 60,
+          "y": 40,
+          "z": 8
+        },
+        "volumeMm3": 18240,
+        "materialProbes": [
+          {
+            "point": [
+              0,
+              0,
+              6
+            ],
+            "inside": false
+          },
+          {
+            "point": [
+              0,
+              0,
+              2
+            ],
+            "inside": true
+          },
+          {
+            "point": [
+              15,
+              0,
+              6
+            ],
+            "inside": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "three-stage-shaft",
+      "prompt": "单位mm，自动生成三段同轴阶梯轴，轴线为Z，底面Z=0：下段直径40、长度25；中段直径24、长度80；上段直径18、长度20。连接为一个实体，无倒角、无圆角、无孔。各长度为本段长度，总长125。",
+      "source": {
+        "kind": "synthetic-text",
+        "rights": "project-authored"
+      },
+      "engineerApproved": false,
+      "expected": {
+        "bboxMm": {
+          "x": 40,
+          "y": 40,
+          "z": 125
+        },
+        "volumeMm3": 72696.45400406781,
+        "materialProbes": [
+          {
+            "point": [
+              18,
+              0,
+              10
+            ],
+            "inside": true
+          },
+          {
+            "point": [
+              18,
+              0,
+              50
+            ],
+            "inside": false
+          },
+          {
+            "point": [
+              11,
+              0,
+              50
+            ],
+            "inside": true
+          },
+          {
+            "point": [
+              11,
+              0,
+              115
+            ],
+            "inside": false
+          },
+          {
+            "point": [
+              8,
+              0,
+              115
+            ],
+            "inside": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "four-hole-boss",
+      "prompt": "单位mm。居中底板长120、宽80、厚10，X范围[-60,60]、Y范围[-40,40]、Z范围[0,10]。顶面中央增加同轴圆柱凸台直径40、高15，凸台从Z=10到25。中央直径16贯通孔穿过整个凸台与底板。另四个直径6贯通孔，中心坐标(-45,-25)、(45,-25)、(-45,25)、(45,25)。一体实心零件，无倒角无圆角。",
+      "source": {
+        "kind": "synthetic-text",
+        "rights": "project-authored"
+      },
+      "engineerApproved": false,
+      "expected": {
+        "bboxMm": {
+          "x": 120,
+          "y": 80,
+          "z": 25
+        },
+        "volumeMm3": 108692.03432050276,
+        "materialProbes": [
+          {
+            "point": [
+              0,
+              0,
+              5
+            ],
+            "inside": false
+          },
+          {
+            "point": [
+              0,
+              0,
+              18
+            ],
+            "inside": false
+          },
+          {
+            "point": [
+              15,
+              0,
+              18
+            ],
+            "inside": true
+          },
+          {
+            "point": [
+              30,
+              0,
+              18
+            ],
+            "inside": false
+          },
+          {
+            "point": [
+              -45,
+              -25,
+              5
+            ],
+            "inside": false
+          },
+          {
+            "point": [
+              -45,
+              25,
+              5
+            ],
+            "inside": false
+          },
+          {
+            "point": [
+              45,
+              -25,
+              5
+            ],
+            "inside": false
+          },
+          {
+            "point": [
+              45,
+              25,
+              5
+            ],
+            "inside": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "reference-l-profile",
+      "prompt": "按参考图生成平面L形板。所有尺寸mm。总宽100、总高100、厚8。XY轮廓顶点(0,0),(100,0),(100,40),(40,40),(40,100),(0,100)，底面Z=0。孔中心(20,80)、直径18，贯穿厚度。坐标原点在图像轮廓左下角，不居中移动。无凸台，无圆角倒角，保留图中孔。",
+      "image": "reference-l-profile.png",
+      "source": {
+        "kind": "synthetic-contour",
+        "rights": "project-authored"
+      },
+      "engineerApproved": false,
+      "expected": {
+        "bboxMm": {
+          "x": 100,
+          "y": 100,
+          "z": 8
+        },
+        "volumeMm3": 49164.24796047381,
+        "materialProbes": [
+          {
+            "point": [
+              20,
+              80,
+              4
+            ],
+            "inside": false
+          },
+          {
+            "point": [
+              35,
+              80,
+              4
+            ],
+            "inside": true
+          },
+          {
+            "point": [
+              80,
+              80,
+              4
+            ],
+            "inside": false
+          },
+          {
+            "point": [
+              80,
+              20,
+              4
+            ],
+            "inside": true
+          }
+        ]
+      }
+    }
+  ]
+}

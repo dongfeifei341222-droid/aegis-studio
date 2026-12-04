@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "1.0",
+  "documentId": "3a7ee20a-2f3e-527c-8edd-65c78cb743dc",
+  "units": "mm",
+  "coordinateSystem": "RH_Z_UP",
+  "tolerance": 0.01,
+  "template": "bracket",
+  "model": {
+    "width": 120.0,
+    "depth": 80.0,
+    "height": 8.0,
+    "wallHeight": 90.0,
+    "wallThickness": 8.0,
+    "radius": 6.0,
+    "holeDiameter": 10.0,
+    "holeCount": 4,
+    "spacingX": 80.0,
+    "spacingY": 40.0,
+    "ribCount": 2
+  },
+  "features": [
+    {
+      "id": "bc7f5fc4-996f-56f6-b843-4defae93a424",
+      "op": "create_sketch",
+      "label": "底板矩形轮廓（模板参数）",
+      "parentIds": [],
+      "parameters": {
+        "profile": "rectangle",
+        "width": 120.0,
+        "depth": 80.0
+      },
+      "references": [],
+      "state": "active"
+    },
+    {
+      "id": "932d2a1c-0b38-5c7b-921d-6edf2846eb3d",
+      "op": "extrude",
+      "label": "拉伸底板",
+      "parentIds": [
+        "bc7f5fc4-996f-56f6-b843-4defae93a424"
+      ],
+      "parameters": {
+        "distance": 8.0
+      },
+      "references": [],
+      "state": "active"
+    },
+    {
+      "id": "1f71fbc6-5f98-5153-a9f5-3a81d2becc1d",
+      "op": "extrude_wall",
+      "label": "融合立板",
+      "parentIds": [
+        "932d2a1c-0b38-5c7b-921d-6edf2846eb3d"
+      ],
+      "parameters": {
+        "wallHeight": 90.0,
+        "thickness": 8.0
+      },
+      "references": [],
+      "state": "active"
+    },
+    {
+      "id": "4c71c383-6efc-5fa1-914c-772e051bcd01",
+      "op": "rib",
+      "label": "融合三角加强筋",
+      "parentIds": [
+        "1f71fbc6-5f98-5153-a9f5-3a81d2becc1d"
+      ],
+      "parameters": {
+        "count": 2
+      },
+      "references": [],
+      "state": "active"
+    },
+    {
+      "id": "34b38b95-d955-54b2-8d02-09c8f4cef53c",
+      "op": "fillet",
+      "label": "底板边缘圆角",
+      "parentIds": [
+        "4c71c383-6efc-5fa1-914c-772e051bcd01"
+      ],
+      "parameters": {
+        "radius": 6.0
+      },
+      "references": [],
+      "state": "active"
+    },
+    {
+      "id": "8187a8b6-0e5d-57e7-8c65-484b178c36ef",
+      "op": "hole_wizard",
+      "label": "底板通孔阵列",
+      "parentIds": [
+        "34b38b95-d955-54b2-8d02-09c8f4cef53c"
+      ],
+      "parameters": {
+        "diameter": 10.0,
+        "count": 4,
+        "spacingX": 80.0,
+        "spacingY": 40.0,
+        "depth": "through"
+      },
+      "references": [],
+      "state": "active"
+    }
+  ]
+}

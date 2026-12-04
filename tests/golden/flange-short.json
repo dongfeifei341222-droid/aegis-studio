@@ -1,0 +1,171 @@
+{
+  "id": "flange-short",
+  "request": {
+    "template": "flange",
+    "model": {
+      "shaftLength": 120,
+      "shaftDiameter": 25,
+      "flangeDiameter": 70,
+      "flangeThickness": 10,
+      "keyWidth": 6,
+      "keyDepth": 3,
+      "keyLength": 40
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "solidCount": 1,
+    "bboxMm": {
+      "x": 70,
+      "y": 70,
+      "z": 120
+    },
+    "meshBBoxToleranceMm": 0.1,
+    "stepBBoxToleranceMm": 0.05,
+    "stepVolumeRelativeTolerance": 0.001,
+    "probes": [
+      {
+        "label": "shaft center",
+        "pointMm": [
+          0,
+          0,
+          60.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "near-end shaft core",
+        "pointMm": [
+          0,
+          0,
+          5.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "keyway midsection",
+        "pointMm": [
+          0,
+          11.0,
+          60.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 1 at z 5.0",
+        "pointMm": [
+          23.75,
+          0.0,
+          5.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 2 at z 5.0",
+        "pointMm": [
+          11.875000000000002,
+          20.568103339880416,
+          5.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 3 at z 5.0",
+        "pointMm": [
+          -11.874999999999995,
+          20.56810333988042,
+          5.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 4 at z 5.0",
+        "pointMm": [
+          -23.75,
+          2.9085361479749637e-15,
+          5.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 5 at z 5.0",
+        "pointMm": [
+          -11.87500000000001,
+          -20.568103339880413,
+          5.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 6 at z 5.0",
+        "pointMm": [
+          11.875000000000002,
+          -20.568103339880416,
+          5.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 1 at z 115.0",
+        "pointMm": [
+          23.75,
+          0.0,
+          115.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 2 at z 115.0",
+        "pointMm": [
+          11.875000000000002,
+          20.568103339880416,
+          115.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 3 at z 115.0",
+        "pointMm": [
+          -11.874999999999995,
+          20.56810333988042,
+          115.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 4 at z 115.0",
+        "pointMm": [
+          -23.75,
+          2.9085361479749637e-15,
+          115.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 5 at z 115.0",
+        "pointMm": [
+          -11.87500000000001,
+          -20.568103339880413,
+          115.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "circular bore 6 at z 115.0",
+        "pointMm": [
+          11.875000000000002,
+          -20.568103339880416,
+          115.0
+        ],
+        "inside": false
+      }
+    ],
+    "meshVolumeRelativeTolerance": 0.005
+  },
+  "purpose": "Short shaft with narrower shallow keyway.",
+  "suite": "phase1-initial"
+}

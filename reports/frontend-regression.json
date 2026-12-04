@@ -1,0 +1,82 @@
+{
+  "suite": "Aegis real-inline-script frontend behavior regression",
+  "generatedAt": "2026-10-21T20:01:27.732Z",
+  "runtime": "v24.14.0",
+  "source": "index.html",
+  "sourceSha256": "f94156fd7b91222d0bf41555edc220afd95a945d0e79faaeb0cfdf73f0798639",
+  "method": "Node vm, original inline functions and DOM renderers, minimal DOM rejecting HTML sinks, controlled fetch and virtual timers; only Three.js startup replaced",
+  "limitations": [
+    "No real browser layout, WebGL rendering, browser event propagation, or server geometry is tested"
+  ],
+  "total": 13,
+  "passed": 13,
+  "failed": 0,
+  "durationMs": 99,
+  "results": [
+    {
+      "name": "showPlan renders hostile prompt, label and parameters as text",
+      "status": "passed",
+      "durationMs": 13
+    },
+    {
+      "name": "openDesign renders hostile persisted feature label without HTML sinks",
+      "status": "passed",
+      "durationMs": 14
+    },
+    {
+      "name": "late plan response cannot reopen plan after openDesign wins",
+      "status": "passed",
+      "durationMs": 6
+    },
+    {
+      "name": "late document validation cannot replace a newer opened document",
+      "status": "passed",
+      "durationMs": 8
+    },
+    {
+      "name": "late previous plan cannot enable button while the newer plan is pending",
+      "status": "passed",
+      "durationMs": 4
+    },
+    {
+      "name": "a rejected opened document leaves the currently built design intact",
+      "status": "passed",
+      "durationMs": 5
+    },
+    {
+      "name": "late previous build response cannot overwrite parameter rebuild",
+      "status": "passed",
+      "durationMs": 9
+    },
+    {
+      "name": "late previous replan cannot submit a build for stale parameters",
+      "status": "passed",
+      "durationMs": 5
+    },
+    {
+      "name": "parameter rebuild preserves document identity, tolerance and custom labels",
+      "status": "passed",
+      "durationMs": 7
+    },
+    {
+      "name": "undo and redo preserve metadata while rebuilding the restored dimensions",
+      "status": "passed",
+      "durationMs": 8
+    },
+    {
+      "name": "plan timeout restores button and allows a later successful retry",
+      "status": "passed",
+      "durationMs": 3
+    },
+    {
+      "name": "build timeout clears busy state, blocks save and allows later rebuild",
+      "status": "passed",
+      "durationMs": 5
+    },
+    {
+      "name": "a failed feature is displayed as failed and has no save or export links",
+      "status": "passed",
+      "durationMs": 7
+    }
+  ]
+}

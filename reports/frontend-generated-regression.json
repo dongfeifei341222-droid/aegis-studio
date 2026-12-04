@@ -1,0 +1,211 @@
+{
+  "suite": "Aegis generated CAD UI behavior",
+  "source": "index.html",
+  "sourceSha256": "94256410131817041923e1d411bc5639d4efc817806580303b0ffb12d9283dc7",
+  "generatedAt": "2026-10-16T08:12:26.432Z",
+  "total": 49,
+  "passed": 49,
+  "failed": 0,
+  "durationMs": 258,
+  "limitations": [
+    "Minimal DOM; does not test actual WebGL, browser layout, image decode, or CAD kernel"
+  ],
+  "results": [
+    {
+      "name": "planning can be cancelled and late results cannot reopen the review",
+      "status": "passed"
+    },
+    {
+      "name": "screw options submit the user choices to local geometry without changing the prompt",
+      "status": "passed"
+    },
+    {
+      "name": "screw controls disable irrelevant fields and keep independent part drafts",
+      "status": "passed"
+    },
+    {
+      "name": "screw options refuse missing partial length and do not discard attached images",
+      "status": "passed"
+    },
+    {
+      "name": "planning timeout restores controls and leaves an actionable error",
+      "status": "passed"
+    },
+    {
+      "name": "empty first run does not construct a predefined part",
+      "status": "passed"
+    },
+    {
+      "name": "main flow sends description to generation endpoint without template selection",
+      "status": "passed"
+    },
+    {
+      "name": "image upload is forwarded together with description and can be removed",
+      "status": "passed"
+    },
+    {
+      "name": "unsupported image and image over 8 MiB fail before any request",
+      "status": "passed"
+    },
+    {
+      "name": "offline contour mode forwards image without claiming arbitrary photo reconstruction",
+      "status": "passed"
+    },
+    {
+      "name": "local contour evidence confirms the reference image was used",
+      "status": "passed"
+    },
+    {
+      "name": "clarification plan renders questions and assumptions as text and blocks execution",
+      "status": "passed"
+    },
+    {
+      "name": "complex plan keeps action footer outside scrolling content and labels only uncertain dimensions",
+      "status": "passed"
+    },
+    {
+      "name": "generic parameter rebuild uses original graph and metadata instead of replanning a template",
+      "status": "passed"
+    },
+    {
+      "name": "generic inspector exposes referenced inputs and hides unused or derived metadata",
+      "status": "passed"
+    },
+    {
+      "name": "derived coordinate exposes original input dependency without allowing direct computed edit",
+      "status": "passed"
+    },
+    {
+      "name": "sampled contour dimensions remain visibly read-only after save and reopen",
+      "status": "passed"
+    },
+    {
+      "name": "generic undo and redo rebuild original dimensions and graph",
+      "status": "passed"
+    },
+    {
+      "name": "late generated plan cannot reopen after new design clears input",
+      "status": "passed"
+    },
+    {
+      "name": "generation request timeout remains pending for long AI work then permits retry",
+      "status": "passed"
+    },
+    {
+      "name": "successful generation after provider failure clears previous error and toast",
+      "status": "passed"
+    },
+    {
+      "name": "DeepSeek configuration produces an honest cloud disclosure for image upload",
+      "status": "passed"
+    },
+    {
+      "name": "DeepSeek connection clears password input immediately and stores no browser secret",
+      "status": "passed"
+    },
+    {
+      "name": "failed DeepSeek settings keep password empty and show recovery text",
+      "status": "passed"
+    },
+    {
+      "name": "generated jobs poll until completed and show a cancellable computing state",
+      "status": "passed"
+    },
+    {
+      "name": "selection edit keeps the last successful mesh visible until atomic replacement",
+      "status": "passed"
+    },
+    {
+      "name": "cancel generated job terminates its server job and ignores subsequent state",
+      "status": "passed"
+    },
+    {
+      "name": "late accepted job is immediately cancelled after a new design invalidates submission",
+      "status": "passed"
+    },
+    {
+      "name": "repeated build clicks do not create duplicate generated jobs",
+      "status": "passed"
+    },
+    {
+      "name": "generic request timeout reports failure and requests process cancellation",
+      "status": "passed"
+    },
+    {
+      "name": "first cloud execution repairs real kernel failure once using immutable original context",
+      "status": "passed"
+    },
+    {
+      "name": "text-only cloud repair is allowed but repeated kernel failure never loops",
+      "status": "passed"
+    },
+    {
+      "name": "automatic repair preserves assumptions and hostile warning text in inspector",
+      "status": "passed"
+    },
+    {
+      "name": "repair clarification questions stop rebuilding and preserve blocked execution",
+      "status": "passed"
+    },
+    {
+      "name": "local and manually opened documents never trigger cloud kernel repair",
+      "status": "passed"
+    },
+    {
+      "name": "worker timeout and model errors never trigger geometry repair",
+      "status": "passed"
+    },
+    {
+      "name": "new part keeps built geometry, export links and editable parameters of previous part",
+      "status": "passed"
+    },
+    {
+      "name": "opening two copies creates independent directory entries and selects features in the correct part",
+      "status": "passed"
+    },
+    {
+      "name": "part histories stay independent across parameter edits, switches and undo",
+      "status": "passed"
+    },
+    {
+      "name": "reference image, draft prompt and unbuilt plan return with their own part",
+      "status": "passed"
+    },
+    {
+      "name": "per-part expansion and expand-all leave selection and model unchanged",
+      "status": "passed"
+    },
+    {
+      "name": "switching during kernel work cancels the job and rejects late geometry for another part",
+      "status": "passed"
+    },
+    {
+      "name": "switching cancels unsent parameter rebuild without rebuilding the newly selected part",
+      "status": "passed"
+    },
+    {
+      "name": "late model and open validation cannot replace a switched part",
+      "status": "passed"
+    },
+    {
+      "name": "failed feature status in inactive part stays local and labels remain safe text",
+      "status": "passed"
+    },
+    {
+      "name": "new generation aborts in-flight repair and ignores a late repair response",
+      "status": "passed"
+    },
+    {
+      "name": "existing smooth standard screw gets real geometry in the same part and can undo",
+      "status": "passed"
+    },
+    {
+      "name": "rejected thread conversion keeps the original geometry and gives a reason",
+      "status": "passed"
+    },
+    {
+      "name": "late thread conversion cannot alter another part or an edited document",
+      "status": "passed"
+    }
+  ]
+}

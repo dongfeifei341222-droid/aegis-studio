@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "2.0",
+  "documentId": "00000000-0000-4000-8000-000000000001",
+  "name": "矩形盲槽底板",
+  "units": "mm",
+  "coordinateSystem": "RH_Z_UP",
+  "tolerance": 0.01,
+  "parameters": {
+    "length": 60.0,
+    "width": 40.0,
+    "thickness": 8.0,
+    "slotLength": 20.0,
+    "slotWidth": 12.0,
+    "slotDepth": 4.0
+  },
+  "parameterExpressions": {
+    "slotToolHeight": {
+      "op": "add",
+      "args": [
+        "$slotDepth",
+        2
+      ]
+    },
+    "slotToolZ": {
+      "op": "subtract",
+      "args": [
+        "$thickness",
+        "$slotDepth"
+      ]
+    }
+  },
+  "readOnlyParameters": [],
+  "features": [
+    {
+      "id": "base",
+      "op": "box",
+      "label": "底板",
+      "inputs": [],
+      "params": {
+        "width": "$length",
+        "depth": "$width",
+        "height": "$thickness",
+        "position": [
+          0,
+          0,
+          0
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "slotTool",
+      "op": "box",
+      "label": "盲槽刀具",
+      "inputs": [],
+      "params": {
+        "width": "$slotLength",
+        "depth": "$slotWidth",
+        "height": "$slotToolHeight",
+        "position": [
+          0,
+          0,
+          "$slotToolZ"
+        ]
+      },
+      "suppressed": false
+    },
+    {
+      "id": "part",
+      "op": "cut",
+      "label": "开槽底板",
+      "inputs": [
+        "base",
+        "slotTool"
+      ],
+      "params": {},
+      "suppressed": false
+    }
+  ],
+  "outputId": "part"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "bracket-radius-limit",
+  "request": {
+    "template": "bracket",
+    "model": {
+      "radius": 40
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "kind": "schema",
+    "httpStatus": 422,
+    "status": "error",
+    "diagnosticCode": "PARAM_OUT_OF_RANGE",
+    "requireFeatureId": true,
+    "operation": "fillet",
+    "field": "model.radius"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "circular-pattern-05",
+  "document": {
+    "schemaVersion": "2.0",
+    "documentId": "fdd9a8ad-8257-4ee5-9cbf-d294830966d9",
+    "name": "generated bolt circle",
+    "units": "mm",
+    "coordinateSystem": "RH_Z_UP",
+    "tolerance": 0.01,
+    "parameters": {},
+    "features": [
+      {
+        "id": "disc",
+        "op": "cylinder",
+        "label": "disc",
+        "params": {
+          "diameter": 80,
+          "height": 10
+        },
+        "inputs": [],
+        "suppressed": false
+      },
+      {
+        "id": "hole",
+        "op": "cylinder",
+        "label": "hole",
+        "params": {
+          "diameter": 6,
+          "height": 14,
+          "position": [
+            32,
+            0,
+            -2
+          ]
+        },
+        "inputs": [],
+        "suppressed": false
+      },
+      {
+        "id": "holes",
+        "op": "circular_pattern",
+        "label": "holes",
+        "params": {
+          "count": 10,
+          "axis": "Z",
+          "center": [
+            0,
+            0,
+            0
+          ]
+        },
+        "inputs": [
+          "hole"
+        ],
+        "suppressed": false
+      },
+      {
+        "id": "finished",
+        "op": "cut",
+        "label": "finished",
+        "params": {},
+        "inputs": [
+          "disc",
+          "holes"
+        ],
+        "suppressed": false
+      }
+    ],
+    "outputId": "finished"
+  },
+  "expected": {
+    "volumeMm3": 47438.04906920588
+  }
+}

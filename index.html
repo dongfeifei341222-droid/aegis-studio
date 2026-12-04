@@ -1,0 +1,1367 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aegis Studio — 从描述和参考图生成 CAD</title>
+  <meta name="description" content="从描述和参考图生成可编辑的 CAD 建模步骤与 STEP 文件" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      .sketch-toolbar{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}.sketch-toolbar .ghost-btn{min-height:30px;font-size:11px;padding:0 8px}.sketch-toolbar .ghost-btn:disabled{opacity:.45;cursor:not-allowed}.sketch-canvas-panel{position:absolute;inset:64px 14px 82px;z-index:3;display:none;border:1px solid var(--line2);border-radius:10px;background:#fbfdfb;overflow:hidden}.sketch-canvas-panel.show{display:block}.sketch-canvas-head{height:34px;padding:0 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted)}#sketchCanvas{display:block;width:100%;height:calc(100% - 34px);cursor:crosshair;touch-action:none;background:linear-gradient(rgba(35,92,83,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(35,92,83,.055) 1px,transparent 1px),#fbfdfb;background-size:24px 24px}.sketch-list{display:grid;gap:5px;margin:10px 0;max-height:180px;overflow:auto}.sketch-list button{min-height:30px;padding:6px;text-align:left;border:1px solid var(--line);border-radius:5px;background:#fff;font-size:11px;overflow-wrap:anywhere}.sketch-list button[aria-pressed="true"]{background:#e2f2ee;border-color:var(--teal)}.sketch-list .constraint-row{display:flex;align-items:center;gap:5px;font-size:11px}.constraint-row>span{flex:1;overflow-wrap:anywhere}.constraint-row[data-failed="true"]{color:var(--danger)}.sketch-label{display:block;margin:10px 0 4px;font-size:11px;color:var(--muted)}#sketchControls>input,#sketchControls>select{width:100%;min-height:32px;padding:5px;border:1px solid var(--line2);border-radius:5px;background:#fff;font-size:12px;color:var(--ink)}.viewport.sketch-mode .command-dock,.viewport.sketch-mode .viewport-tools,.viewport.sketch-mode .view-cube,.viewport.sketch-mode .canvas-empty{display:none}.viewport.sketch-mode .sketch-canvas-panel{bottom:48px}#sketchStatus{overflow-wrap:anywhere}
+:root{--ink:#16252a;--muted:#6f8588;--muted2:#9aa9a9;--paper:#f4f7f5;--panel:#fbfcfa;--panel2:#eef3f0;--line:#dce6e1;--line2:#c9d8d1;--teal:#087f76;--teal2:#12a894;--orange:#cc7348;--blue:#3874a8;--danger:#bb4d4d;--shadow:0 14px 35px rgba(0,0,0,.12);--r:10px}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,"Segoe UI",sans-serif;overflow:hidden}button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}.app-shell{height:100%;display:grid;grid-template-rows:58px minmax(0,1fr) 30px}.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid var(--line);background:rgba(251,252,250,.96);z-index:5}.brand{display:flex;align-items:center;gap:10px;min-width:210px}.brand-mark{width:28px;height:28px;border:1.5px solid var(--teal);border-radius:7px;display:grid;place-items:center;position:relative}.brand-mark:before,.brand-mark:after{content:"";position:absolute;background:var(--teal)}.brand-mark:before{width:14px;height:2px;transform:rotate(-45deg)}.brand-mark:after{width:2px;height:14px;transform:rotate(-45deg)}.brand-name{font-size:14px;font-weight:800;letter-spacing:-.04em}.brand-name span{color:var(--teal)}.brand-sub{color:var(--muted);font:9px "DM Mono",monospace;letter-spacing:.1em;margin-top:1px}.top-actions{display:flex;align-items:center;gap:6px}.project-label{font:10px "DM Mono",monospace;color:var(--muted);letter-spacing:.04em}.top-divider{height:20px;width:1px;background:var(--line);margin:0 5px}.icon-btn,.ghost-btn,.solid-btn{height:30px;border-radius:7px;border:1px solid var(--line2);background:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.16s ease;font-size:11px}.icon-btn{width:30px;padding:0;color:var(--muted)}.icon-btn:hover,.ghost-btn:hover{border-color:var(--teal2);color:var(--teal);background:#f4fbf8}.solid-btn{padding:0 12px;background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}.solid-btn:hover{background:#076e67;transform:translateY(-1px)}.workspace{min-height:0;display:grid;grid-template-columns:205px minmax(0,1fr) 238px}.panel{min-height:0;background:var(--panel)}.left-panel{border-right:1px solid var(--line);display:flex;flex-direction:column}.right-panel{border-left:1px solid var(--line);display:flex;flex-direction:column}.panel-head{height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 13px;border-bottom:1px solid var(--line)}.panel-title{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.panel-count{color:var(--muted);font:9px "DM Mono",monospace}.doc-card{padding:13px;border-bottom:1px solid var(--line)}.doc-row{display:flex;justify-content:space-between;align-items:center}.doc-name{font-size:12px;font-weight:700}.doc-meta{display:flex;align-items:center;gap:6px;margin-top:7px;color:var(--muted);font:9px "DM Mono",monospace}.live-dot{width:6px;height:6px;border-radius:50%;background:var(--teal2);box-shadow:0 0 0 3px rgba(18,168,148,.12)}.tree-wrap{min-height:0;overflow:auto;padding:12px 8px}.tree-section{padding:2px 8px 8px;color:var(--muted2);font:9px "DM Mono",monospace;letter-spacing:.1em}.tree-node{width:100%;display:flex;align-items:center;gap:7px;border:0;border-radius:7px;background:transparent;padding:8px 7px;text-align:left;color:var(--muted);position:relative}.tree-node:hover{background:var(--panel2);color:var(--ink)}.tree-node.active{background:#e2f2ee;color:var(--ink)}.tree-node.active:before{content:"";position:absolute;left:0;top:5px;bottom:5px;width:3px;background:var(--teal);border-radius:0 3px 3px 0}.tree-node.indent-1{padding-left:23px}.node-chevron{width:9px;color:var(--muted2);font-size:10px}.node-icon{width:18px;height:18px;border:1px solid currentColor;border-radius:5px;display:grid;place-items:center;font-size:9px;flex:none}.node-icon.body{color:var(--teal);border-radius:50%}.node-icon.sketch{color:var(--orange)}.node-icon.feature{color:var(--blue)}.node-icon.detail{color:#9b5b9c}.node-copy{min-width:0;flex:1}.node-name{display:block;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.node-type{display:block;color:var(--muted2);font:8px "DM Mono",monospace;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.node-state{width:5px;height:5px;border-radius:50%;background:var(--teal2);flex:none}.left-foot{border-top:1px solid var(--line);padding:9px 13px;display:flex;justify-content:space-between;color:var(--muted2);font:8px "DM Mono",monospace}.viewport{min-width:0;position:relative;overflow:hidden;background:linear-gradient(rgba(35,92,83,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(35,92,83,.055) 1px,transparent 1px),radial-gradient(circle at 50% 40%,#fff,transparent 62%),#edf2ef;background-size:32px 32px,32px 32px,auto}.viewport:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 48%,rgba(32,65,63,.1) 100%)}#canvas-wrap{position:absolute;inset:0}.view-topline{position:absolute;top:14px;left:17px;right:17px;display:flex;align-items:flex-start;justify-content:space-between;z-index:2;pointer-events:none}.view-kicker{color:var(--muted);font:8px "DM Mono",monospace;letter-spacing:.1em}.view-title{font-size:15px;font-weight:800;letter-spacing:-.03em;margin-top:3px}.view-meta{display:flex;gap:5px}.view-meta .pill{border:1px solid var(--line2);background:rgba(255,255,255,.75);padding:5px 7px;border-radius:5px;color:var(--muted);font:8px "DM Mono",monospace}.viewport-tools{position:absolute;top:77px;left:16px;z-index:2;display:flex;flex-direction:column;gap:5px}.viewport-tools .icon-btn{background:rgba(255,255,255,.82);box-shadow:0 4px 12px rgba(0,0,0,.08)}.view-cube{position:absolute;top:76px;right:16px;width:60px;height:60px;z-index:2;pointer-events:none}.cube{width:34px;height:34px;position:absolute;left:12px;top:13px;transform:rotate(30deg) skewY(-8deg);border:1px solid rgba(8,127,118,.55);background:rgba(18,168,148,.14);box-shadow:10px 10px 0 -1px rgba(18,168,148,.12),10px 10px 0 0 rgba(8,127,118,.22)}.cube:before{content:"TOP";position:absolute;top:-19px;left:4px;transform:skewY(8deg) rotate(-30deg);color:var(--teal);font:7px "DM Mono",monospace}.cube:after{content:"FRONT";position:absolute;bottom:-20px;right:-14px;transform:skewY(8deg) rotate(-30deg);color:var(--muted);font:7px "DM Mono",monospace}.selection-chip{position:absolute;left:16px;bottom:15px;z-index:2;padding:7px 9px;background:rgba(255,255,255,.86);border:1px solid var(--line2);border-radius:6px;color:var(--muted);font:9px "DM Mono",monospace;box-shadow:0 4px 14px rgba(0,0,0,.08)}.selection-chip strong{color:var(--teal);font-weight:600}.view-stats{position:absolute;right:16px;bottom:15px;z-index:2;display:flex;gap:5px}.stat-pill{padding:6px 7px;border:1px solid var(--line2);background:rgba(255,255,255,.84);border-radius:6px;color:var(--muted);font:8px "DM Mono",monospace}.stat-pill b{color:var(--ink);font-weight:600}.right-scroll{min-height:0;overflow:auto}.inspector-section{padding:14px 13px;border-bottom:1px solid var(--line)}.section-label{display:flex;justify-content:space-between;align-items:center;color:var(--muted2);font:8px "DM Mono",monospace;letter-spacing:.1em;margin-bottom:10px}.selection-head{display:flex;align-items:center;gap:9px}.selection-symbol{width:30px;height:30px;display:grid;place-items:center;border:1px solid #b6ddd3;border-radius:8px;background:#e4f5f1;color:var(--teal);font-size:13px}.selection-name{font-size:13px;font-weight:800;letter-spacing:-.02em}.selection-type{color:var(--muted);font:9px "DM Mono",monospace;margin-top:3px}.param-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.param{border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px}.param.full{grid-column:1/-1}.param.invalid{border-color:#e0aaaa;background:#fff7f7}.param label{display:block;color:var(--muted);font:8px "DM Mono",monospace;margin-bottom:4px}.param-control{display:flex;align-items:center;gap:4px}.param input,.param select{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:11px "DM Mono",monospace}.param input:focus,.param select:focus{color:var(--teal)}.param input:invalid{color:var(--danger)}.param-unit{color:var(--muted2);font:8px "DM Mono",monospace}.hint{color:var(--muted);line-height:1.6;font-size:10px}.status-row{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font:9px "DM Mono",monospace}.status-ok{display:flex;align-items:center;gap:5px;color:var(--teal)}.status-ok:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal2)}.status-warn{color:var(--danger)}.diagnostics-list{display:flex;flex-direction:column;gap:5px;margin-top:10px}.diagnostic-item{display:flex;gap:6px;align-items:flex-start;padding:6px 7px;border-radius:6px;background:#fff7f0;border:1px solid #efd6bf;color:#9a5a33;font-size:9px;line-height:1.4}.diagnostic-item:before{content:"!";width:14px;height:14px;display:grid;place-items:center;border-radius:50%;background:#f2c8a9;color:#8a4c2a;font:700 9px "DM Mono",monospace;flex:none}.diagnostic-item.ok{background:#eef9f5;border-color:#cbe4dc;color:var(--teal)}.diagnostic-item.ok:before{content:"✓";background:#cdeee5;color:var(--teal)}.export-links{display:flex;gap:5px;margin-top:8px}.export-links a{display:inline-flex;padding:4px 6px;border:1px solid #b9ddd4;border-radius:4px;color:var(--teal);font:8px "DM Mono",monospace;text-decoration:none;background:#fff}.export-links a:hover{background:#e7f6f2}.api-note{padding:10px;border:1px solid #cbe4dc;background:#eef9f5;border-radius:7px;color:var(--muted);line-height:1.55;font-size:9px}.api-note strong{color:var(--teal)}.command-dock{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:min(650px,calc(100% - 32px));z-index:4}.command-card{border:1px solid var(--line2);background:rgba(255,255,255,.93);border-radius:10px;box-shadow:var(--shadow);overflow:hidden;backdrop-filter:blur(10px)}.command-row{display:flex;gap:8px;align-items:flex-end;padding:9px}.command-icon{width:30px;height:30px;border:1px solid #b9ddd4;border-radius:7px;display:grid;place-items:center;color:var(--teal);background:#e7f6f2;flex:none}.command-input-wrap{min-width:0;flex:1}.command-input-wrap textarea{width:100%;resize:none;min-height:32px;max-height:76px;padding:6px 2px 2px;border:0;outline:0;background:transparent;color:var(--ink);font-size:11px;line-height:1.45}.command-input-wrap textarea::placeholder{color:var(--muted2)}.command-foot{display:flex;justify-content:space-between;align-items:center;padding:0 11px 8px 48px;color:var(--muted2);font:8px "DM Mono",monospace}.command-hint{display:flex;gap:9px}.kbd{padding:2px 4px;border:1px solid var(--line);border-radius:3px;color:var(--muted)}.plan-dock{position:absolute;left:50%;top:74px;transform:translateX(-50%);width:min(600px,calc(100% - 34px));z-index:4;display:none}.plan-dock.show{display:block;animation:rise .2s ease}.plan-card{border:1px solid #e6c9aa;background:rgba(255,252,247,.97);border-radius:10px;box-shadow:var(--shadow);overflow:hidden;max-height:min(68vh,560px);display:flex;flex-direction:column}.plan-head{padding:10px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);flex:none}.plan-title{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800}.plan-badge{color:var(--orange);font:8px "DM Mono",monospace;letter-spacing:.08em}.plan-meta{color:var(--muted2);font:8px "DM Mono",monospace;letter-spacing:.06em;margin-left:3px}.plan-body{padding:10px 12px;overflow:auto}.plan-prompt{color:var(--muted);font-size:10px;margin-bottom:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.action-list{display:grid;gap:6px}.action-chip{border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 8px;display:grid;grid-template-columns:25px minmax(0,1fr) auto;gap:8px;align-items:center;color:var(--ink);font-size:9px;transition:border-color .16s ease,background .16s ease}.action-chip:hover{border-color:#b8d9d2;background:#fbfffd}.action-index{width:22px;height:22px;display:grid;place-items:center;border-radius:6px;background:#edf8f5;color:var(--teal);font:9px "DM Mono",monospace}.action-main{min-width:0}.action-label{display:block;font-size:10px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.action-op{display:block;color:var(--muted2);font:8px "DM Mono",monospace;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.action-summary{color:var(--muted);font:8px "DM Mono",monospace;white-space:nowrap;text-align:right;max-width:190px;overflow:hidden;text-overflow:ellipsis}.action-status{width:6px;height:6px;border-radius:50%;background:var(--teal2);box-shadow:0 0 0 3px rgba(18,168,148,.1);flex:none}.plan-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:10px}@keyframes rise{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}.statusbar{display:flex;justify-content:space-between;align-items:center;padding:0 12px;border-top:1px solid var(--line);background:var(--panel);color:var(--muted);font:8px "DM Mono",monospace}.status-left,.status-right{display:flex;align-items:center;gap:13px}.status-left span,.status-right span{display:flex;align-items:center;gap:5px}.toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-12px);opacity:0;pointer-events:none;z-index:20;padding:8px 12px;border:1px solid #b9ddd4;background:#eef9f5;color:var(--teal);border-radius:7px;font-size:10px;box-shadow:var(--shadow);transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}:focus-visible{outline:2px solid var(--teal2);outline-offset:2px}::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#c5d5cf;border-radius:8px}::-webkit-scrollbar-track{background:transparent}@media(max-width:640px){body{overflow:auto}.app-shell{height:auto;min-height:100vh;grid-template-rows:58px auto 30px}.workspace{min-height:900px;grid-template-columns:1fr;grid-template-rows:210px 600px auto}.left-panel{border-right:0;border-bottom:1px solid var(--line)}.right-panel{border-left:0;border-top:1px solid var(--line)}.tree-wrap{display:flex;gap:4px;overflow:auto}.tree-section{display:none}.tree-node{min-width:155px}.brand-sub,.project-label{display:none}.viewport{min-height:600px}.top-actions .ghost-btn{font-size:0;padding:0;width:30px}.top-actions .ghost-btn::after{content:"＋";font-size:16px}.top-actions .solid-btn{padding:0 9px;font-size:10px}}
+#cancelPlanBtn[hidden]{display:none}
+.screw-options{padding:12px;border-top:1px solid var(--line);max-height:340px;overflow:auto;background:var(--panel)}
+.screw-options[hidden]{display:none}.screw-options-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-size:12px}
+.screw-options-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.screw-options-grid label{display:grid;gap:5px;min-width:0;color:var(--ink);font-size:11px}
+.screw-options-grid input,.screw-options-grid select{min-width:0;width:100%;padding:7px;border:1px solid var(--line2);border-radius:5px;background:#fff;color:var(--ink);font:inherit}
+.screw-options-grid input:disabled,.screw-options-grid select:disabled{opacity:.55;background:var(--bg)}
+.screw-options p{font-size:11px;color:var(--muted);margin:10px 0 0;line-height:1.5}
+@media(max-width:640px){.screw-options-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.screw-options-grid input,.screw-options-grid select{font-size:16px}.screw-options{max-height:320px}}
+</style><style>
+.library-label{margin-top:13px;padding-top:10px;border-top:1px solid var(--line);color:var(--muted2);font:8px "DM Mono",monospace;letter-spacing:.1em}.template-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:7px}.template-btn{min-width:0;padding:7px 4px 6px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}.template-btn:hover,.template-btn.active{border-color:#a7d5c8;background:#eef9f5;color:var(--teal)}.template-btn span{font-size:15px;line-height:16px}.template-btn b{font-size:8px}.template-btn small{font:7px "DM Mono",monospace;color:var(--muted2);white-space:nowrap}.example-row{display:flex;align-items:center;gap:5px;padding:0 10px 8px;overflow:auto}.example-label{flex:none;color:var(--muted2);font:8px "DM Mono",monospace;letter-spacing:.08em}.example-chip{flex:none;border:1px solid var(--line);background:#f7faf8;color:var(--muted);border-radius:5px;padding:4px 7px;font-size:8px}.example-chip:hover{border-color:#a7d5c8;color:var(--teal);background:#eef9f5}
+button:disabled{opacity:.5;cursor:default;transform:none}.param input:disabled,.param select:disabled{opacity:.55;cursor:default}.node-state{width:14px;height:14px;background:transparent;color:var(--muted);font-size:12px;text-align:center;border-radius:3px}.tree-node[data-state="succeeded"] .node-state{color:var(--teal)}.tree-node[data-state="failed"]{background:#fff0ee;color:#973535}.tree-node[data-state="failed"] .node-state{color:#973535;background:#f9dcd7;font-weight:700}.tree-node[data-state="suppressed"]{opacity:.6}.tree-node[data-state="suppressed"] .node-name{text-decoration:line-through}.diagnostic-item{font-size:11px;overflow-wrap:anywhere;text-align:left;white-space:normal;width:100%}.top-actions{flex-wrap:wrap}.api-note{font-size:11px}.small-label{font-size:11px;color:var(--muted)}.param label{font-size:10px}.param input{font-size:12px}.view-kicker{display:none}.topbar .small-label{display:none}::selection{background:#b7e7d8;color:var(--ink)}
+:root{--muted:#53666a;--muted2:#5e7476}.selection-chip{top:49px;bottom:auto;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.view-stats{top:49px;bottom:auto}.node-name{font-size:11px}.node-type{font-size:9px}.section-label{font-size:9px}.hint{font-size:11px}.status-row{gap:7px;flex-wrap:wrap}.icon-btn,.ghost-btn,.solid-btn{font-size:12px}.command-input-wrap textarea{font-size:12px}.tree-node:hover .node-state{opacity:1}.live-dot,.action-status{box-shadow:none}.viewport-tools .icon-btn,.selection-chip{box-shadow:0 4px 12px rgba(0,0,0,.07)}
+@media(max-width:640px){.topbar{padding:0 8px;gap:8px;height:auto;min-height:86px;flex-wrap:wrap}.app-shell{grid-template-rows:auto auto 30px}.brand{min-width:180px}.top-actions{padding-bottom:8px;gap:4px}.top-actions .ghost-btn{font-size:11px;width:auto;padding:0 7px}.top-actions .ghost-btn::after{content:none}.command-input-wrap textarea{font-size:16px}.param input,.param select{font-size:16px}.command-hint,.example-label{display:none}.selection-chip{top:auto;bottom:151px;font-size:11px;max-width:70%}.view-stats{top:auto;bottom:184px;left:16px;right:auto}.tree-node{min-width:180px}.view-meta{gap:3px}.view-meta .pill{font-size:9px}.view-title{font-size:14px}.status-right{display:none}.statusbar{font-size:9px}.plan-card{max-height:420px}.action-chip{grid-template-columns:25px minmax(0,1fr)}.action-summary{grid-column:2;text-align:left;max-width:100%}}
+</style>
+<style>
+.workspace{grid-template-columns:210px minmax(0,1fr) 258px}.command-dock{width:min(720px,calc(100% - 32px))}.command-input-wrap textarea{min-height:58px;max-height:120px;font-size:13px}.command-row{align-items:center}.command-icon{display:none}.command-foot{padding:0 12px 10px;gap:12px;flex-wrap:wrap;font:11px Manrope,"Segoe UI",sans-serif}.generation-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px 10px;border-top:1px solid var(--line)}.provider-select{max-width:180px;border:1px solid var(--line2);border-radius:6px;background:#fff;padding:5px 7px;color:var(--ink);font-size:11px}.generation-source{font-size:10px;line-height:1.5;color:var(--muted);min-width:0;flex:1;overflow-wrap:anywhere}.image-upload{padding:0 9px;font-size:11px;flex:none}.reference-preview{display:none;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--panel2)}.reference-preview.show{display:flex}.reference-preview img{width:64px;height:54px;object-fit:contain;background:#fff;border-radius:5px}.reference-copy{min-width:0;flex:1;font-size:11px;line-height:1.5;color:var(--muted)}.reference-name{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.reference-error{padding:0 12px 6px;color:var(--danger);font-size:11px;line-height:1.5}.reference-error:empty{display:none}.canvas-empty{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);max-width:360px;width:calc(100% - 100px);text-align:center;z-index:2;pointer-events:none}.canvas-empty h1{font-size:24px;font-weight:700;letter-spacing:-.025em;margin:0 0 10px}.canvas-empty p{font-size:13px;line-height:1.8;color:var(--muted);margin:0}.canvas-empty.hidden{display:none}.plan-notes{font-size:12px;line-height:1.65;color:var(--muted);margin:0 0 12px}.plan-notes:empty{display:none}.plan-note{padding:7px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.plan-note strong{display:block;color:var(--ink);font-weight:700}.plan-note.warning{color:#895329}.plan-note.missing{color:var(--danger)}.plan-prompt{white-space:normal;overflow-wrap:anywhere;font-size:12px}.plan-badge,.plan-meta{font:10px Manrope,"Segoe UI",sans-serif;letter-spacing:0}.plan-body{padding:12px 14px}.action-op,.action-summary{font-size:10px}.action-label{font-size:12px}.plan-actions{position:sticky;bottom:-12px;background:#fffcf7;padding:10px 0 2px}.param label{overflow-wrap:anywhere;line-height:1.5}.selection-name{overflow-wrap:anywhere}.feature-json{display:none;margin-top:10px}.feature-json.show{display:block}.feature-json textarea{display:block;resize:vertical;width:100%;min-height:230px;max-height:480px;border:1px solid var(--line2);border-radius:6px;background:#fff;padding:8px;font:11px/1.5 "DM Mono",monospace;tab-size:2;caret-color:var(--teal)}.feature-json-actions{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}.feature-json-message{font-size:11px;line-height:1.6;margin-top:7px;color:var(--danger);overflow-wrap:anywhere}.feature-json-toggle{width:100%;margin-top:10px}.example-row{padding:8px 12px}.example-label,.example-chip{font:10px Manrope,"Segoe UI",sans-serif}.template-grid{display:none}.library-label{display:none}.doc-card{padding:13px}.left-foot{font:10px Manrope,"Segoe UI",sans-serif}.command-input-wrap textarea::placeholder{color:var(--muted)}.plan-dock{width:min(680px,calc(100% - 34px))}.plan-card{max-height:min(60vh,600px)}.command-hint{font-size:10px}.selection-chip{max-width:46%}.topbar .brand-sub{font:10px Manrope,"Segoe UI",sans-serif;letter-spacing:0}.toast{max-width:calc(100% - 32px);font-size:12px;white-space:normal}.statusbar{font-size:10px}.tree-section{font:10px Manrope,"Segoe UI",sans-serif;letter-spacing:0}.tree-empty{padding:12px 9px;font-size:12px;line-height:1.8;color:var(--muted)}
+@media(max-width:1100px) and (min-width:641px){.workspace{grid-template-columns:170px minmax(0,1fr) 220px}.command-row{flex-wrap:wrap}.command-input-wrap{flex-basis:calc(100% - 100px)}.command-dock{width:calc(100% - 24px)}.command-hint{display:none}.canvas-empty{top:34%}.canvas-empty h1{font-size:21px}.selection-chip{display:none}.view-stats{top:50px;right:10px}.generation-source{flex-basis:100%}}
+@media(max-width:640px){.workspace{grid-template-columns:1fr;grid-template-rows:160px 680px auto}.viewport{min-height:680px}.command-input-wrap textarea,.provider-select{font-size:16px}.command-dock{bottom:16px}.generation-controls{gap:7px}.generation-source{flex-basis:100%;font-size:11px}.reference-preview img{width:50px;height:44px}.command-input-wrap{flex-basis:100%}.command-row{flex-wrap:wrap}.command-row .solid-btn{width:100%;height:36px}.command-foot{font-size:11px}.canvas-empty{top:30%;width:calc(100% - 64px)}.canvas-empty h1{font-size:22px}.plan-dock{top:76px}.plan-card{max-height:350px}.plan-body{font-size:12px}.selection-chip,.view-stats{display:none}.feature-json textarea{font-size:12px}.left-foot{display:none}.tree-wrap{display:block}.tree-node{min-width:0}.param-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style>
+.model-connection{display:none;margin:8px 12px 0;padding:12px 0;border-top:1px solid var(--line)}.model-connection.show{display:block}.model-connection-title{font-size:12px;font-weight:700;margin:0 0 8px}.model-connection-fields{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:8px}.model-connection label{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}.model-connection input{width:100%;min-width:0;border:1px solid var(--line2);border-radius:6px;background:#fff;padding:7px 8px;font-size:12px;caret-color:var(--teal)}.model-connection-actions{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}.model-connection-hint{font-size:11px;line-height:1.65;color:var(--muted);margin-top:8px}.model-connection-message{font-size:11px;line-height:1.5;color:var(--danger);margin-top:6px;overflow-wrap:anywhere}.model-connection-message:empty{display:none}.model-connect-btn{font-size:11px;padding:0 9px}@media(max-width:640px){.model-connection-fields{grid-template-columns:1fr}.model-connection input{font-size:16px}.model-connection-title{font-size:14px}.model-connection-hint{font-size:12px}}
+.plan-dock{z-index:6;max-height:calc(100% - 92px)}.plan-card{max-height:min(78vh,calc(100vh - 180px));max-height:min(78dvh,calc(100dvh - 180px))}.plan-body{min-height:0;flex:1;overflow:auto}.plan-actions{position:static;flex:none;margin:0;padding:11px 14px;border-top:1px solid var(--line);background:#fffcf7}.plan-dock.show~.command-dock{display:none}@media(max-width:640px){.plan-card{max-height:540px;max-height:min(540px,calc(100dvh - 220px))}.plan-actions{padding:10px 12px}}
+.view-topline>div:first-child{min-width:0;max-width:calc(100% - 165px)}.view-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.selection-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.selection-head>div:last-child{min-width:0}.doc-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:calc(100% - 36px)}
+.command-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:11px}.command-dialog-head strong{color:var(--ink)}.command-dialog-head span{color:var(--muted)}.command-card{max-height:calc(100vh - 130px);overflow:auto}
+.workspace{grid-template-columns:254px minmax(0,1fr) 258px}.directory-actions{display:flex;align-items:center;gap:2px}.directory-actions .icon-btn{border:0;background:transparent}.directory-actions svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.panel-count{font:11px Manrope,"Segoe UI",sans-serif}.left-panel .doc-card{display:none}.tree-wrap{flex:1;padding:8px;display:block}.part-list{list-style:none;margin:0;padding:0}.part-item+.part-item{margin-top:6px}.part-row{display:flex;align-items:center;gap:2px;border-radius:6px;min-width:0}.part-row.current{background:#e2f2ee}.part-row:hover{background:#edf4f0}.part-disclosure{display:grid;place-items:center;flex:none;width:28px;height:40px;padding:0;border:0;border-radius:5px;background:transparent;color:var(--muted)}.part-chevron{width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg)}.part-disclosure[aria-expanded="true"] .part-chevron{transform:rotate(45deg)}.part-select{display:flex;align-items:center;gap:8px;min-width:0;flex:1;min-height:40px;padding:6px 8px 6px 0;border:0;border-radius:5px;background:transparent;text-align:left}.part-icon{width:16px;height:18px;border:1.5px solid var(--teal);border-radius:3px;flex:none;position:relative}.part-icon:after{content:"";position:absolute;left:3px;right:3px;top:5px;border-top:1px solid var(--teal)}.part-select .node-name{font-size:12px;font-weight:700}.part-select .node-type{font:10px/1.4 Manrope,"Segoe UI",sans-serif;margin-top:3px}.part-row.current .part-select{color:var(--teal)}.part-features{margin:4px 0 8px 21px;padding-left:8px;border-left:1px solid var(--line2)}.part-features[hidden]{display:none}.part-features .tree-node{padding:6px;gap:6px;min-width:0}.part-features .tree-node.active:before{display:none}.part-features .node-chevron{display:none}.part-features .node-icon{width:16px;height:16px;border-radius:4px}.part-features .node-type{font-size:9px;line-height:1.4}.part-features .tree-empty{font-size:11px;padding:6px;line-height:1.7;color:var(--muted)}.left-foot{font-size:10px;gap:6px}
+@media(max-width:1100px) and (min-width:641px){.workspace{grid-template-columns:212px minmax(0,1fr) 220px}}
+@media(max-width:640px){.workspace{grid-template-columns:1fr;grid-template-rows:280px 680px auto}.part-select,.part-disclosure{min-height:44px}.part-features .tree-node{min-height:44px}.doc-card{display:none}.panel-head{flex:none}.tree-wrap{min-height:0}}
+</style>
+<style>
+.library-entry{padding:8px 12px;border-bottom:1px solid var(--line)}.library-entry button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:36px;font-size:12px}.library-entry svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round}
+.standard-library{position:fixed;z-index:20;right:16px;top:68px;bottom:40px;width:min(420px,calc(100vw - 32px));display:flex;flex-direction:column;background:var(--panel,#fff);border:1px solid var(--line2);border-radius:10px;box-shadow:0 12px 40px #1c393529;color:var(--ink)}.standard-library[hidden]{display:none}.standard-library-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}.standard-library h2{margin:0;font-size:16px}.standard-library h3{font-size:14px;margin:18px 0 12px}.standard-library-body{padding:14px 18px;overflow:auto;min-height:0;flex:1}.standard-library label{display:block;font-size:12px;margin:12px 0 6px}.standard-library label:first-child{margin-top:0}.standard-library input,.standard-library select{width:100%;min-height:38px;padding:8px;border:1px solid var(--line2);border-radius:5px;background:#fff;color:var(--ink);font:13px inherit;caret-color:var(--teal)}.standard-library :focus-visible,.library-entry :focus-visible{outline:2px solid var(--teal);outline-offset:3px}.library-families{margin-top:12px;max-height:240px;overflow:auto;border-block:1px solid var(--line)}.library-family{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:10px 8px;border:0;border-bottom:1px solid var(--line);text-align:left;background:transparent;color:var(--ink);font-size:12px}.library-family:last-child{border-bottom:0}.library-family:hover{background:var(--panel2)}.library-family[aria-pressed="true"]{background:#e2f2ee;color:var(--teal)}.library-family small{white-space:nowrap;color:var(--muted);font-size:11px}.library-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.library-dimensions{font-size:12px;line-height:1.8;font-variant-numeric:tabular-nums}.library-note,.library-source{font-size:11px;line-height:1.7;color:var(--muted)}.library-source{margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line)}.library-source a{color:var(--teal);text-underline-offset:3px}.library-message{font-size:12px;line-height:1.7;color:var(--danger);overflow-wrap:anywhere}.library-message:empty{display:none}.standard-library-foot{padding:12px 18px;border-top:1px solid var(--line)}.standard-library-foot button{width:100%;min-height:40px}.standard-library button:disabled{opacity:.5;cursor:default}@media(max-width:640px){.standard-library{top:12px;bottom:12px;right:12px;width:calc(100vw - 24px)}.standard-library input,.standard-library select{font-size:16px}.library-fields{grid-template-columns:1fr}.library-entry{padding:5px 12px}.library-entry button{min-height:40px}}
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div><div class="brand-name">AEGIS <span style="color:var(--teal)">STUDIO</span></div><div class="brand-sub">描述 / 参考图 → CAD 实体</div></div>
+      </div>
+      <div class="top-actions">
+        <span class="small-label">concept / enclosure v03</span>
+        <div class="top-divider"></div>
+        <button class="icon-btn" id="undoBtn" title="撤销 (Ctrl+Z)">↶</button>
+        <button class="icon-btn" id="redoBtn" title="重做 (Ctrl+Y)">↷</button>
+        <button class="ghost-btn" id="newBtn"><span>新建零件</span>＋</button>
+        <button class="ghost-btn" id="openBtn">打开设计</button>
+        <input id="openFile" type="file" accept=".json,.aegis.json" hidden />
+        <button class="solid-btn" id="saveBtn">保存设计</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="panel left-panel">
+        <div class="panel-head"><div class="panel-title">零件目录</div><div class="directory-actions"><span class="panel-count" id="partCount">1 件</span><button class="icon-btn" id="moreBtn" aria-label="重新构建" title="重新构建">↻</button><button class="icon-btn" id="collapsePartsBtn" aria-label="收起全部特征" title="收起全部特征"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5-4 5 4M5 13l5 4 5-4"/></svg></button><button class="icon-btn" id="addPartBtn" aria-label="新建零件" title="新建零件"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button></div></div>
+        <div class="doc-card">
+          <div class="doc-caption">当前零件 <span id="featureCount">0 个特征</span></div>
+          <div class="doc-row"><div class="doc-name" id="docName">未命名零件 1</div></div>
+          <div class="doc-meta"><span class="live-dot"></span><span id="revisionText">REV 01</span><span>·</span><span>MM</span></div>
+        </div>
+        <div class="library-entry"><button class="ghost-btn" id="standardLibraryBtn" aria-expanded="false" aria-controls="standardLibrary"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14v12H3zM6 2v6m8-6v6M6 12h8"/></svg>标准件库</button></div>
+        <nav class="tree-wrap" id="featureTree" aria-label="零件与特征目录"></nav>
+        <div class="left-foot"><span>点击零件切换 · 点击特征编辑</span><span>mm</span></div>
+      </aside>
+
+      <section class="viewport" id="viewport">
+        <div id="canvas-wrap"></div>
+        <div class="sketch-canvas-panel" id="sketchCanvasPanel"><div class="sketch-canvas-head"><span id="sketchCanvasTitle">草图 1 · XY</span><span>拖动端点/圆心 · Esc 取消</span></div><canvas id="sketchCanvas" tabindex="0" aria-label="2D 草图编辑画布" aria-describedby="sketchStatus"></canvas></div>
+        <div class="canvas-empty" id="canvasEmpty"><h1>把零件想法变成实体</h1><p>写出形状、尺寸和加工特征，或添加一张参考图。生成建模步骤后，构建并导出 STEP。</p></div>
+        <div class="view-topline">
+          <div><div class="view-kicker">ACTIVE WORKSPACE / SOLID MODEL</div><div class="view-title"><span id="viewTitleText">Enclosure body</span> <span style="color:var(--muted);font-weight:500">· mm</span></div></div>
+          <div class="view-meta"><span class="pill">PERSPECTIVE</span><span class="pill" id="engineBadge">LOCAL PREVIEW</span></div>
+        </div>
+        <div class="viewport-tools">
+          <button class="icon-btn" id="fitBtn" title="适合窗口">⌗</button>
+          <button class="icon-btn" id="frontBtn" title="前视图">▣</button>
+          <button class="icon-btn" id="topBtn" title="俯视图">▱</button>
+        </div>
+        <div class="view-cube"><div class="cube"></div></div>
+        <div class="selection-chip">SELECTED <strong id="selectionChip">Fillet · R5</strong></div>
+<div class="view-stats"><div class="stat-pill">体积 <b id="volumeStat">—</b></div><div class="stat-pill">构建耗时 <b id="weightStat">—</b></div></div>
+
+        <div class="plan-dock" id="planDock">
+          <div class="plan-card">
+            <div class="plan-head"><div class="plan-title">建模步骤 <span class="plan-badge" id="planBadge">待确认</span></div><button class="icon-btn" id="closePlanBtn" aria-label="关闭建模步骤">×</button></div>
+            <div class="plan-body"><div class="plan-prompt" id="planPrompt"></div><div class="plan-notes" id="planNotes"></div><div class="action-list" id="actionList"></div></div><div class="plan-actions"><button class="ghost-btn" id="editPlanBtn">补充描述</button><button class="solid-btn" id="applyPlanBtn">构建实体 →</button></div>
+          </div>
+        </div>
+
+        <div class="command-dock" id="commandDock">
+          <div class="command-card">
+            <div class="command-dialog-head"><strong>建模对话</strong><span>直接输入需求或添加参考图</span></div>
+            <div class="reference-preview" id="referencePreview"><span id="referenceImageHolder"></span><div class="reference-copy"><div class="reference-name" id="referenceName"></div><div>参考外形；绝对尺寸请在描述中给出。</div></div><button class="icon-btn" id="removeImageBtn" aria-label="移除参考图">×</button></div>
+            <div class="command-row"><div class="command-input-wrap"><textarea aria-label="建模需求" id="commandInput" rows="2" maxlength="12000" placeholder="例如：铝制底板 140×90×12 mm，中央 Ø32 通孔，四角 Ø6 通孔，顶面增加 Ø50、高 18 mm 的圆柱凸台…"></textarea></div><button class="ghost-btn" id="cancelPlanBtn" hidden>取消生成</button><button class="ghost-btn" id="conceptBtn" title="不填尺寸也能生成：按公开典型比例假设，自动修复 2 轮">一句话概念模型</button><button class="solid-btn" id="planBtn">生成计划</button></div>
+            <div id="referenceError" class="reference-error" role="status" aria-live="polite"></div>
+            <div class="generation-controls"><button class="ghost-btn image-upload" id="uploadImageBtn">添加参考图</button><input id="referenceFile" type="file" accept="image/png,image/jpeg,image/webp" hidden /><label class="small-label" for="providerSelect">生成方式</label><select class="provider-select" id="providerSelect"><option value="auto">自动选择</option><option value="deepseek">DeepSeek AI</option><option value="openai">API AI</option><option value="local">离线解析 / 轮廓拉伸</option></select><button class="ghost-btn model-connect-btn" id="connectModelBtn" aria-expanded="false" aria-controls="modelConnection">连接模型</button><button class="ghost-btn" id="screwOptionsBtn" aria-expanded="false" aria-controls="screwOptions">螺纹选项</button></div>
+            <div class="model-connection" id="modelConnection"><div class="model-connection-title">连接 DeepSeek</div><div class="model-connection-fields"><div><label for="deepseekKey">API 密钥</label><input id="deepseekKey" type="password" autocomplete="off" spellcheck="false" placeholder="输入 DeepSeek API 密钥" /></div><div><label for="deepseekModel">模型</label><input id="deepseekModel" type="text" value="deepseek-flash" autocomplete="off" spellcheck="false" /></div></div><div class="model-connection-hint">也可在项目 .env 配置，重启自动读取；此面板连接仅保存在本次服务内存。图片和描述发送到所选模型服务。</div><div class="model-connection-actions"><button class="solid-btn" id="saveModelBtn">连接</button><button class="ghost-btn" id="disconnectModelBtn">断开本次连接</button><button class="ghost-btn" id="closeModelBtn">关闭</button></div><div class="model-connection-message" id="modelConnectionMessage" role="status" aria-live="polite"></div></div>
+            <div class="screw-options" id="screwOptions" hidden>
+              <div class="screw-options-head"><strong>螺丝与螺纹选项</strong><button class="ghost-btn" id="closeScrewOptionsBtn">使用自由描述</button></div>
+              <div class="screw-options-grid">
+                <label>建模方式<select id="screwMode"><option value="real">真实螺纹 · 可导出</option><option value="simplified">简化外形 · 无螺纹</option></select></label>
+                <label>公制规格<select id="screwSpec"><option value="auto">从描述识别 / 默认 M8</option><option value="3">M3</option><option value="4">M4</option><option value="5">M5</option><option value="6">M6</option><option value="8">M8</option><option value="10">M10</option><option value="12">M12</option><option value="16">M16</option><option value="20">M20</option><option value="custom">自定义直径</option></select></label>
+                <label>公称直径 mm<input id="screwDiameter" type="number" min="1" max="100" step="0.1" placeholder="按规格确定" disabled></label>
+                <label>头下杆长 mm<input id="screwLength" type="number" min="1" max="500" step="1" placeholder="从描述识别 / 默认 40"></label>
+                <label>螺距 mm<input id="screwPitch" type="number" min="0.2" max="10" step="0.05" placeholder="自动选常用粗牙"></label>
+                <label>旋向<select id="screwHand"><option value="right">右旋</option><option value="left">左旋</option></select></label>
+                <label>螺纹范围<select id="screwExtent"><option value="full">全牙 · 随杆长联动</option><option value="partial">部分牙 · 指定长度</option></select></label>
+                <label>螺纹长度 mm<input id="screwThreadLength" type="number" min="0.2" max="500" step="1" placeholder="全牙时等于杆长" disabled></label>
+                <label>牙型<select id="screwProfile"><option value="metric60">公制 60° · 单线外螺纹</option></select></label>
+                <label>头部外接圆直径 mm<input id="screwHeadDiameter" type="number" min="1" max="200" step="0.1" placeholder="从描述识别 / 自动比例"></label>
+                <label>头高 mm<input id="screwHeadHeight" type="number" min="0.5" max="100" step="0.1" placeholder="从描述识别 / 自动比例"></label>
+              </div>
+              <p id="screwOptionsHint" role="status">填写的选项优先于描述。真实螺纹最多 64 圈；支持外六角头，未包含配合公差和退刀槽。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel right-panel">
+        <div class="panel-head"><div class="panel-title">属性检查器</div><div class="panel-count">INSPECTOR</div></div>
+        <div class="right-scroll">
+          <div class="inspector-section" id="selectionSection">
+            <div class="section-label"><span>SELECTED FEATURE</span><span id="selectedId">F-004</span></div>
+            <div class="selection-head"><div class="selection-symbol" id="selectionSymbol">◒</div><div><div class="selection-name" id="selectionName">Fillet</div><div class="selection-type" id="selectionType">Edge treatment · editable</div></div></div>
+          </div>
+          <div class="inspector-section"><div class="section-label"><span>PARAMETERS</span><span style="color:var(--mint)">LIVE</span></div><div class="param-grid" id="paramGrid"></div></div>
+          <div class="inspector-section"><div class="section-label"><span>实体检查</span><span>OCCT</span></div><div class="status-row"><span class="status-ok" id="healthStatus">等待构建</span><span id="healthText">0 条诊断</span></div><div id="diagnosticList" class="hint" style="margin-top:10px"></div><div id="modelReview" class="hint" style="margin-top:10px" role="status" aria-live="polite"></div><div class="api-note" style="margin-top:12px"><strong>构建状态</strong><br><span id="pipelineText">生成建模步骤后构建实体。</span><button class="ghost-btn" id="cancelBuildBtn" style="display:none;margin-top:8px">取消构建</button><div id="exportLinks" class="export-links"></div></div></div>
+          <div class="inspector-section" id="assemblySection"><div class="section-label"><span>装配</span><span id="assemblyBadge">0 件</span></div><div class="param-grid" style="margin-top:8px"><div class="param"><label for="explodeMm">爆炸距离</label><div class="param-control"><input id="explodeMm" type="number" step="any" min="0" value="0"><span class="param-unit">mm</span></div></div><div class="param"><label for="explodeMode">爆炸方向</label><div class="param-control"><select id="explodeMode"><option value="radial">径向</option><option value="x">X 轴</option><option value="y">Y 轴</option><option value="z">Z 轴</option></select></div></div></div><div class="param-grid" style="margin-top:8px"><div class="param"><label for="assemblyX">放置 X</label><div class="param-control"><input id="assemblyX" type="number" step="any" value="0"><span class="param-unit">mm</span></div></div><div class="param"><label for="assemblyY">放置 Y</label><div class="param-control"><input id="assemblyY" type="number" step="any" value="0"><span class="param-unit">mm</span></div></div><div class="param"><label for="assemblyZ">放置 Z</label><div class="param-control"><input id="assemblyZ" type="number" step="any" value="0"><span class="param-unit">mm</span></div></div><div class="param"><label for="assemblyMaterial">材料</label><div class="param-control"><select id="assemblyMaterial"><option value="steel">钢 7.85</option><option value="aluminum">铝 2.70</option><option value="stainless">不锈钢 8.00</option><option value="brass">黄铜 8.50</option><option value="abs">ABS 1.04</option><option value="pla">PLA 1.24</option><option value="nylon">尼龙 1.15</option><option value="petg">PETG 1.27</option></select></div></div></div><div class="sketch-toolbar" style="margin-top:8px"><button class="ghost-btn" id="addAssemblyPartBtn">加入当前零件</button><button class="ghost-btn" id="runAssemblyBtn">计算装配 / 干涉</button><button class="ghost-btn" id="clearAssemblyBtn">清空</button></div><div class="param-grid" style="margin-top:8px"><div class="param"><label for="mateKind">配合</label><div class="param-control"><select id="mateKind"><option value="coincident">贴合</option><option value="concentric">同轴</option><option value="distance">距离</option><option value="angle">角度</option></select></div></div><div class="param"><label for="mateA">基准件</label><div class="param-control"><select id="mateA"></select></div></div><div class="param"><label for="mateB">装配件</label><div class="param-control"><select id="mateB"></select></div></div><div class="param"><label for="mateAxis">轴向</label><div class="param-control"><select id="mateAxis"><option value="z">Z</option><option value="x">X</option><option value="y">Y</option></select></div></div><div class="param"><label for="mateValue">值 / 间隙</label><div class="param-control"><input id="mateValue" type="number" step="any" value="0"><span class="param-unit">mm</span></div></div><div class="param"><label for="clearanceMm">最小间隙</label><div class="param-control"><input id="clearanceMm" type="number" step="any" value="0"><span class="param-unit">mm</span></div></div></div><div class="sketch-toolbar" style="margin-top:8px"><button class="ghost-btn" id="addMateBtn">添加配合</button><button class="ghost-btn" id="clearMatesBtn">清除配合</button></div><div id="mateList" class="hint" style="margin-top:8px"></div><div id="assemblyStatus" class="hint" style="margin-top:8px">把当前零件按放置坐标加入装配，再点“计算装配 / 干涉”。</div><div id="assemblyTree" class="hint" style="margin-top:8px"></div><div id="assemblyInterferences" class="hint" style="margin-top:8px"></div><div id="assemblyBom" class="hint" style="margin-top:8px"></div></div><div class="inspector-section" id="acceptanceSection"><div class="section-label"><span>验收</span><span id="acceptanceBadge">—</span></div><div id="acceptanceList" class="hint" style="margin-top:8px">构建后显示尺寸与拓扑自检。</div><div id="buildTimings" class="hint" style="margin-top:6px"></div></div>
+          <div class="inspector-section" id="sketchSection">
+            <div class="section-label"><span>草图工作台</span><span id="sketchSolverBadge">2D · mm</span></div>
+            <div class="sketch-toolbar">
+              <button class="ghost-btn" id="newSketchBtn">新建草图</button><button class="ghost-btn" id="solveSketchBtn" disabled>求解草图</button>
+              <button class="ghost-btn" id="addSketchLineBtn" disabled>添加直线</button><button class="ghost-btn" id="addSketchCircleBtn" disabled>添加圆</button><button class="ghost-btn" id="addSketchArcBtn" disabled>添加圆弧</button><button class="ghost-btn" id="addSketchPointBtn" disabled>添加点</button><button class="ghost-btn" id="addSketchRectangleBtn" disabled>画矩形</button>
+              <button class="ghost-btn" id="horizontalSketchBtn" disabled>水平约束</button><button class="ghost-btn" id="radiusSketchBtn" disabled>半径约束</button>
+              <button class="ghost-btn" id="saveSketchBtn" disabled>保存草图</button><button class="ghost-btn" id="openSketchBtn">打开草图</button><input id="openSketchFile" type="file" accept=".aegis-sketch.json,.json" hidden />
+            </div>
+            <div id="sketchStatus" class="hint" role="status" aria-live="polite" style="margin-top:8px">先创建一个 XY 平面草图。</div><div id="sketchConstraintStatus" class="hint" style="margin-top:6px"></div>
+            <div id="sketchControls" hidden>
+              <div class="sketch-list" id="sketchEntityList" aria-label="草图实体"></div>
+              <div id="sketchGeometryFields" class="param-grid"></div>
+              <div class="sketch-toolbar"><button class="ghost-btn" id="applySketchGeometryBtn">应用坐标</button><button class="ghost-btn" id="copySketchEntityBtn">复制实体</button><button class="ghost-btn" id="deleteSketchEntityBtn">删除实体</button><button class="ghost-btn" id="toggleSketchConstructionBtn">切换辅助几何</button></div>
+              <div class="param-grid" style="margin-top:10px">
+                <div class="param"><label for="extrudeLengthInput">拉伸长度</label><div class="param-control"><input id="extrudeLengthInput" type="number" min="0.01" step="any" value="40"><span class="param-unit">mm</span></div></div>
+                <div class="param"><label for="extrudeSymmetricInput">方向</label><div class="param-control"><label style="display:flex;align-items:center;gap:5px;font-size:10px"><input id="extrudeSymmetricInput" type="checkbox"> 对称拉伸</label></div></div>
+              </div>
+              <button class="solid-btn" id="buildSketchExtrudeBtn" disabled style="width:100%;margin-top:7px">生成拉伸实体</button>
+              <div id="parametricBuildStatus" class="hint" role="status" aria-live="polite" style="margin-top:6px"></div>
+              <label class="sketch-label" for="sketchConstraintKind">添加约束</label>
+              <select id="sketchConstraintKind" aria-label="约束类型"><option value="horizontal">水平</option><option value="vertical">垂直</option><option value="coincident">重合</option><option value="parallel">平行</option><option value="perpendicular">垂直于</option><option value="tangent">相切</option><option value="equal">等长 / 等半径</option><option value="distance">距离 / 线长</option><option value="horizontalDistance">水平距离</option><option value="verticalDistance">垂直距离</option><option value="radius">半径</option><option value="diameter">直径</option><option value="angle">角度</option><option value="symmetry">对称</option><option value="pointOnObject">点在对象上</option><option value="fix">固定</option></select>
+              <label class="sketch-label" for="sketchConstraintFirst">第一实体 / 点</label><select id="sketchConstraintFirst"></select>
+              <label class="sketch-label" for="sketchConstraintSecond">第二实体 / 点（可选）</label><select id="sketchConstraintSecond"></select>
+              <label class="sketch-label" for="sketchConstraintAxis">对称轴（仅对称约束）</label><select id="sketchConstraintAxis"></select>
+              <label class="sketch-label" for="sketchConstraintValue">尺寸（mm / 角度 °，支持 $参数）</label><input id="sketchConstraintValue" placeholder="如 40 或 $width" autocomplete="off" />
+              <button class="ghost-btn" id="addSketchConstraintBtn">添加所选约束</button><div id="sketchConstraintList" class="sketch-list" aria-label="草图约束"></div>
+              <label class="sketch-label" for="sketchParameterName">源参数名称</label><input id="sketchParameterName" placeholder="width" maxlength="64" autocomplete="off" />
+              <label class="sketch-label" for="sketchParameterValue">源参数值（mm）</label><input id="sketchParameterValue" type="number" step="any" placeholder="40" />
+              <button class="ghost-btn" id="setSketchParameterBtn">设置参数并求解</button><div id="sketchParameterList" class="hint"></div>
+            </div>
+          </div>
+          <div class="inspector-section"><div class="section-label"><span>建模文档</span><span>可编辑</span></div><div class="hint">生成结果保留参数、步骤和依赖关系。修改尺寸会重建真实实体；参考图无法确定的尺寸会列为待补充信息。</div><button class="ghost-btn feature-json-toggle" id="editFeaturesBtn">编辑建模步骤</button><div class="feature-json" id="featureEditor"><label class="hint" for="featureJson">高级编辑：修改参数、操作和依赖后，校验并重建。</label><textarea id="featureJson" spellcheck="false" aria-label="CAD 建模文档 JSON"></textarea><div class="feature-json-actions"><button class="solid-btn" id="validateFeaturesBtn">校验并重建</button><button class="ghost-btn" id="closeFeaturesBtn">关闭</button></div><div class="feature-json-message" id="featureEditorMessage" role="status" aria-live="polite"></div></div></div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="statusbar"><div class="status-left"><span><i class="live-dot"></i> 本地工作台</span><span>REV <b id="statusRevision">1</b></span><span id="statusMessage" role="status" aria-live="polite">添加描述或参考图开始建模</span></div><div class="status-right"><span>MM</span><span>AEGIS ALPHA</span></div></footer>
+  </div>
+  <div class="toast" id="toast"></div>
+  <section class="standard-library" id="standardLibrary" aria-labelledby="libraryTitle" hidden>
+    <div class="standard-library-head"><h2 id="libraryTitle">标准件库</h2><button class="ghost-btn" id="closeLibraryBtn" aria-label="关闭标准件库">关闭</button></div>
+    <div class="standard-library-body">
+      <p id="libraryCatalogSummary" class="library-note"></p>
+      <label for="librarySearch">搜索名称、标准号或轴承型号</label><input id="librarySearch" type="search" placeholder="例如：法兰、ISO 7380、608" autocomplete="off" />
+      <label for="libraryCategory">分类</label><select id="libraryCategory"><option value="">全部分类</option><option>螺栓与螺钉</option><option>螺母</option><option>垫圈</option><option>轴承</option></select>
+      <div id="libraryFamilies" class="library-families" aria-label="标准件系列"></div>
+      <div id="librarySelection" hidden>
+        <h3 id="libraryPartTitle"></h3>
+        <div class="library-fields"><div><label for="librarySize">规格</label><select id="librarySize"></select></div><div id="libraryLengthField"><label for="libraryLength">长度（mm）</label><select id="libraryLength"></select></div></div>
+        <div id="libraryThreadField"><label for="libraryThread">螺纹表达</label><select id="libraryThread"><option value="real">真实外螺纹 · 模型与 STEP 含牙型</option><option value="simplified">简化光杆 · 无螺纹</option></select></div>
+        <p id="libraryDimensions" class="library-dimensions"></p><p id="libraryGeometryNote" class="library-note"></p>
+      </div>
+      <p id="libraryMessage" class="library-message" role="status" aria-live="polite"></p>
+      <p class="library-source">尺寸表：<a href="https://github.com/gumyr/cq_warehouse" target="_blank" rel="noopener noreferrer">Gumyr / cq_warehouse</a> · Apache-2.0<br>离线生成。尺寸未作制造认证；不含完整公差与加工细节。</p>
+    </div>
+    <div class="standard-library-foot"><button class="solid-btn" id="insertLibraryPartBtn" disabled>插入为新零件</button></div>
+  </section>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/OrbitControls.js"></script>
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const clone = (obj) => JSON.parse(JSON.stringify(obj));
+      const initialState = {
+        revision: 1, name: '未命名零件 1', units: 'mm', template: null, selected: null,
+        model: {}, features: []
+      };
+      let state = clone(initialState);
+      let past = [], future = [], pendingPlan = null;
+      let scene, camera, renderer, controls, modelGroup, gridHelper, selectionEdgeGroup;
+      const API='http://127.0.0.1:8000';
+      let currentDocument=null, displayedDocument=null, currentSketchWorkspace=null, currentParametricDocument=null, buildResult=null, buildError=null, buildBusy=false;
+      let activeController=null, planController=null, requestSerial=0, planSerial=0, rebuildTimer, activeJobId=null, activeRepairContext=null, activeBuildKind='full';
+      let referenceImageData=null, referenceSerial=0, generationConfig=null, connectionBusy=false;
+      let selectedTopology=null;
+      // Catalog IDs belong to this workbench; opening the same CAD file twice
+      // must still produce independent editing sessions and histories.
+      let partSerial=1,activePartId='part-1';
+      const parts=[{id:activePartId,expanded:true,snapshot:null}];
+      const templateNames={bracket:'L 型安装支架',flange:'法兰传动轴',gearbox:'齿轮箱壳体',box:'基础盒体'};
+      const opTypes={create_sketch:'sketch',extrude:'extrude',extrude_wall:'extrude_wall',rib:'rib',fillet:'fillet',hole_wizard:'hole',revolve:'revolve',flange:'flange',keyway:'keyway',shell:'shell',boss:'boss',create_box:'body',box:'solid',cylinder:'solid',sphere:'solid',cone:'solid',union:'union',cut:'cut',intersect:'intersect',translate:'translate',rotate:'rotate',linear_pattern:'linear_pattern',circular_pattern:'circular_pattern'};
+      const isGenericDocument=doc=>!!doc&&(String(doc.schemaVersion)==='2.0'||!!doc.outputId);
+      const resolvedParam=value=>typeof value==='string'&&value.startsWith('$')?(state.genericDocument?.parameters?.[value.slice(1)]??value):Array.isArray(value)?value.map(resolvedParam):value;
+      const parameterLabel=key=>{
+        const standardLabels={nominalDiameter:'公称直径',nominalLength:'公称长度',acrossFlats:'六角对边',socketAcrossFlats:'内六角对边',socketDepth:'内六角深度',innerDiameter:'内径'};
+        if(standardLabels[key])return standardLabels[key];
+        const labels={screwDiameter:'螺杆公称直径',screwLength:'头下螺杆长度',headDiameter:'头部外接圆直径',headHeight:'螺丝头高度',threadPitch:'螺距',threadLength:'螺纹长度',width:'宽度',depth:'深度',height:'高度',length:'长度',thickness:'厚度',wall:'壁厚',wallThickness:'壁厚',outer_width:'外宽',outer_height:'外高',outer_depth:'外深',diameter:'直径',radius:'半径',holeDiameter:'孔径',hole_diameter:'孔径',hole_count:'孔数量',holeCount:'孔数量',count:'数量',angle:'角度',plate_width:'底板宽度',plate_depth:'底板深度',plate_height:'底板厚度',boss_diameter:'凸台直径',bossDiameter:'凸台直径',boss_height:'凸台高度',bossHeight:'凸台高度',centralBoreDiameter:'中心孔径',shaft_diameter:'轴直径',shaft_length:'轴长度',spacingX:'孔距 X',spacingY:'孔距 Y',holeEdgeMargin:'孔中心距边',module:'模数',toothCount:'齿数',pressureAngle:'压力角',outerDiameter:'外径'};
+        if(labels[key])return labels[key];
+        const sourceLabels={totalWidth:'总宽度',totalHeight:'总高度',verticalArmWidth:'竖臂宽度',horizontalArmHeight:'横臂高度',bossCenterFromRight:'凸台中心距右边',bossCenterFromBottom:'凸台中心距底边',holeCenterFromLeft:'孔中心距左边',holeCenterFromTop:'孔中心距顶边',chamferDistance:'倒角距离'};if(sourceLabels[key])return sourceLabels[key];
+        const holeCoordinate=/^hole(\d+)(X|Y|Z)$/.exec(key);if(holeCoordinate)return '孔 '+holeCoordinate[1]+' · '+holeCoordinate[2];
+        const parts=key.split('_');return parts.map(part=>({base:'底板',plate:'板',boss:'凸台',shaft:'轴',hole:'孔',outer:'外部',inner:'内部',wall:'壁',width:'宽度',depth:'深度',height:'高度',length:'长度',thickness:'厚度',diameter:'直径',radius:'半径',count:'数量',angle:'角度',offset:'偏移',x:'X',y:'Y',z:'Z'}[part]||part)).join(' / ');
+      };
+      function referencedParameters(doc){const used=new Set();const visit=value=>{if(typeof value==='string'&&value.startsWith('$'))used.add(value.slice(1));else if(Array.isArray(value))value.forEach(visit);else if(value&&typeof value==='object')Object.values(value).forEach(visit);};doc.features.forEach(feature=>visit(feature.params));const expanded=new Set(),expressions=doc.parameterExpressions||{};while([...used].some(key=>Object.hasOwn(expressions,key)&&!expanded.has(key))){[...used].forEach(key=>{if(Object.hasOwn(expressions,key)&&!expanded.has(key)){expanded.add(key);visit(expressions[key]);}});}return used;}
+
+      function disposeModel(){
+        if(!modelGroup)return;
+        scene.remove(modelGroup);
+        modelGroup.traverse(obj=>{obj.geometry?.dispose();if(Array.isArray(obj.material))obj.material.forEach(m=>m.dispose());else obj.material?.dispose();});
+        modelGroup=null;
+        selectionEdgeGroup=null;
+      }
+      function invalidateBuild(){
+        invalidatePlan();
+        requestSerial++;activeController?.abort();cancelActiveJob();clearTimeout(rebuildTimer);
+        // Keep the last successful result on screen while the next document is
+        // being evaluated.  The new B-Rep is committed atomically in
+        // buildWithBackend after validation; clearing it here caused the
+        // viewport to flash empty on every parameter or selection edit.
+        buildError=null;buildBusy=false;currentDocument=null;
+        selectedTopology=null;
+        state.features.forEach(f=>f.status='pending');
+        $('exportLinks').replaceChildren();$('saveBtn').disabled=true;
+        $('pipelineText').textContent='参数已变化，等待实体重建。';$('statusMessage').textContent='等待构建';
+      }
+      function invalidatePlan(){
+        if(activeRepairContext&&buildBusy)cancelBuild();
+        planSerial++;pendingPlan=null;$('planDock').classList.remove('show');
+        planController?.abort();planController=null;
+        $('planBtn').disabled=false;$('planBtn').textContent='生成计划';$('cancelPlanBtn').hidden=true;
+      }
+      function scheduleRebuild(){
+        invalidateBuild();renderAll();
+        rebuildTimer=setTimeout(()=>buildWithBackend(),300);
+      }
+      function scheduleParametricRebuild(){
+        clearTimeout(rebuildTimer);requestSerial++;activeController?.abort();buildBusy=false;buildError=null;renderAll();
+        rebuildTimer=setTimeout(()=>buildParametricDocument(currentParametricDocument),250);
+      }
+      function rememberActivePart(){
+        const part=parts.find(item=>item.id===activePartId);if(!part)return;
+          part.snapshot={state:clone(state),past:clone(past),future:clone(future),currentDocument:currentDocument?clone(currentDocument):null,displayedDocument:displayedDocument?clone(displayedDocument):null,currentSketchWorkspace:currentSketchWorkspace?clone(currentSketchWorkspace):null,currentParametricDocument:currentParametricDocument?clone(currentParametricDocument):null,
+          buildResult,buildError:buildError?clone(buildError):null,pendingPlan:pendingPlan?clone(pendingPlan):null,
+          prompt:$('commandInput').value,referenceImageData,referenceName:$('referenceName').textContent,
+          selectedTopology:selectedTopology?clone(selectedTopology):null,
+          screwSettings:readScrewSettings(),screwOptionsOpen:!$('screwOptions').hidden,referenceError:$('referenceError').textContent,provider:$('providerSelect').value,
+          pipeline:$('pipelineText').textContent,status:$('statusMessage').textContent};
+      }
+      function leaveActivePart(){
+        const plan=pendingPlan;
+        // Switching cancels unfinished work; request serials prevent late
+        // validation, model, upload and kernel responses changing another part.
+        if(buildBusy)cancelBuild();
+        requestSerial++;activeController?.abort();activeController=null;cancelActiveJob();activeRepairContext=null;clearTimeout(rebuildTimer);
+        invalidatePlan();cancelSketchRequest();finishSketchDrag(false);sketchSelection=null;referenceSerial++;$('validateFeaturesBtn').disabled=false;
+        rememberActivePart();parts.find(item=>item.id===activePartId).snapshot.pendingPlan=plan?clone(plan):null;
+      }
+      function restorePartInputs(snapshot){
+        restoreScrewSettings(snapshot?.screwSettings,snapshot?.screwOptionsOpen);
+        referenceImageData=snapshot?.referenceImageData||null;$('referenceFile').value='';$('referenceImageHolder').replaceChildren();
+        if(referenceImageData){const thumbnail=document.createElement('img');thumbnail.id='referenceImage';thumbnail.alt='当前零件的参考图';thumbnail.src=referenceImageData;$('referenceImageHolder').appendChild(thumbnail);}
+        $('referencePreview').classList.toggle('show',!!referenceImageData);$('referenceName').textContent=snapshot?.referenceName||'';$('referenceError').textContent=snapshot?.referenceError||'';
+        $('commandInput').value=snapshot?.prompt||'';$('commandInput').style.height='auto';
+        if(snapshot?.provider)$('providerSelect').value=snapshot.provider;
+        $('featureEditor').classList.remove('show');$('featureJson').value='';$('featureEditorMessage').textContent='';
+        ensureCommandInput();renderGenerationSource();
+      }
+      function switchPart(id,featureId){
+        const part=parts.find(item=>item.id===id);if(!part)return;
+        if(id!==activePartId){
+          leaveActivePart();activePartId=id;
+          const saved=part.snapshot;state=clone(saved?.state||initialState);past=clone(saved?.past||[]);future=clone(saved?.future||[]);
+          currentDocument=saved?.currentDocument?clone(saved.currentDocument):null;displayedDocument=saved?.displayedDocument?clone(saved.displayedDocument):(saved?.buildResult?.document?clone(saved.buildResult.document):null);currentSketchWorkspace=saved?.currentSketchWorkspace?clone(saved.currentSketchWorkspace):null;currentParametricDocument=saved?.currentParametricDocument?clone(saved.currentParametricDocument):null;buildResult=saved?.buildResult||null;buildError=saved?.buildError?clone(saved.buildError):null;selectedTopology=saved?.selectedTopology?clone(saved.selectedTopology):null;buildBusy=false;
+          restorePartInputs(saved);if(saved?.pendingPlan)showPlan(clone(saved.pendingPlan));
+          $('pipelineText').textContent=saved?.pipeline||'添加描述或参考图，生成当前零件。';$('statusMessage').textContent=saved?.status||'添加描述或参考图开始建模';
+          renderAll();fitView();
+        }
+        if(featureId)selectFeature(featureId);
+        else if(state.features.length)selectFeature('body-1');
+      }
+      function beginPart(){
+        const hasContent=state.features.length||$('commandInput').value.trim()||referenceImageData||pendingPlan;
+        leaveActivePart();
+        if(hasContent){activePartId='part-'+(++partSerial);parts.push({id:activePartId,expanded:true,snapshot:null});}
+        state=clone(initialState);state.name='未命名零件 '+partSerial;past=[];future=[];pendingPlan=null;currentDocument=null;displayedDocument=null;currentSketchWorkspace=null;currentParametricDocument=null;selectedTopology=null;buildResult=null;buildError=null;buildBusy=false;
+        parts.find(item=>item.id===activePartId).expanded=true;restorePartInputs(null);
+      }
+      function togglePart(id){const part=parts.find(item=>item.id===id);if(!part)return;part.expanded=!part.expanded;renderTree();[...$('featureTree').querySelectorAll('.part-disclosure')].find(button=>button.dataset.partId===id)?.focus();}
+      function toggleAllParts(){const expand=parts.every(part=>!part.expanded);parts.forEach(part=>part.expanded=expand);renderTree();}
+      function adoptDocument(cadDocument){
+        cancelSketchRequest();sketchSelection=null;sketchDrag=null;
+        const selected=state.selected;
+        currentDocument=clone(cadDocument);currentSketchWorkspace=null;currentParametricDocument=cadDocument.schemaVersion==='2.1'?clone(cadDocument):null;state.documentId=cadDocument.documentId;state.template=cadDocument.template;
+        if(cadDocument.schemaVersion==='2.1'){
+          delete state.genericDocument;state.template=null;state.name=cadDocument.name||'参数化零件';state.model=clone(cadDocument.parameters||{});
+          const sketchNodes=(cadDocument.sketches||[]).map(s=>({id:s.id,type:'sketch',name:s.name,subtype:'草图 · '+(s.support?.plane||'XY'),status:'pending',params:{plane:s.support?.plane||'XY'}}));
+          const featureNodes=(cadDocument.features||[]).map(f=>({id:f.id,type:f.type==='sketch.extrude'?'extrude':f.type,name:f.name,subtype:f.type+' · 设计特征',status:f.suppressed?'suppressed':'pending',params:clone(f.params||{}),inputs:clone(f.inputFeatureIds||[]),inputSketchIds:clone(f.inputSketchIds||[])}));
+          state.features=[{id:'body-1',type:'body',name:state.name,subtype:'实体 · 参数化 B-Rep',status:'pending'},...sketchNodes,...featureNodes];
+          state.selected=state.features.some(f=>f.id===selected)?selected:(featureNodes[featureNodes.length-1]?.id||sketchNodes[0]?.id||'body-1');
+          currentParametricDocument=clone(cadDocument);
+          return;
+        }
+        if(isGenericDocument(cadDocument)){
+          state.genericDocument=clone(cadDocument);state.template=null;
+          state.name=cadDocument.name||cadDocument.title||'自动生成的零件';state.model=clone(cadDocument.parameters||{});
+          state.features=[{id:'body-1',type:'body',name:state.name,subtype:'生成实体 · 参数',status:'pending'},...cadDocument.features.map(f=>({id:f.id,type:opTypes[f.op]||f.op,name:f.label||f.op,subtype:f.op+(f.inputs?.length?' ← '+f.inputs.join(', '):' · 基础几何'),status:f.suppressed?'suppressed':'pending',params:clone(f.params||{}),inputs:clone(f.inputs||[])}))];
+          state.selected=state.features.some(f=>f.id===selected)?selected:'body-1';
+          document.querySelectorAll('.template-btn').forEach(b=>b.classList.remove('active'));return;
+        }
+        delete state.genericDocument;
+        state.documentMeta={tolerance:cadDocument.tolerance,labels:Object.fromEntries(cadDocument.features.map(f=>[f.id,f.label]))};
+        state.name=templateNames[cadDocument.template]||cadDocument.template;
+        state.model=clone(cadDocument.model);
+        state.features=[{id:'body-1',type:'body',name:state.name,subtype:'实体 · 模板参数',status:'pending'},
+          ...cadDocument.features.map(f=>({id:f.id,type:opTypes[f.op]||f.op,name:f.label||f.op,subtype:'模板阶段 · '+f.op,status:f.state==='suppressed'?'suppressed':'pending',params:f.parameters}))];
+        state.selected=state.features.some(f=>f.id===selected)?selected:state.features[0].id;
+        document.querySelectorAll('.template-btn').forEach(b=>b.classList.toggle('active',b.dataset.template===cadDocument.template));
+      }
+      async function fetchJson(url,options={}){
+        const response=await fetch(API+url,options), data=await response.json();
+        if(!response.ok){const error=new Error(data.diagnostics?.map(d=>d.message).join('；')||data.message||(typeof data.detail==='string'?data.detail:null)||'请求失败 ('+response.status+')');error.diagnostics=data.diagnostics||[];error.featureStates=data.featureStates||[];if(!error.diagnostics.length&&Array.isArray(data.detail)){error.diagnostics=data.detail.map(item=>({severity:'error',field:item.loc?.join('.'),message:item.msg}));}throw error;}
+        return data;
+      }
+      function renderGenerationSource(){
+        if(!$('screwOptions').hidden){$('providerSelect').title='当前使用本地螺丝选项生成；填写的尺寸与旋向优先于描述，不调用云模型。';return;}
+        const selected=$('providerSelect').value||'auto',providers=generationConfig?.providers||{};
+        const label={deepseek:'DeepSeek AI',codex:'本机 AI',openai:'API AI',local:'离线解析',auto:'自动选择'}[selected];
+        if(!generationConfig){$('providerSelect').title='生成服务未连接；请启动本地服务后重试。';return;}
+        const provider=selected==='auto'?(generationConfig.defaultProvider||'local'):selected;
+        const available=providers[provider]?.available;
+        $('providerSelect').title=available===false?label+' 未配置。可在项目 .env 填入密钥并重启，或点击连接模型。':provider==='local'?(referenceImageData?'离线支持黑白 / 透明正视轮廓＋总宽、总高和厚度拉伸；无法还原任意照片。':'离线模式解析有限的文字几何；复杂描述可切换 DeepSeek。'):provider==='deepseek'?(referenceImageData?'图片与描述将发送到 DeepSeek，生成后请核对尺寸。':'DeepSeek 根据描述生成建模步骤；执行前可检查尺寸与假设。'):(referenceImageData?'参考图和描述将发送至所选 AI 生成服务。':'AI 根据描述生成建模步骤；执行前可检查尺寸与假设。');
+      }
+      async function loadGenerationConfig(){try{generationConfig=await fetchJson('/api/generation/config');if(generationConfig.defaultProvider)$('providerSelect').value='auto';renderGenerationSource();}catch{generationConfig=null;renderGenerationSource();}}
+      function ensureCommandInput(focus=false){
+        $('commandDock').classList.remove('collapsed');
+        if(focus)$('commandInput').focus();
+      }
+      function toggleModelConnection(show=true){
+        $('modelConnection').classList.toggle('show',show);$('connectModelBtn').setAttribute('aria-expanded',String(show));
+        $('deepseekKey').value='';$('modelConnectionMessage').textContent='';
+        if(show){$('deepseekModel').value=generationConfig?.providers?.deepseek?.model||'deepseek-flash';$('deepseekKey').focus();}else $('connectModelBtn').focus();
+      }
+      async function saveModelConnection(disconnect=false){
+        if(connectionBusy)return;const apiKey=disconnect?'':$('deepseekKey').value.trim(),model=$('deepseekModel').value.trim()||'deepseek-flash';
+        if(!disconnect&&!apiKey){$('modelConnectionMessage').textContent='请输入 API 密钥。';$('deepseekKey').focus();return;}
+        connectionBusy=true;$('saveModelBtn').disabled=true;$('disconnectModelBtn').disabled=true;$('deepseekKey').value='';$('modelConnectionMessage').textContent='';invalidatePlan();
+        const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+        try{
+          await fetchJson('/api/generation/config',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider:'deepseek',apiKey,model}),signal:controller.signal});
+          await loadGenerationConfig();if(!disconnect){$('providerSelect').value='deepseek';renderGenerationSource();toggleModelConnection(false);showToast('模型已设置，生成时验证连接。');}else {$('modelConnectionMessage').textContent='本次连接已移除。';renderGenerationSource();}
+        }catch(error){$('modelConnectionMessage').textContent=error.name==='AbortError'?'连接设置超过 15 秒，请检查本地服务。':'连接设置失败：'+error.message;}
+        finally{clearTimeout(timer);connectionBusy=false;$('saveModelBtn').disabled=false;$('disconnectModelBtn').disabled=false;$('deepseekKey').value='';}
+      }
+      function removeReferenceImage(){referenceSerial++;referenceImageData=null;$('referenceImageHolder').replaceChildren();$('referencePreview').classList.remove('show');$('referenceFile').value='';$('referenceError').textContent='';invalidatePlan();renderGenerationSource();}
+      async function uploadReferenceImage(event){
+        const file=event.target.files?.[0];if(!file)return;
+        const serial=++referenceSerial;invalidatePlan();$('referenceError').textContent='';
+        try{
+          if(!['image/png','image/jpeg','image/webp'].includes(file.type))throw new Error('请使用 PNG、JPEG 或 WebP 图片。');
+          if(file.size>8*1024*1024)throw new Error('图片超过 8 MiB，请压缩后再添加。');
+          if(!file.size)throw new Error('图片为空，请选择其他图片。');
+          const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('图片读取失败，请重新选择。'));reader.readAsDataURL(file);});
+          if(serial!==referenceSerial)return;
+          if(typeof data!=='string'||!data.startsWith('data:'+file.type+';base64,'))throw new Error('图片格式无效，请选择其他图片。');
+          invalidatePlan();referenceImageData=data;const thumbnail=document.createElement('img');thumbnail.id='referenceImage';thumbnail.alt='本次建模的参考图';thumbnail.src=data;$('referenceImageHolder').replaceChildren(thumbnail);$('referenceName').textContent=file.name+' · '+(file.size/1024/1024).toFixed(2)+' MiB';$('referencePreview').classList.add('show');renderGenerationSource();
+        }catch(error){if(serial===referenceSerial)$('referenceError').textContent=error.message;}finally{event.target.value='';}
+      }
+
+      function initScene() {
+        const wrap = $('canvas-wrap');
+        scene = new THREE.Scene();
+        scene.fog = new THREE.Fog(0xf3f7f5, 320, 820);
+        camera = new THREE.PerspectiveCamera(33, 1, .1, 2000);
+        camera.position.set(190, 150, 210);
+        renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        wrap.appendChild(renderer.domElement);
+        // OrbitControls is optional in the first HTML prototype. The fallback keeps
+        // the modeler usable when a CDN blocks the example helper script.
+        controls = THREE.OrbitControls
+          ? new THREE.OrbitControls(camera, renderer.domElement)
+          : { target: new THREE.Vector3(), update() {}, enableDamping: false };
+        renderer.domElement.setAttribute('aria-label','3D 视口：拖动旋转，滚轮缩放，右键平移');
+        renderer.domElement.style.cursor='grab';
+        renderer.domElement.addEventListener('click',handleViewportSelection);
+        renderer.domElement.addEventListener('pointerdown',()=>renderer.domElement.style.cursor='grabbing');
+        renderer.domElement.addEventListener('pointerup',()=>renderer.domElement.style.cursor='grab');
+        controls.enableDamping = true; controls.dampingFactor = .08; controls.target.set(0, 18, 0); controls.maxPolarAngle = Math.PI * .88;
+        const hemi = new THREE.HemisphereLight(0xffffff, 0xc6d9d3, 2.1); scene.add(hemi);
+        const key = new THREE.DirectionalLight(0xffffff, 3.2); key.position.set(140,220,130); key.castShadow = true; scene.add(key);
+        const rim = new THREE.DirectionalLight(0x8bc8ff, 1.3); rim.position.set(-170, 80, -190); scene.add(rim);
+        gridHelper = new THREE.GridHelper(420, 42, 0x93bcb4, 0xcfe0da); gridHelper.position.y = -0.5; gridHelper.material.opacity=.34; gridHelper.material.transparent=true; scene.add(gridHelper);
+        const axes = new THREE.AxesHelper(42); axes.position.set(-160, 0, 120); axes.material.transparent = true; axes.material.opacity = .65; scene.add(axes);
+        camera.lookAt(controls.target);
+        window.addEventListener('resize', resizeScene);
+        animate();
+        loadGenerationConfig();
+      }
+      function resizeScene() { if (!renderer) return; const wrap=$('canvas-wrap'); camera.aspect=wrap.clientWidth/wrap.clientHeight; camera.updateProjectionMatrix(); renderer.setSize(wrap.clientWidth,wrap.clientHeight); }
+      function animate() { requestAnimationFrame(animate); controls?.update(); renderer?.render(scene,camera); }
+
+      function makePartMaterial(color=0x168b82){return new THREE.MeshStandardMaterial({color,roughness:.24,metalness:.34});}
+      function renderDiagnostics() {
+        if(currentSketchWorkspace){
+          $('modelReview').replaceChildren();
+          if(buildError){
+            $('healthStatus').className='status-warn';$('healthStatus').textContent='拉伸构建未通过';
+            const diagnostics=buildError.diagnostics||[];$('healthText').textContent=diagnostics.length+' 条诊断';const list=$('diagnosticList');list.replaceChildren();
+            if(!diagnostics.length)list.textContent=buildError.message;else diagnostics.forEach(d=>{const item=document.createElement('div');item.className='diagnostic-item';item.textContent=d.message+(d.suggestion?' · '+d.suggestion:'');list.appendChild(item);});
+            $('pipelineText').textContent='请修正草图轮廓后再次生成拉伸实体。';return;
+          }
+          $('healthStatus').className='hint';$('healthStatus').textContent='草图工作区 · 尚无实体';$('healthText').textContent='约束状态见草图工作台';$('diagnosticList').textContent='草图可独立保存。闭合草图后可直接生成拉伸实体。';$('pipelineText').textContent='编辑几何与尺寸后，点击「求解草图」或「生成拉伸实体」。';return;
+        }
+        const review=$('modelReview');review.replaceChildren();
+        if(state.generationReview){
+          const details=state.generationReview,heading=document.createElement('strong');heading.textContent=details.repaired?'自动修复后的需求核对':'生成结果需求核对';review.appendChild(heading);
+          const append=(label,value)=>{const item=document.createElement('div');item.textContent=label+'：'+value;item.style.marginTop='6px';review.appendChild(item);};
+          (details.assumptions||[]).forEach(value=>append('假设',typeof value==='string'?value:JSON.stringify(value)));
+          (details.warnings||[]).forEach(value=>append('注意',typeof value==='string'?value:value.message||JSON.stringify(value)));
+          const uncertain=(details.parameters||[]).filter(value=>!['prompt','explicit','description','user_hint','derived'].includes(value.source));
+          if(uncertain.length)append('尺寸来源',uncertain.slice(0,8).map(value=>parameterLabel(value.field)+' = '+value.value+'（'+({image:'参考图',assumed:'假设',inferred:'推断'}[value.source]||'推断')+'）').join('；'));
+          append('核对提示','实体有效仅表示几何通过检查，请核对生成尺寸、假设与原始要求。');
+        }
+        if(buildBusy || buildResult || buildError || !currentDocument){
+          const diagnostics=buildError?.diagnostics||buildResult?.diagnostics||[];
+          const problems=diagnostics.filter(d=>d.severity!=='info');
+          $('healthStatus').className=buildError?'status-warn':buildResult?'status-ok':'hint';
+          $('healthStatus').textContent=buildBusy?(activeBuildKind==='selection-edit'?'正在局部重算特征':'正在重建实体'):buildError?'构建未通过':buildResult?'实体有效 · 1 solid':'等待构建';
+          $('healthText').textContent=problems.length+' 条诊断';
+          const list=$('diagnosticList');list.replaceChildren();
+          if(buildError && !diagnostics.length){const item=document.createElement('div');item.textContent=buildError.message;list.appendChild(item);}
+          problems.forEach(d=>{const feature=state.features.find(f=>f.id===d.featureId);const item=document.createElement(feature?'button':'div');if(feature){item.type='button';item.addEventListener('click',()=>selectFeature(feature.id));item.title='定位特征：'+feature.name;}item.className='diagnostic-item';const action=diagnosticActions[d.code];item.textContent=(feature?feature.name+'：':'')+d.message+(d.suggestion?' · '+d.suggestion:'')+(action?' → '+action:'');list.appendChild(item);});
+          if(!problems.length&&!buildError) list.textContent=buildResult?'体积、网格和导出均来自同一个 OCCT 实体。':'参数确认后生成真实实体。';
+          return;
+        }
+      }
+      function renderModel() {
+        if (!scene || !THREE) return;
+        disposeModel();modelGroup=new THREE.Group();scene.add(modelGroup);
+        if(buildResult?.mesh?.vertices?.length){
+          const data=buildResult.mesh,geometry=new THREE.BufferGeometry();
+          geometry.setAttribute('position',new THREE.Float32BufferAttribute(data.vertices.flat(),3));
+          geometry.setIndex(data.faces.flat());geometry.computeVertexNormals();
+          const body=new THREE.Mesh(geometry,makePartMaterial());body.castShadow=true;body.receiveShadow=true;modelGroup.add(body);
+          modelGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(geometry,28),new THREE.LineBasicMaterial({color:0x0a4d47,transparent:true,opacity:.42})));
+          selectionEdgeGroup=new THREE.Group();selectionEdgeGroup.name='selectable-brep-edges';modelGroup.add(selectionEdgeGroup);
+          (data.edges||[]).forEach(edge=>{
+            const lineGeometry=new THREE.BufferGeometry().setFromPoints([
+              new THREE.Vector3(...edge.start),new THREE.Vector3(...edge.end)
+            ]);
+            const material=new THREE.LineBasicMaterial({color:selectedTopology?.edgeKey===edge.key?0xf08c46:0x155c57,transparent:true,opacity:selectedTopology?.edgeKey===edge.key?1:.001});
+            const line=new THREE.Line(lineGeometry,material);line.userData={topology:edge};selectionEdgeGroup.add(line);
+          });
+        }
+      }
+
+      function selectTopologyEdge(edge){
+        selectedTopology=edge?{kind:'edge',edgeKey:edge.key,signature:edge}:null;
+        renderModel();
+        if(edge){
+          $('selectionChip').textContent='EDGE · '+Number(edge.lengthMm||0).toFixed(2)+' mm';
+          $('commandInput').placeholder='已选中一条边。输入“帮我这里添加个倒角”或“这里做 R2 圆角”…';
+          $('statusMessage').textContent='已选择模型边，可直接输入局部修改要求';
+        }
+      }
+
+      function handleViewportSelection(event){
+        if(!renderer||!camera||currentSketchWorkspace||!selectionEdgeGroup)return;
+        const rect=renderer.domElement.getBoundingClientRect();
+        const pointer=new THREE.Vector2(((event.clientX-rect.left)/rect.width)*2-1,-((event.clientY-rect.top)/rect.height)*2+1);
+        const raycaster=new THREE.Raycaster();raycaster.params.Line={threshold:Math.max(.8,(camera.position.distanceTo(controls.target)||100)*.012)};raycaster.setFromCamera(pointer,camera);
+        const hit=raycaster.intersectObjects(selectionEdgeGroup.children,false)[0];
+        if(hit?.object?.userData?.topology) selectTopologyEdge(hit.object.userData.topology);
+      }
+
+      const diagnosticActions={
+        FINAL_MULTI_SOLID:'改用装配或概念模式，或把这些部分 union 成一体',
+        CUT_NO_EFFECT:'检查刀具位置/方向与切除深度，确认刀具穿过材料',
+        EXTENT_LIMIT:'把整件按比例缩放到 2000 mm 内（整车常用 1:10）',
+        INVALID_SOLID:'检查轮廓是否闭合、是否存在零厚度',
+        LOFT_FAILED:'让各截面点数一致、绕向一致，差异大时补中间截面',
+        THREAD_FAILED:'缩短螺纹长度或增大直径后重试',
+        REFERENCE_LOST:'重新在模型上选择目标边',
+        REFERENCE_AMBIGUOUS:'给目标边增加相邻面约束后重选',
+        WALL_TOO_THICK:'减小壁厚，使内腔仍能形成',
+        SELECTOR_EMPTY:'更换边选择条件，或检查输入实体是否有该方向的边',
+        ACCEPTANCE_FAILED:'按未通过的检查项调整参数后重建'
+      };
+      const acceptanceColors={pass:'#0a7d43',fail:'#b3261e',unverified:'#9a6b00'};
+      const acceptanceWords={pass:'通过',fail:'不通过',unverified:'未测'};
+      function renderAcceptance(result){
+        const list=$('acceptanceList'),badge=$('acceptanceBadge');if(!list||!badge)return;
+        const checks=result&&result.dimensionChecks&&result.dimensionChecks.checks;
+        if(!Array.isArray(checks)||!checks.length){list.textContent='构建后显示尺寸与拓扑自检。';badge.textContent='—';badge.style.color='';const timingsLine=$('buildTimings');if(timingsLine)timingsLine.textContent='';return;}
+        const summary=result.dimensionChecks;
+        const issues=Number(summary.failed)||0,untested=Number(summary.unverified)||0;
+        badge.textContent=issues?`${issues} 项不通过`:(untested?`${untested} 项未测`:'通过');
+        badge.style.color=issues?acceptanceColors.fail:(untested?acceptanceColors.unverified:acceptanceColors.pass);
+        list.replaceChildren();
+        checks.forEach(check=>{
+          const row=document.createElement('div');
+          row.style.cssText='display:flex;gap:6px;align-items:flex-start;margin:5px 0;line-height:1.4';
+          const dot=document.createElement('span');
+          dot.style.cssText='flex:0 0 auto;width:7px;height:7px;border-radius:50%;margin-top:5px;background:'+(acceptanceColors[check.status]||'#667');
+          const text=document.createElement('span');
+          text.textContent=`${check.label}：${acceptanceWords[check.status]||check.status}${check.detail?' · '+check.detail:''}`;
+          row.append(dot,text);list.appendChild(row);
+        });
+        renderTimings(result);
+      }
+      function renderTimings(result){
+        const line=$('buildTimings');if(!line)return;
+        const timings=result&&result.stats&&result.stats.timings;
+        if(!timings){line.textContent='';return;}
+        const parts=[['特征图',timings.featureGraphMs],['校验',timings.validationMs],['自检',timings.dimensionCheckMs],['网格',timings.meshMs],['导出',timings.exportMs]]
+          .filter(([,value])=>typeof value==='number')
+          .map(([label,value])=>`${label} ${value<1000?value.toFixed(0)+' ms':(value/1000).toFixed(2)+' s'}`);
+        const hits=Number(result.stats.cacheHits)||0;
+        line.textContent='耗时：'+parts.join(' · ')+(hits?` · 缓存命中 ${hits} 个特征`:'');
+      }
+      const ASSEMBLY_MATERIAL_NAMES={steel:'钢',aluminum:'铝',stainless:'不锈钢',brass:'黄铜',abs:'ABS',pla:'PLA',nylon:'尼龙',petg:'PETG'};
+let assemblyBodies=[],lastAssemblyResult=null;
+function assemblyNumber(id){const value=Number($(id).value);return Number.isFinite(value)?value:0;}
+function assemblyDocument(){return state.genericDocument?clone(state.genericDocument):null;}
+function addAssemblyPart(){
+  const document_=assemblyDocument();
+  if(!document_){showToast('先构建一个零件，再加入装配。');return;}
+  const id='part'+(assemblyBodies.length+1);
+  assemblyBodies.push({id,name:(state.name||id),material:$('assemblyMaterial').value,document:document_,placement:{translation:[assemblyNumber('assemblyX'),assemblyNumber('assemblyY'),assemblyNumber('assemblyZ')]}});
+  lastAssemblyResult=null;renderAssembly();
+}
+function clearAssembly(){assemblyBodies=[];lastAssemblyResult=null;renderAssembly();}
+function renderAssembly(){
+  const badge=$('assemblyBadge');if(badge)badge.textContent=assemblyBodies.length+' 件';
+  const tree=$('assemblyTree');if(!tree)return;tree.replaceChildren();
+  if(!assemblyBodies.length){tree.textContent='装配为空。';}
+  assemblyBodies.forEach((body,index)=>{
+    const line=document.createElement('div');
+    line.textContent=(index+1)+'. '+body.name+' · '+(ASSEMBLY_MATERIAL_NAMES[body.material]||body.material)+' · @('+body.placement.translation.join(', ')+') mm';
+    tree.append(line);
+  });
+  refreshMateSelectors();renderMates();
+  if(!lastAssemblyResult){$('assemblyInterferences').textContent='';$('assemblyBom').textContent='';}
+}
+let assemblyMates=[];
+const MATE_KIND_NAMES={coincident:'贴合',concentric:'同轴',distance:'距离',angle:'角度'};
+function refreshMateSelectors(){
+  ['mateA','mateB'].forEach(id=>{
+    const select=$(id);if(!select)return;
+    const keep=select.value;
+    select.replaceChildren();
+    assemblyBodies.forEach(body=>{const option=document.createElement('option');option.value=body.id;option.textContent=body.name+' ('+body.id+')';select.append(option);});
+    if(keep&&assemblyBodies.some(body=>body.id===keep))select.value=keep;
+  });
+}
+function renderMates(){
+  const box=$('mateList');if(!box)return;box.replaceChildren();
+  if(!assemblyMates.length){box.textContent='配合：未添加（可直接计算装配，只报干涉与 BOM）。';return;}
+  const title=document.createElement('div');title.textContent='配合 '+assemblyMates.length+' 条：';box.append(title);
+  assemblyMates.forEach((mate,index)=>{
+    const line=document.createElement('div');
+    const valueLabel=mate.kind==='angle'?mate.value+'°':mate.value+' mm';
+    line.textContent='· '+(index+1)+'. '+(MATE_KIND_NAMES[mate.kind]||mate.kind)+' '+mate.a+' → '+mate.b+' · @'+mate.axis.toUpperCase()+' · '+valueLabel;
+    box.append(line);
+  });
+}
+function addMate(){
+  if(assemblyBodies.length<2){showToast('配合需要至少两个零件。');return;}
+  const kind=$('mateKind').value,a=$('mateA').value,b=$('mateB').value;
+  if(!a||!b||a===b){showToast('基准件与装配件不能相同。');return;}
+  const value=Number($('mateValue').value)||0;
+  assemblyMates.push({kind,a,b,axis:$('mateAxis').value,value});
+  renderMates();
+}
+function clearMates(){assemblyMates=[];renderMates();}
+function renderAssemblyResult(result){
+  const status=$('assemblyStatus'),interferences=$('assemblyInterferences'),bomBox=$('assemblyBom');
+  status.textContent='';
+  interferences.replaceChildren();bomBox.replaceChildren();
+  if(result.status!=='ok'){
+    const diagnostic=(result.diagnostics||[])[0];
+    status.textContent='装配失败：'+((diagnostic&&diagnostic.message)||'未知错误');
+    return;
+  }
+  const size=(result.assemblyBBoxMm||{}).size||[0,0,0];
+  const parts=(result.bom||{}).summary||{};
+  status.textContent='装配成功：'+result.bodies.length+' 件，包络 '+size.map(value=>Number(value).toFixed(1)).join(' × ')+' mm，'+(parts.partCount||0)+' 件计入 BOM';
+  if(result.explodeMm){
+    const line=document.createElement('div');
+    line.textContent='爆炸视图：'+(result.explodeMode==='radial'?'径向':String(result.explodeMode).toUpperCase()+' 轴')+' '+Number(result.explodeMm).toFixed(1)+' mm（仅影响视图，干涉与配合仍在装配状态下计算）';
+    interferences.append(line);
+  }
+  const pairs=result.interferences||[];
+  if(!pairs.length){interferences.textContent='干涉：未发现（体积容差 '+(result.interferenceToleranceMm3??0)+' mm³）';}
+  else{
+    const title=document.createElement('div');title.textContent='干涉 '+pairs.length+' 处：';interferences.append(title);
+    pairs.forEach(pair=>{const line=document.createElement('div');line.textContent='· '+(pair.a||'?')+' ↔ '+(pair.b||'?')+'：'+Number(pair.volumeMm3||0).toFixed(2)+' mm³';interferences.append(line);});
+  }
+  const mates=result.mates||[];
+  if(mates.length){
+    const title=document.createElement('div');title.textContent='配合检查 '+mates.length+' 条：';interferences.append(title);
+    mates.forEach(mate=>{
+      const line=document.createElement('div');
+      const valueLabel=mate.kind==='angle'?mate.value+'°':mate.value+' mm';
+      line.textContent='· '+(MATE_KIND_NAMES[mate.kind]||mate.kind)+' '+mate.a+' → '+mate.b+' @'+String(mate.axis).toUpperCase()+' '+valueLabel+'：'+(mate.status==='pass'?'通过':mate.status==='fail'?'不通过':'未测')+' · '+(mate.detail||'');
+      interferences.append(line);
+    });
+  }
+  const acceptance=result.acceptance||{};
+  if(acceptance.status){
+    const line=document.createElement('div');
+    const clearance=acceptance.clearanceMm==null?'未设阈值':(acceptance.minClearanceMm==null?'无法测量':Number(acceptance.minClearanceMm).toFixed(2)+' mm / 阈值 '+Number(acceptance.clearanceMm).toFixed(2)+' mm');
+    line.textContent='装配验收：'+(acceptance.status==='pass'?'通过':'不通过')+' · 干涉 '+((acceptance.interferenceFree)?'0 处':(acceptance.interferenceCount+' 处'))+' · 最小间隙 '+clearance+(acceptance.matesOk===false?' · 配合未通过：'+acceptance.failedMates.join(', '):'');
+    interferences.append(line);
+  }
+  const rows=(result.bom||{}).rows||[];
+  if(rows.length){
+    const title=document.createElement('div');title.textContent='BOM（件号 / 材料 / 体积 / 质量）：';bomBox.append(title);
+    rows.forEach(row=>{const line=document.createElement('div');line.textContent='· '+row.item+'. '+row.name+' · '+row.material+' · '+Number(row.volumeMm3).toFixed(1)+' mm³ · '+Number(row.massKg).toFixed(4)+' kg';bomBox.append(line);});
+    const summary=(result.bom||{}).summary||{};
+    const total=document.createElement('div');total.textContent='合计：'+(summary.partCount||0)+' 件 · '+Number(summary.totalVolumeMm3||0).toFixed(1)+' mm³ · '+Number(summary.totalMassKg||0).toFixed(4)+' kg';bomBox.append(total);
+    const notes=(result.bom||{}).notes||[];
+    notes.forEach(note=>{const line=document.createElement('div');line.textContent='注：'+note;bomBox.append(line);});
+  }
+  const svgFile=(result.files||{}).svg;
+  if(svgFile){
+    const line=document.createElement('div');
+    const link=document.createElement('a');
+    link.href=svgFile;
+    link.textContent=(result.explodeMm?'爆炸视图（SVG）':'装配三视图（SVG）');
+    link.setAttribute('download','');
+    line.textContent=result.explodeMm?'零件按爆炸方向分离后的三视图：':'装配三视图：';
+    line.append(link);
+    bomBox.append(line);
+  }
+}
+async function runAssembly(){
+  if(!assemblyBodies.length){showToast('先加入至少一个零件。');return;}
+  $('assemblyStatus').textContent='正在构建装配并计算干涉…';
+  const materials={};assemblyBodies.forEach(body=>{if(body.material)materials[body.id]=body.material;});
+  try{
+    const result=await fetchJson('/api/assembly/build',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({bodies:assemblyBodies.map(body=>({id:body.id,name:body.name,document:body.document,placement:body.placement})),materials,mates:assemblyMates,clearanceMm:($('clearanceMm').value!==''?Number($('clearanceMm').value):null),explode:(()=>{const raw=$('explodeMm')?$('explodeMm').value:'';const value=raw===''?0:Number(raw);return value>0?value:null;})(),explodeMode:$('explodeMode')?$('explodeMode').value:'radial',export:['mesh','step','svg']})});
+    lastAssemblyResult=result;renderAssemblyResult(result);
+  }catch(error){$('assemblyStatus').textContent='装配失败：'+(error.message||error);}
+}
+$('addAssemblyPartBtn')?.addEventListener('click',addAssemblyPart);
+$('clearAssemblyBtn')?.addEventListener('click',clearAssembly);
+$('runAssemblyBtn')?.addEventListener('click',runAssembly);
+$('addMateBtn')?.addEventListener('click',addMate);
+$('clearMatesBtn')?.addEventListener('click',clearMates);
+function renderBuildAvailability(){
+        $('volumeStat').textContent=buildResult?(buildResult.stats.volumeMm3/1000).toFixed(2)+' cm³':'—';$('weightStat').textContent=buildResult?((Number(buildResult.stats.buildMs)||0)/1000).toFixed(2)+' s':'—';
+        $('revisionText').textContent='REV '+state.revision;$('statusRevision').textContent=state.revision;$('docName').textContent=state.name;$('viewTitleText').textContent=state.name;
+        $('featureCount').textContent='· '+state.features.filter(f=>f.id!=='body-1').length+' 个特征';$('partCount').textContent=parts.length+' 件';
+        $('engineBadge').textContent=currentSketchWorkspace?'2D 草图':buildBusy?(activeBuildKind==='selection-edit'?'局部重算中':'正在构建'):buildError?'构建失败':buildResult?'OCCT / B-REP':'待构建';
+        $('saveBtn').disabled=!currentDocument||!buildResult||buildBusy||!!buildError;
+        const links=$('exportLinks');links.replaceChildren();if(buildResult&&!buildBusy&&!buildError)Object.entries(buildResult.files||{}).forEach(([format,url])=>{const a=document.createElement('a');a.href=API+url;a.textContent='导出 '+format.toUpperCase();links.appendChild(a);});
+        renderAcceptance(buildBusy||buildError?null:buildResult);
+      }
+
+      const iconFor = (type) => ({body:'●',sketch:'⌁',extrude:'↥',revolve:'⟳',flange:'◎',shell:'▣',pocket:'▾',boss:'▰',rib:'◢',fillet:'◒',hole:'◉',linear_pattern:'≡',circular_pattern:'◌',mirror:'◇',keyway:'⌑'}[type] || '·');
+      const featureStateLabels={pending:'待构建',succeeded:'已完成',failed:'失败',suppressed:'已抑制'};
+      function featureState(feature,context={buildBusy,buildError,buildResult}){
+        if(context.buildBusy)return feature.status==='suppressed'?'suppressed':'pending';
+        if(feature.type==='body')return context.buildError?'failed':context.buildResult?'succeeded':'pending';
+        if(context.buildError?.diagnostics?.some(d=>d.severity==='error'&&d.featureId===feature.id))return 'failed';
+        if(context.buildError?.diagnostics?.some(d=>d.severity==='error'&&d.operation===Object.keys(opTypes).find(op=>opTypes[op]===feature.type)))return 'failed';
+        return ['succeeded','failed','suppressed'].includes(feature.status)?feature.status:'pending';
+      }
+      function renderTree() {
+        rememberActivePart();const root=$('featureTree'),scrollTop=root.scrollTop;root.replaceChildren();
+        const list=document.createElement('ul');list.className='part-list';root.appendChild(list);
+        parts.forEach(part=>{
+          const active=part.id===activePartId,saved=part.snapshot,partState=active?state:saved?.state||initialState;
+          const context=active?{buildBusy,buildError,buildResult}:{buildBusy:false,buildError:saved?.buildError,buildResult:saved?.buildResult};
+          const item=document.createElement('li');item.className='part-item';item.dataset.partId=part.id;list.appendChild(item);
+          const row=document.createElement('div');row.className='part-row'+(active?' current':'');item.appendChild(row);
+          const disclosure=document.createElement('button');disclosure.className='part-disclosure';disclosure.type='button';disclosure.dataset.partId=part.id;disclosure.setAttribute('aria-label',(part.expanded?'收起':'展开')+' '+partState.name+' 的特征树');disclosure.setAttribute('aria-expanded',String(part.expanded));disclosure.setAttribute('aria-controls','features-'+part.id);
+          const chevron=document.createElement('span');chevron.className='part-chevron';chevron.setAttribute('aria-hidden','true');disclosure.appendChild(chevron);disclosure.addEventListener('click',()=>togglePart(part.id));row.appendChild(disclosure);
+          const select=document.createElement('button');select.type='button';select.className='part-select';select.dataset.partId=part.id;select.setAttribute('aria-label','切换零件：'+partState.name);select.setAttribute('aria-pressed',String(active));select.title=partState.name;
+          const partIcon=document.createElement('span');partIcon.className='part-icon';partIcon.setAttribute('aria-hidden','true');select.appendChild(partIcon);
+          const partCopy=document.createElement('span');partCopy.className='node-copy';const partName=document.createElement('span'),partMeta=document.createElement('span');partName.className='node-name';partName.textContent=partState.name;partMeta.className='node-type';
+          const workspace=active?currentSketchWorkspace:saved?.currentSketchWorkspace;
+          const statusLabel=workspace?'草图工作区':context.buildBusy?'构建中':context.buildError?'构建未通过':context.buildResult?'已构建':partState.features.length?'待构建':'待生成';
+          partMeta.textContent=partState.features.filter(f=>f.id!=='body-1').length+' 个特征 · '+statusLabel;partCopy.append(partName,partMeta);select.appendChild(partCopy);select.addEventListener('click',()=>switchPart(part.id));row.appendChild(select);
+          const features=document.createElement('div');features.className='part-features';features.id='features-'+part.id;features.hidden=!part.expanded;features.setAttribute('role','group');features.setAttribute('aria-label',partState.name+' 的特征树');item.appendChild(features);
+          if(!partState.features.length){const empty=document.createElement('div');empty.className='tree-empty';empty.textContent='添加描述或参考图，生成这个零件的特征。';features.appendChild(empty);}
+          partState.features.forEach(f=>{
+          const statusValue=featureState(f,context),statusText=context.buildBusy&&statusValue==='pending'?'构建中':featureStateLabels[statusValue];
+           const featureName=f.id==='body-1'?(workspace?'草图工作区':'零件参数'):f.name;
+          const node=document.createElement('button');node.type='button';node.className='tree-node'+(active&&state.selected===f.id?' active':'');node.dataset.id=f.id;node.dataset.partId=part.id;node.dataset.state=statusValue;node.setAttribute('aria-label',featureName+'，'+statusText);node.setAttribute('aria-pressed',String(active&&state.selected===f.id));node.title=f.subtype;
+          const ico=document.createElement('span'); ico.className='node-icon '+(f.type==='body'?'body':f.type==='sketch'?'sketch':f.type==='fillet'||f.type==='hole'?'detail':'feature'); ico.textContent=iconFor(f.type); node.appendChild(ico);
+          const copy=document.createElement('span');copy.className='node-copy';const name=document.createElement('span'),type=document.createElement('span');name.className='node-name';type.className='node-type';name.textContent=featureName;type.textContent=f.subtype;copy.append(name,type);node.appendChild(copy);
+          const status=document.createElement('span');status.className='node-state';status.textContent=statusValue==='failed'?'!':statusValue==='succeeded'?'✓':statusValue==='suppressed'?'−':'…';status.title=statusText;status.setAttribute('aria-hidden','true');node.appendChild(status);node.addEventListener('click',()=>switchPart(part.id,f.id));features.appendChild(node);
+          });
+        });
+        const expand=parts.every(part=>!part.expanded);$('collapsePartsBtn').setAttribute('aria-label',expand?'展开全部特征':'收起全部特征');$('collapsePartsBtn').title=expand?'展开全部特征':'收起全部特征';$('partCount').textContent=parts.length+' 件';root.scrollTop=scrollTop;
+      }
+      function selectedFeature() { return state.features.find(f=>f.id===state.selected) || state.features[0]; }
+      function selectFeature(id) { state.selected=id; renderTree(); renderInspector(); const f=selectedFeature(); if(f)$('selectionChip').textContent=f.name+' · '+(currentSketchWorkspace?'草图工作区':state.genericDocument?'建模步骤':'参数'); }
+      function renderInspector() {
+        const f=selectedFeature(); if(!f){$('selectedId').textContent='—';$('selectionName').textContent='尚未生成零件';$('selectionType').textContent='添加描述，或参考图与描述';$('selectionSymbol').textContent='—';$('paramGrid').replaceChildren();renderDiagnostics();return;}
+        $('selectedId').textContent='F-'+String(state.features.indexOf(f)+1).padStart(3,'0');
+        $('selectionName').textContent=f.name; $('selectionType').textContent=f.subtype+' · editable'; $('selectionSymbol').textContent=iconFor(f.type);
+        const grid=$('paramGrid'); grid.replaceChildren();
+        const addParam=(label,key,value,unit='mm',full=false,type='number',options=[])=>{
+          const wrap=document.createElement('div'); wrap.className='param'+(full?' full':'');
+          const input=type==='select'?document.createElement('select'):document.createElement('input');
+          if(type!=='select') input.type=type; input.value=value ?? ''; input.dataset.key=key;
+          if(type==='number'){const count=key.endsWith('Count');input.step=count?'1':'any';if(!state.genericDocument){input.min=key==='radius'||count?'0':'0.1';input.max=count?'16':key==='radius'?'1000':'2000';}}
+          const editable={bracket:['width','depth','height','radius','holeDiameter','holeCount','spacingX','spacingY','wallHeight','wallThickness','ribCount'],flange:['shaftDiameter','shaftLength','flangeDiameter','flangeThickness','holeDiameter','holeCount','pitchDiameter','keyWidth','keyDepth','keyLength'],gearbox:['width','depth','height','wallThicknessBox','radius','holeDiameter'],box:['width','depth','height']}[state.template||'box'];
+          if(!state.genericDocument&&!currentParametricDocument&&!editable.includes(key)){input.disabled=true;input.title='该字段由旧版模板固定';}
+          const problem=buildError?.diagnostics.find(d=>d.field==='model.'+key||d.field==='parameters.'+key);if(problem){wrap.classList.add('invalid');input.setAttribute('aria-invalid','true');input.title=problem.message;}
+          const labelEl=document.createElement('label'); labelEl.textContent=label;input.id='parameter-'+key;labelEl.htmlFor=input.id;
+          const ctrl=document.createElement('div'); ctrl.className='param-control'; ctrl.appendChild(input);
+          if(type==='select'){(options.length?options:['XY','YZ','ZX']).forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;input.appendChild(o)});input.value=value;}
+          if(unit){const u=document.createElement('span');u.className='param-unit';u.textContent=unit;ctrl.appendChild(u)}
+          wrap.append(labelEl,ctrl); input.addEventListener('change',()=>updateParam(key,input.value));
+          if(currentParametricDocument&&['length','symmetric'].includes(key)) input.addEventListener('input',()=>updateParam(key,input.value));
+          grid.appendChild(wrap);
+        };
+        const m=state.model, p=f.params||{};
+        if(state.genericDocument){
+          const labels=state.genericDocument.parameterLabels||{};
+          const genericParams=state.genericDocument.parameters||{};
+          const used=referencedParameters(state.genericDocument),expressions=state.genericDocument.parameterExpressions||{},readOnly=new Set(state.genericDocument.readOnlyParameters||[]);
+          Object.entries(genericParams).forEach(([key,value])=>{
+            if((!used.has(key)&&!readOnly.has(key))||Object.hasOwn(expressions,key)||/CutHeight|CutDepth|tool_/i.test(key))return;
+            const numeric=typeof value==='number',unit=/count|number|quantity/i.test(key)?'':/angle|rotation/i.test(key)?'°':'mm'; addParam(labels[key]||parameterLabel(key),key,value,numeric?unit:'',false,numeric?'number':'text');
+            if(readOnly.has(key)){const wrap=grid.children[grid.children.length-1],input=wrap.querySelector('input');input.readOnly=true;input.setAttribute('aria-readonly','true');input.title='轮廓已固定；请修改描述后重新生成。';wrap.classList.add('param-readonly');const note=document.createElement('div');note.className='hint';note.textContent='修改描述后重新生成';note.style.fontSize='10px';note.style.marginTop='5px';wrap.appendChild(note);}
+          });
+          if(!grid.children.length){const empty=document.createElement('div');empty.className='hint';empty.textContent='该文档没有可直接修改的尺寸，请编辑建模步骤。';grid.appendChild(empty);}
+          if(isEditableScrew(state.genericDocument)){const button=document.createElement('button');button.className='ghost-btn';button.textContent='修改螺纹 / 规格选项';button.addEventListener('click',()=>openScrewOptions());grid.appendChild(button);}
+          if(canAddLibraryThread(state.genericDocument)){
+            const note=document.createElement('div');note.className='hint';note.textContent='当前是简化光杆，没有螺纹几何。';grid.appendChild(note);
+            const button=document.createElement('button');button.id='addLibraryThreadBtn';button.className='ghost-btn';button.textContent=libraryThreadBusy?'正在生成真实外螺纹…':'生成真实外螺纹';button.disabled=libraryThreadBusy||buildBusy;button.addEventListener('click',addCurrentLibraryThread);grid.appendChild(button);
+          }
+          renderDiagnostics(); return;
+        }
+        if(currentSketchWorkspace){
+          addParam('工作区协议','workspace',currentSketchWorkspace.schemaVersion||'sketch-1.0','',true,'text');
+          addParam('单位','workspaceUnits',currentSketchWorkspace.units||'mm','',false,'text');
+          addParam('草图','workspaceSketch',currentSketch()?.name||'草图 1','',true,'text');
+          grid.querySelectorAll('input').forEach(input=>input.title='草图工作区信息');
+          renderDiagnostics(); return;
+        }
+        if(currentParametricDocument){
+          if(f.type==='sketch'){
+            addParam('平面','plane',f.params?.plane||'XY','',false,'select',['XY','XZ','YZ']);
+            addParam('实体数量','entityCount',currentParametricDocument.sketches.find(s=>s.id===f.id)?.entities?.length||0,'',true,'number');
+          } else if(f.type==='extrude'){
+            const feature=currentParametricDocument.features.find(item=>item.id===f.id),params=feature?.params||{};
+            addParam('拉伸长度','length',params.length,'mm');
+          addParam('对称拉伸','symmetric',params.symmetric?'是':'否','',false,'select',['否','是']);
+          } else addParam('特征类型','type',f.type,'',true,'text');
+          renderDiagnostics(); return;
+        }
+        if(f.type==='body'){
+          const keys=state.template==='flange'?['shaftDiameter','shaftLength','flangeDiameter','flangeThickness','pitchDiameter','holeDiameter','holeCount','keyWidth','keyDepth','keyLength']:state.template==='gearbox'?['width','depth','height','wallThicknessBox','radius','holeDiameter']:state.template==='box'?['width','depth','height']:['width','depth','height','wallHeight','wallThickness','radius','holeDiameter','holeCount','spacingX','spacingY','ribCount'];
+          const labels={width:'宽度',depth:'深度',height:'高度 / 底板厚度',wallHeight:'立板高度',wallThickness:'立板厚度',radius:'圆角半径',holeDiameter:'孔径',holeCount:'孔数量',spacingX:'孔距 X',spacingY:'孔距 Y',ribCount:'加强筋数量',shaftDiameter:'主轴直径',shaftLength:'轴长',flangeDiameter:'法兰直径',flangeThickness:'法兰厚度',pitchDiameter:'孔节圆直径',keyWidth:'键槽宽度',keyDepth:'键槽深度',keyLength:'键槽长度',wallThicknessBox:'壁厚'};
+          keys.forEach(key=>addParam(labels[key],key,m[key],key.endsWith('Count')?'':'mm'));
+        }
+        else if(f.type==='sketch'){ addParam('PLANE','plane',p.plane||'XY','',false,'select',['XY','YZ','ZX']); addParam('WIDTH','width',m.width); addParam('DEPTH','depth',m.depth); addParam('PROFILE','profile',p.profile||'Parametric profile','',true,'text'); }
+        else if(f.type==='extrude'){ addParam('EXTRUSION HEIGHT','height',p.distance??m.height); addParam('PROFILE','profile',p.profile||'Base profile','',true,'text'); }
+        else if(f.type==='extrude_wall'){ addParam('WALL HEIGHT','wallHeight',m.wallHeight); addParam('WALL THICKNESS','wallThickness',m.wallThickness); }
+        else if(f.type==='rib'){ addParam('RIB COUNT','ribCount',m.ribCount,'',false,'number'); addParam('RIB THICKNESS','ribThickness',p.thickness||8); }
+        else if(f.type==='fillet'){ addParam('RADIUS','radius',m.radius); addParam('AFFECTED EDGES','edges',p.edges||'inside edges','',true,'text'); }
+        else if(f.type==='hole'){ addParam('孔径','holeDiameter',m.holeDiameter); addParam('孔数量','holeCount',m.holeCount,'');if(state.template==='flange')addParam('孔节圆直径','pitchDiameter',m.pitchDiameter);else{addParam('孔距 X','spacingX',m.spacingX);addParam('孔距 Y','spacingY',m.spacingY);} }
+        else if(f.type==='linear_pattern'){ addParam('INSTANCE COUNT','holeCount',m.holeCount,'',false,'number'); addParam('SPACING X','spacingX',m.spacingX); addParam('DIRECTION','direction',p.direction||'X','',false,'select',['X','Y']); }
+        else if(f.type==='mirror'){ addParam('MIRROR PLANE','plane',p.plane||'YZ','',false,'select',['XY','YZ','ZX']); }
+        else if(f.type==='revolve'){ addParam('SHAFT DIAMETER','shaftDiameter',m.shaftDiameter); addParam('SHAFT LENGTH','shaftLength',m.shaftLength); addParam('AXIS','axis',p.axis||'Y','',false,'select',['X','Y','Z']); }
+        else if(f.type==='flange'){ addParam('FLANGE DIAMETER','flangeDiameter',m.flangeDiameter); addParam('FLANGE THICKNESS','flangeThickness',m.flangeThickness); addParam('END COUNT','endCount',2,'',false,'number'); }
+        else if(f.type==='circular_pattern'){ addParam('INSTANCE COUNT','circularCount',p.count||6,'',false,'number'); addParam('PITCH DIAMETER','pitchDiameter',p.pitchDiameter||m.flangeDiameter*.68); }
+        else if(f.type==='keyway'){ addParam('KEY WIDTH','keyWidth',p.width||8); addParam('KEY DEPTH','keyDepth',p.depth||4); addParam('KEY LENGTH','keyLength',p.length||50); }
+        else if(f.type==='shell'){ addParam('WALL THICKNESS','wallThicknessBox',m.wallThicknessBox); addParam('OPENING','opening',p.opening||'top','',false,'select',['top','bottom','side']); }
+        else if(f.type==='pocket'){ addParam('CUT DEPTH','pocketDepth',p.depth||20); addParam('PROFILE','profile',p.profile||'service opening','',true,'text'); }
+        else if(f.type==='boss'){ addParam('BOSS COUNT','bossCount',p.count||4,'',false,'number'); addParam('BOSS DIAMETER','bossDiameter',p.diameter||10); }
+        else { addParam('OPERATION','operation',f.type,'',true,'text'); }
+        renderDiagnostics();
+      }
+      function updateParam(key,value) {
+        if(currentParametricDocument){
+          const feature=selectedFeature(),target=currentParametricDocument.features.find(item=>item.id===feature?.id);
+          if(target&&target.type==='sketch.extrude'&&['length','symmetric'].includes(key)){
+            if(key==='length'){const n=Number(value);if(!Number.isFinite(n)||n<=0){showToast('拉伸长度必须大于 0');renderInspector();return;}target.params.length=n;}
+            else target.params.symmetric=value==='是';
+            currentParametricDocument.revision=(currentParametricDocument.revision||0)+1;currentDocument=clone(currentParametricDocument);state.revision++;scheduleParametricRebuild();return;
+          }
+          return;
+        }
+        if(state.genericDocument){
+          if(!Object.hasOwn(state.genericDocument.parameters||{},key))return;
+          if((state.genericDocument.readOnlyParameters||[]).includes(key)){showToast('该尺寸决定已采样轮廓，请修改描述后重新生成。');renderInspector();return;}
+          if(Object.hasOwn(state.genericDocument.parameterExpressions||{},key)||!referencedParameters(state.genericDocument).has(key)){showToast('该字段由建模步骤计算，请修改原始尺寸。');renderInspector();return;}
+          const original=state.genericDocument.parameters[key],next=typeof original==='number'?Number(value):value;
+          if(typeof original==='number'&&(String(value).trim()===''||!Number.isFinite(next))){showToast('参数无效，请输入有限数值。');renderInspector();return;}
+          pushHistory();state.genericDocument.parameters[key]=next;state.model[key]=next;state.revision++;scheduleRebuild();showToast('参数已更新，正在重建 · '+key);return;
+        }
+        const numericKeys=['width','depth','height','radius','holeDiameter','holeCount','spacingX','spacingY','wallHeight','wallThickness','ribCount','shaftDiameter','shaftLength','flangeDiameter','flangeThickness','wallThicknessBox','circularCount','pitchDiameter','keyWidth','keyDepth','keyLength','pocketDepth','bossCount','bossDiameter','ribThickness'];
+        const n=Number(value);
+        if(numericKeys.includes(key) && (String(value).trim()===''||!Number.isFinite(n)||n<0||(['width','depth','height','wallHeight','shaftLength'].includes(key)&&n===0))){showToast('参数无效 · 请输入正数');renderInspector();return;}
+        if(key.endsWith('Count')&&(!Number.isInteger(n)||n>16)){showToast('数量必须为 0 到 16 的整数');renderInspector();return;}
+        if(key==='radius' && n>=Math.min(state.model.width,state.model.depth)/2){showToast('圆角半径必须小于短边的一半');renderInspector();return;}
+        if(key==='holeDiameter' && state.template!=='flange' && n>=Math.min(state.model.width,state.model.depth)){showToast('孔径不能大于零件包络');renderInspector();return;}
+        pushHistory(); const f=selectedFeature();
+        const modelKeys=['width','depth','height','radius','holeDiameter','holeCount','spacingX','spacingY','wallHeight','wallThickness','ribCount','shaftDiameter','shaftLength','flangeDiameter','flangeThickness','wallThicknessBox','pitchDiameter','keyWidth','keyDepth','keyLength'];
+        if(modelKeys.includes(key)) state.model[key]=n; else if(f){f.params=f.params||{}; f.params[key]=numericKeys.includes(key)?n:value;}
+        syncFeatureParams(); state.revision++; scheduleRebuild(); showToast('参数已更新，正在重建 · '+key);
+      }
+      function syncFeatureParams() { state.features.forEach(f=>{ const p=f.params||{}; if(f.type==='sketch') p.profile=state.model.width+' × '+state.model.depth+' mm'; if(f.type==='extrude') p.distance=state.model.height; if(f.type==='extrude_wall') Object.assign(p,{wallHeight:state.model.wallHeight,thickness:state.model.wallThickness}); if(f.type==='rib') p.count=state.model.ribCount; if(f.type==='fillet') p.radius=state.model.radius; if(f.type==='hole'||f.type==='hole_wizard'||f.type==='linear_pattern') Object.assign(p,{diameter:state.model.holeDiameter,count:state.model.holeCount,spacingX:state.model.spacingX,spacingY:state.model.spacingY}); if(f.type==='revolve') Object.assign(p,{diameter:state.model.shaftDiameter,length:state.model.shaftLength}); if(f.type==='flange') Object.assign(p,{diameter:state.model.flangeDiameter,thickness:state.model.flangeThickness}); if(f.type==='shell') p.thickness=state.model.wallThicknessBox; f.params=p; }); }
+      function historySnapshot(){return clone({state,currentDocument,currentSketchWorkspace});}
+      function pushHistory() { past.push(historySnapshot()); if(past.length>50) past.shift(); future=[]; }
+      function restoreHistory(saved){cancelSketchRequest();sketchSelection=null;sketchDrag=null;state=clone(saved.state);currentDocument=saved.currentDocument?clone(saved.currentDocument):null;currentSketchWorkspace=saved.currentSketchWorkspace?clone(saved.currentSketchWorkspace):null;if(currentSketchWorkspace){renderAll();}else scheduleRebuild();}
+      function undo() { if(!past.length){showToast('没有可撤销的操作');return;} future.push(historySnapshot()); restoreHistory(past.pop()); showToast('已撤销'); }
+      function redo() { if(!future.length){showToast('没有可重做的操作');return;} past.push(historySnapshot()); restoreHistory(future.pop()); showToast('已重做'); }
+      function renderAll(){ renderModel();renderBuildAvailability();renderTree(); renderInspector(); sketchHeaders(currentSketchWorkspace?currentSketch():null); const f=selectedFeature(); $('selectionChip').textContent=f?f.name+' · '+(currentSketchWorkspace?'草图工作区':state.genericDocument?'生成步骤':currentParametricDocument?'参数化设计':'模板参数'):'等待生成';$('undoBtn').disabled=!past.length||sketchBusy;$('redoBtn').disabled=!future.length||sketchBusy;$('editFeaturesBtn').disabled=!currentDocument&&!state.genericDocument;$('moreBtn').disabled=!!currentSketchWorkspace||!state.features.length||buildBusy;$('applyPlanBtn').disabled=buildBusy||!!pendingPlan?.needsClarification||!pendingPlan?.document;$('cancelBuildBtn').style.display=buildBusy&&(state.genericDocument||currentParametricDocument)?'inline-flex':'none';$('canvasEmpty').classList.toggle('hidden',!!currentSketchWorkspace||!!buildResult?.mesh?.vertices?.length||!!buildBusy); }
+
+      function formatActionParams(params={},documentParameters={}) { const labels={width:'宽',depth:'深',height:'高',distance:'长度',wallHeight:'立板',thickness:'厚度',radius:'R',diameter:'Ø',count:'数量',spacingX:'间距X',spacingY:'间距Y',plane:'平面',length:'长度',pattern:'阵列',position:'位置',points:'轮廓',translation:'平移',rotation:'旋转'}; const resolve=value=>typeof value==='string'&&value.startsWith('$')?(documentParameters[value.slice(1)]??value):Array.isArray(value)?value.map(resolve):value;const parts=[]; Object.entries(params).forEach(([k,raw])=>{const v=resolve(raw);if(v===undefined||v===null||v==='')return; const label=labels[k]||k; const text=typeof v==='object'?JSON.stringify(v):String(v);parts.push(label+' '+text+(typeof v==='number'&&['width','depth','height','distance','wallHeight','thickness','radius','diameter','spacingX','spacingY','length'].includes(k)?' mm':''));}); return parts.slice(0,4).join(' · ')||'无数值参数'; }
+      function showPlan(plan) {
+        pendingPlan=plan;$('planPrompt').textContent='“'+(plan.prompt||'建模文档')+'”';
+        const actions=plan.actions||plan.document?.features||[],needsClarification=!!plan.needsClarification||!plan.document;
+        const displayParameters={...(plan.document?.parameters||{}),...Object.fromEntries((plan.parameters||[]).filter(p=>p.field&&p.value!==undefined).map(p=>[p.field,p.value])),...(plan.resolvedParameters||{})};
+        $('applyPlanBtn').disabled=needsClarification;$('planBadge').textContent=needsClarification?'请补充信息':'检查尺寸后构建';
+        if(plan.screwOptions)$('planBadge').textContent=needsClarification?'请修正螺丝选项':plan.screwOptions.mode==='real'?'真实螺纹 · 检查后构建':'简化外形 · 无螺纹';
+        const head=document.querySelector('.plan-title');head?.querySelector('.plan-meta')?.remove();
+        const meta=document.createElement('span');meta.className='plan-meta';meta.textContent=actions.length+' 步'+(plan.provider?' · '+({deepseek:'DeepSeek',openai:'API AI',codex:'本机 AI',local:'离线解析'}[plan.provider]||plan.provider):'');head?.appendChild(meta);
+        const notes=$('planNotes');notes.replaceChildren();
+        const addNote=(title,text,kind='')=>{const note=document.createElement('div');note.className='plan-note '+kind;const label=document.createElement('strong');label.textContent=title;const content=document.createElement('div');content.textContent=text;note.append(label,content);notes.appendChild(note);};
+        const questions=[...(plan.questions||[]),...(plan.missingDimensions||[]).map(item=>typeof item==='string'?item:item.question||item.field)].filter(Boolean);
+        [...new Set(questions)].forEach(q=>addNote('待补充',q,'missing'));
+        (plan.assumptions||[]).forEach(q=>addNote('建模假设',typeof q==='string'?q:JSON.stringify(q)));
+        (plan.warnings||[]).forEach(q=>addNote('注意',typeof q==='string'?q:q.message||JSON.stringify(q),'warning'));
+        if(isEditableScrew(plan.document)){const button=document.createElement('button');button.className='ghost-btn';button.textContent='自行选择螺纹、规格和旋向';button.addEventListener('click',()=>openScrewOptions());notes.appendChild(button);}
+        if(referenceImageData&&plan.imageEvidence){const evidence=plan.imageEvidence,contour=evidence.mode==='silhouette-extrusion'||(Array.isArray(evidence.pixelBounds)&&Number(evidence.processedWidth)>0);const text=typeof evidence==='string'?evidence:Array.isArray(evidence.observations)&&evidence.observations.length?evidence.observations.join('；'):contour?'已根据参考图提取可见轮廓，生成平面拉伸件；请核对总宽、总高和厚度。':evidence.used?'已将参考图用于生成，请核对可见特征与隐藏结构。':'参考图未参与此次建模，请检查生成方式。';addNote('图片识别',text);}
+        const inferred=(plan.parameters||[]).filter(p=>!['prompt','explicit','description','user_hint','derived'].includes(p.source));
+        if(inferred.length)addNote('尺寸来源待核对',inferred.slice(0,8).map(p=>parameterLabel(p.field)+' = '+p.value+' ('+({image:'参考图',assumed:'假设',inferred:'推断'}[p.source]||'推断')+')').join('；')+(inferred.length>8?'；另有 '+(inferred.length-8)+' 项，请在参数中核对。':''),'warning');
+        if(needsClarification&&!questions.length)addNote('请补充描述','当前信息不足以生成可执行的零件，请说明主要尺寸与需要的加工特征。','missing');
+        const list=$('actionList');list.replaceChildren();
+        actions.forEach((action,index)=>{
+          const chip=document.createElement('div');chip.className='action-chip';
+          const addText=(parent,className,text)=>{const span=document.createElement('span');span.className=className;span.textContent=text;parent.appendChild(span);return span;};
+          addText(chip,'action-index',String(index+1).padStart(2,'0'));
+          const main=addText(chip,'action-main','');addText(main,'action-label',action.label||action.op);addText(main,'action-op',action.op+(action.inputs?.length?' ← '+action.inputs.join(', '):''));
+          const summary=addText(chip,'action-summary',formatActionParams(action.params||action.parameters,displayParameters));summary.title=summary.textContent;
+          list.appendChild(chip);
+        });
+        const body=$('planDock').querySelector('.plan-body');if(body)body.scrollTop=0;$('planDock').classList.add('show');
+      }
+      function cancelActiveJob(){const id=activeJobId;activeJobId=null;if(id)void fetchJson('/api/jobs/'+encodeURIComponent(id)+'/cancel',{method:'POST'}).catch(()=>{});}
+      function cancelBuild(){
+        if(!buildBusy)return;requestSerial++;activeController?.abort();cancelActiveJob();activeRepairContext=null;clearTimeout(rebuildTimer);buildBusy=false;buildError={message:'构建已取消，已保留上一次成功实体。',diagnostics:[]};state.features.forEach(f=>f.status=f.status==='suppressed'?'suppressed':'pending');ensureCommandInput();renderAll();$('pipelineText').textContent=buildError.message;$('statusMessage').textContent='构建已取消';
+      }
+      async function buildWithJob(doc,serial,controller){
+        let job=await fetchJson('/api/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({document:doc,export:['mesh','step','stl','glb','3mf','svg'],timeoutSeconds:60})});
+        const checkCurrent=()=>{if(serial!==requestSerial)return false;if(controller.signal.aborted){const error=new Error('Aborted');error.name='AbortError';throw error;}return true;};
+        if(serial!==requestSerial||controller.signal.aborted){void fetchJson('/api/jobs/'+encodeURIComponent(job.id)+'/cancel',{method:'POST'}).catch(()=>{});if(serial===requestSerial)checkCurrent();return null;}
+        activeJobId=job.id;
+        while(!['succeeded','failed','cancelled','timeout'].includes(job.state)){
+          if(!checkCurrent())return null;
+          $('pipelineText').textContent=job.state==='queued'?'实体构建已排队，可取消。':'正在计算真实实体，可取消。';$('statusMessage').textContent=job.state==='queued'?'等待计算资源':'正在计算实体与导出文件';
+          await new Promise(resolve=>setTimeout(resolve,500));
+          if(!checkCurrent())return null;
+          job=await fetchJson('/api/jobs/'+encodeURIComponent(job.id),{signal:controller.signal});
+        }
+        if(serial!==requestSerial)return null;activeJobId=null;
+        if(job.result)return job.result;
+        const error=new Error(job.diagnostics?.map(d=>d.message).join('；')||(job.state==='timeout'?'实体计算超过 60 秒，已终止计算。':job.state==='cancelled'?'构建已取消。':'实体计算失败，请检查建模步骤。'));error.diagnostics=job.diagnostics||[];throw error;
+      }
+      async function buildWithBackend(plan){
+        if(plan?.document?.schemaVersion==='2.1'){
+          adoptDocument(clone(plan.document));
+          return buildParametricDocument(currentParametricDocument);
+        }
+        if(currentParametricDocument&&!plan?.document){return buildParametricDocument(currentParametricDocument);}
+        if(currentSketchWorkspace&&!plan?.document){showToast('当前是草图工作区，请使用“生成拉伸实体”。');return;}
+        if(buildBusy&&plan?.document)return;
+        if(!plan?.document&&!state.genericDocument&&!state.features.length){buildBusy=false;buildResult=null;buildError=null;$('saveBtn').disabled=true;$('pipelineText').textContent='先添加描述或参考图，生成建模步骤。';renderAll();return;}
+        const serial=++requestSerial;activeController?.abort();cancelActiveJob();
+        const controller=new AbortController();activeController=controller;
+        const generic=isGenericDocument(plan?.document)||!!state.genericDocument;let timeout=generic?75000:60000,timer;
+        const setPhaseTimeout=duration=>{clearTimeout(timer);timeout=duration;timer=setTimeout(()=>{controller.abort();cancelActiveJob();},duration);};setPhaseTimeout(timeout);
+        const generationInput=plan?._allowKernelRepair?plan._generationInput:null;
+        activeRepairContext=generationInput?.prompt&&['deepseek','openai'].includes(generationInput.provider)?clone(generationInput):null;
+        if(generationInput)state.generationReview={assumptions:clone(plan.assumptions||[]),warnings:clone(plan.warnings||[]),parameters:clone(plan.parameters||[]),provider:generationInput.provider,repaired:false};
+        let repaired=false;
+        const selectionEdit=!!plan?._selectionEdit;
+        activeBuildKind=selectionEdit?'selection-edit':'full';
+        buildBusy=true;buildError=null;$('saveBtn').disabled=true;$('exportLinks').replaceChildren();
+        $('pipelineText').textContent=selectionEdit?'已保留当前实体，正在局部重算选中特征…':'已保留当前实体，正在重算特征图…';
+        renderAll();
+        try{
+          $('pipelineText').textContent='正在校验参数并计算实体…';
+          let doc=plan?.document||(state.genericDocument?clone(state.genericDocument):(await fetchJson('/api/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({template:state.template||'box',model:state.model}),signal:controller.signal})).document);
+          if(serial!==requestSerial)return;doc.documentId=state.documentId||doc.documentId;
+          if(!isGenericDocument(doc)&&!plan?.document&&state.documentMeta){doc.tolerance=state.documentMeta.tolerance;doc.features.forEach(f=>{if(Object.hasOwn(state.documentMeta.labels,f.id))f.label=state.documentMeta.labels[f.id];});}
+          adoptDocument(doc);renderTree();renderInspector();
+          // Selection edits are evaluated in the API process so the existing
+          // feature-shape cache can be reused.  Full generated builds keep the
+          // supervised job path because they may run for a long time.
+          let result=isGenericDocument(doc)?(selectionEdit?await fetchJson('/api/build',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({document:doc,export:['mesh','step','stl','glb','3mf','svg']}),signal:controller.signal}):await buildWithJob(doc,serial,controller)):await fetchJson('/api/build',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({document:doc,export:['mesh','step','stl','glb','3mf','svg']}),signal:controller.signal});
+          if(!result)return;
+          if(serial!==requestSerial)return;
+          const repairCodes=new Set(['CUT_NO_EFFECT','FILLET_FAILED','CHAMFER_FAILED','SHELL_FAILED','INVALID_SOLID','OPERATION_FAILED','SELECTOR_EMPTY','FINAL_MULTI_SOLID','MULTI_SOLID_OPERATION']);
+          const repairErrors=(result.diagnostics||[]).filter(d=>d.severity==='error');
+          if(activeRepairContext&&result.status!=='ok'&&repairErrors.length&&repairErrors.every(d=>repairCodes.has(d.code))){
+            const context=clone(activeRepairContext);repaired=true;setPhaseTimeout(180000);
+            $('pipelineText').textContent='内核发现位置或几何问题，正在修复（1/1）…';$('statusMessage').textContent='正在将内核诊断反馈给模型（1/1），可取消。';
+            const fixed=await fetchJson('/api/generate/repair',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:context.prompt,image:context.image,provider:context.provider,document:doc,diagnostics:(result.diagnostics||[]).slice(0,16).map(d=>({code:String(d.code||'').slice(0,1000),featureId:String(d.featureId||'').slice(0,1000),operation:String(d.operation||'').slice(0,1000),message:String(d.message||'').slice(0,1000),suggestion:String(d.suggestion||'').slice(0,1000)}))}),signal:controller.signal});
+            if(serial!==requestSerial)return;
+            state.generationReview={assumptions:clone(fixed.assumptions||[]),warnings:clone(fixed.warnings||[]),parameters:clone(fixed.parameters||[]),provider:context.provider,repaired:true};
+            if(fixed.needsClarification||!fixed.document){buildBusy=false;activeRepairContext=null;ensureCommandInput();showPlan({...fixed,prompt:context.prompt});renderAll();$('pipelineText').textContent='模型需要补充信息，当前没有可导出的实体。';$('statusMessage').textContent='自动修复需要补充信息';return;}
+            const validated=await fetchJson('/api/document/validate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(fixed.document),signal:controller.signal});
+            if(serial!==requestSerial)return;doc=validated.document;doc.documentId=state.documentId||doc.documentId;adoptDocument(doc);renderTree();renderInspector();setPhaseTimeout(75000);
+            $('pipelineText').textContent='修复步骤已校验，正在重新构建（1/1）…';result=await buildWithJob(doc,serial,controller);if(!result||serial!==requestSerial)return;
+          }
+          if(result.status!=='ok'||result.stats.valid!==true){const error=new Error(result.diagnostics?.filter(d=>d.severity==='error').map(d=>d.message).join('；')||'实体构建失败');error.diagnostics=result.diagnostics||[];error.featureStates=result.featureStates||[];throw error;}
+          adoptDocument(result.document);displayedDocument=clone(result.document);selectedTopology=null;buildResult=result;buildBusy=false;
+          const featureStates=new Map((result.featureStates||[]).map(f=>[f.id,f.state]));state.features.forEach(f=>f.status=featureStates.get(f.id)||'pending');
+          renderAll();fitView();$('saveBtn').disabled=false;
+          const cacheNote=selectionEdit?`局部重算完成（命中 ${Number(result.stats?.cacheHits||0)} 个上游特征缓存）。`:'实体几何校验通过。';
+          $('pipelineText').textContent=(repaired?'已完成一次内核反馈修复，请核对修复后的尺寸与假设。':'')+cacheNote+' 可保存设计文件或导出 STEP / STL。';
+          $('statusMessage').textContent='实体有效 · '+result.stats.triangles+' 三角面 · '+(result.stats.buildMs/1000).toFixed(2)+' 秒';
+          ensureCommandInput();
+          if(plan)showToast('真实 CAD 实体已生成');
+        }catch(error){
+          if(serial!==requestSerial)return;
+          buildBusy=false;buildError={message:error.name==='AbortError'?'请求超过 '+timeout/1000+' 秒；请检查本地服务后重试':error.message,diagnostics:error.diagnostics||[]};
+          ensureCommandInput();
+          const featureStates=new Map((error.featureStates||[]).map(f=>[f.id,f.state]));state.features.forEach(f=>f.status=featureStates.get(f.id)||'pending');
+          renderAll();$('pipelineText').textContent=error instanceof TypeError?'本地服务未连接，请启动服务后点击重新构建。':buildError.message;
+          $('statusMessage').textContent='构建未通过 · 请修正参数或重新构建';
+        }finally{clearTimeout(timer);if(serial===requestSerial){buildBusy=false;activeRepairContext=null;activeBuildKind='full';}}
+      }
+      function applyPlan(){ if(!pendingPlan?.document||pendingPlan.needsClarification)return;const plan={...pendingPlan,_allowKernelRepair:true};pushHistory();invalidateBuild();delete state.documentId;adoptDocument(plan.document);state.revision++;renderAll();$('planDock').classList.remove('show');pendingPlan=null;buildWithBackend(plan); }
+
+      function newDesign(){beginPart();renderAll();$('commandInput').focus();$('pipelineText').textContent='先添加描述或参考图，生成建模步骤。';$('statusMessage').textContent='添加描述或参考图开始建模';}
+      function sketchId(){return crypto.randomUUID();}
+      const sketchStatusLabels={not_solved:'未求解',solved:'完全约束',under_constrained:'欠约束',over_constrained:'过约束',inconsistent:'约束无解',failed:'求解未完成'};
+      const sketchKindLabels={line:'直线',circle:'圆',arc:'圆弧',point:'点'};
+      const constraintLabels={horizontal:'水平',vertical:'垂直',coincident:'重合',parallel:'平行',perpendicular:'垂直于',tangent:'相切',equal:'等长 / 等半径',distance:'距离 / 线长',horizontalDistance:'水平距离',verticalDistance:'垂直距离',radius:'半径',diameter:'直径',angle:'角度',symmetry:'对称',pointOnObject:'点在对象上',fix:'固定'};
+      let sketchSelection=null,sketchDrag=null,sketchCanvasScale=3,sketchSerial=0,sketchController=null,sketchBusy=false,sketchError='',sketchDiagnostics=[];
+      function resetSketchSolver(){return {status:'not_solved',degreesOfFreedom:null,residual:null,iterations:0,version:null,failedConstraintIds:[],redundantConstraintIds:[]};}
+      function emptySketch(){return {id:sketchId(),name:'草图 1',units:'mm',support:{kind:'plane',plane:'XY',offset:0},entities:[],constraints:[],solver:resetSketchSolver()};}
+      function sketchSource(){return currentSketchWorkspace||state.genericDocument||currentDocument;}
+      function currentSketch(){return sketchSource()?.sketches?.[0]||null;}
+      function cancelSketchRequest(){sketchSerial++;sketchController?.abort();sketchController=null;sketchBusy=false;sketchError='';sketchDiagnostics=[];}
+      function syncSketchEdits(){if(!currentSketchWorkspace&&state.genericDocument)currentDocument=clone(state.genericDocument);}
+      function commitSketch(next,{history=true,solved=false}={}){
+        if(history)pushHistory();cancelSketchRequest();
+        if(!solved)next.solver=resetSketchSolver();
+        sketchSource().sketches[0]=clone(next);
+        state.revision++;sketchSource().revision=state.revision;syncSketchEdits();
+        if(!currentSketchWorkspace){requestSerial++;activeController?.abort();cancelActiveJob();clearTimeout(rebuildTimer);buildBusy=false;buildResult=null;buildError=null;}
+        renderAll();
+      }
+      function resolveSketchParameters(){
+        const source=sketchSource()||{},result={...(source.parameters||{})},expressions=source.parameterExpressions||{},visiting=new Set();
+        const resolve=name=>{if(Object.hasOwn(result,name))return result[name];if(visiting.has(name)||!Object.hasOwn(expressions,name))throw new Error('参数引用无效');visiting.add(name);const value=evaluate(expressions[name],0);visiting.delete(name);result[name]=value;return value;};
+        const evaluate=(value,depth)=>{if(depth>8)throw new Error('表达式过深');if(typeof value==='number'&&Number.isFinite(value))return value;if(typeof value==='string'&&value.startsWith('$'))return resolve(value.slice(1));if(!value||typeof value!=='object'||!Array.isArray(value.args))throw new Error('表达式无效');const a=value.args.map(v=>evaluate(v,depth+1));let n;switch(value.op){case 'add':n=a.reduce((x,y)=>x+y,0);break;case 'subtract':n=a[0]-a[1];break;case 'multiply':n=a.reduce((x,y)=>x*y,1);break;case 'divide':n=a[0]/a[1];break;case 'min':n=Math.min(...a);break;case 'max':n=Math.max(...a);break;case 'negate':n=-a[0];break;default:throw new Error('表达式无效');}if(!Number.isFinite(n))throw new Error('参数不是有限数');return n;};
+        Object.keys(expressions).forEach(resolve);return result;
+      }
+      function sketchNumeric(value){return typeof value==='string'?resolveSketchParameters()[value.slice(1)]:value;}
+      function numericEntity(entity){const copy=clone(entity);Object.entries(copy.geometry).forEach(([key,value])=>copy.geometry[key]=Array.isArray(value)?value.map(sketchNumeric):sketchNumeric(value));return copy;}
+      function sketchHeaders(sketch){
+        const present=!!sketch;$('sketchControls').hidden=!present;$('sketchCanvasPanel').classList.toggle('show',present);$('viewport').classList.toggle('sketch-mode',present);
+        ['solveSketchBtn','addSketchLineBtn','addSketchCircleBtn','addSketchArcBtn','addSketchPointBtn','addSketchRectangleBtn','saveSketchBtn','addSketchConstraintBtn','setSketchParameterBtn'].forEach(id=>$(id).disabled=!present||sketchBusy);
+        $('buildSketchExtrudeBtn').disabled=!present||sketchBusy||!sketch.entities.length;
+        $('horizontalSketchBtn').disabled=!present||sketchBusy||sketchSelection?.kind!=='line';$('radiusSketchBtn').disabled=!present||sketchBusy||!['circle','arc'].includes(sketchSelection?.kind);
+        ['applySketchGeometryBtn','copySketchEntityBtn','deleteSketchEntityBtn','toggleSketchConstructionBtn'].forEach(id=>$(id).disabled=!present||sketchBusy||!sketchSelection);
+        if(!present){$('sketchStatus').textContent='先创建一个 XY 平面草图。';$('sketchConstraintStatus').textContent='';$('sketchEntityList').replaceChildren();$('sketchConstraintList').replaceChildren();return;}
+        const solver=sketch.solver||{};$('sketchCanvasTitle').textContent=sketch.name+' · '+(sketch.support.plane||'引用平面')+' · mm';
+        $('sketchStatus').textContent=sketchBusy?'正在校验并求解草图…':sketchError||`${sketch.name} · ${sketchStatusLabels[solver.status]||'未求解'} · 自由度 ${solver.degreesOfFreedom??'—'} · 残差 ${solver.residual==null?'—':Number(solver.residual).toExponential(2)}`;
+        $('sketchConstraintStatus').textContent=`实体 ${sketch.entities.length} · 约束 ${sketch.constraints.length}`+(solver.version?' · '+solver.version:'');
+        renderSketchControls(sketch);drawSketchCanvas(sketch);
+      }
+      function selectSketchEntity(id,point){const entity=currentSketch()?.entities.find(e=>e.id===id);sketchSelection=entity?{id,kind:entity.kind,point:point||(entity.kind==='line'?'end':entity.kind==='point'?'point':'center')}:null;sketchHeaders(currentSketch());}
+      function renderSketchControls(sketch){
+        const entityList=$('sketchEntityList');entityList.replaceChildren();
+        sketch.entities.forEach((entity,index)=>{const button=document.createElement('button');button.type='button';button.textContent=(entity.construction?'辅助 ':'')+sketchKindLabels[entity.kind]+' '+(index+1);button.setAttribute('aria-pressed',String(sketchSelection?.id===entity.id));button.title=entity.id;button.addEventListener('click',()=>selectSketchEntity(entity.id));entityList.appendChild(button);});
+        const fields=$('sketchGeometryFields');fields.replaceChildren();const selected=sketch.entities.find(e=>e.id===sketchSelection?.id);
+        if(selected)Object.entries(selected.geometry).forEach(([key,value])=>{const values=Array.isArray(value)?value:[value];values.forEach((v,i)=>{const wrap=document.createElement('div');wrap.className='param';const input=document.createElement('input');input.value=String(v);input.dataset.field=key;input.dataset.index=Array.isArray(value)?String(i):'';input.id='sketch-geometry-'+key+'-'+i;input.setAttribute('aria-label',key+(Array.isArray(value)?' '+['X','Y'][i]:''));const label=document.createElement('label');label.htmlFor=input.id;label.textContent=key+(Array.isArray(value)?' '+['X','Y'][i]:'');wrap.append(label,input);fields.appendChild(wrap);});});
+        const options=[];sketch.entities.forEach((entity,index)=>{const label=sketchKindLabels[entity.kind]+' '+(index+1);const names=entity.kind==='line'?['start','end']:entity.kind==='point'?['point']:entity.kind==='arc'?['center','start','end']:['center'];names.forEach(name=>options.push({value:entity.id+'|'+name,label:label+' · '+({start:'起点',end:'终点',center:'圆心',point:'点'}[name])}));});
+        ['sketchConstraintFirst','sketchConstraintSecond','sketchConstraintAxis'].forEach((id,index)=>{const control=$(id),saved=control.value,selection=sketchSelection?sketchSelection.id+'|'+sketchSelection.point:'';control.replaceChildren();const empty=document.createElement('option');empty.value='';empty.textContent=index?'不选择':'请选择';control.appendChild(empty);options.forEach(option=>{const el=document.createElement('option');el.value=option.value;el.textContent=option.label;control.appendChild(el);});control.value=index?options.some(o=>o.value===saved)?saved:'':control.dataset.selectionFor!==selection?selection:options.some(o=>o.value===saved)?saved:selection;control.dataset.selectionFor=selection;});
+        const constraints=$('sketchConstraintList');constraints.replaceChildren();const failed=new Set(sketch.solver?.failedConstraintIds||[]),redundant=new Set(sketch.solver?.redundantConstraintIds||[]);
+        sketch.constraints.forEach((item,index)=>{const row=document.createElement('div');row.className='constraint-row';row.dataset.failed=String(failed.has(item.id));const text=document.createElement('span');text.textContent=(failed.has(item.id)?'冲突 · ':redundant.has(item.id)?'重复 · ':'')+(constraintLabels[item.kind]||item.kind)+(item.value!=null?' '+item.value:'');text.title=item.id;const remove=document.createElement('button');remove.type='button';remove.textContent='删除';remove.disabled=sketchBusy;remove.setAttribute('aria-label','删除约束 '+(index+1)+' '+constraintLabels[item.kind]);remove.addEventListener('click',()=>deleteSketchConstraint(item.id));row.append(text,remove);constraints.appendChild(row);});
+        const source=sketchSource(),parts=[];Object.entries(source.parameters||{}).forEach(([key,value])=>parts.push(key+' = '+value));Object.entries(source.parameterExpressions||{}).forEach(([key])=>parts.push(key+' · 派生值（只读）'));$('sketchParameterList').textContent=parts.join('；')||'可添加源尺寸参数，用 $名称 绑定坐标或约束尺寸。';
+      }
+      function createSketchEditor(){
+        if(currentSketch()){showToast('当前草图已打开，可直接编辑；创建另一工作区请先新建零件。');return;}
+        if(state.features.length||$('commandInput').value.trim()||referenceImageData)beginPart();
+        cancelSketchRequest();currentDocument=null;currentSketchWorkspace={schemaVersion:'sketch-1.0',documentId:sketchId(),name:'草图设计',units:'mm',revision:1,parameters:{},parameterExpressions:{},readOnlyParameters:[],sketches:[emptySketch()]};
+        state.name=currentSketchWorkspace.name;state.template=null;delete state.genericDocument;state.model={};state.features=[{id:'body-1',type:'body',name:state.name,subtype:'草图工作区',status:'pending'}];state.selected='body-1';sketchSelection=null;renderAll();showToast('已创建 XY 平面草图');
+      }
+      function appendSketchEntity(kind){
+        const sketch=currentSketch();if(!sketch||sketchBusy||sketch.entities.length>=512)return;const next=clone(sketch),id=sketchId(),n=next.entities.length;
+        const geometry=kind==='line'?{start:[0,n*5],end:[40,n*5]}:kind==='circle'?{center:[n*5,0],radius:10}:kind==='arc'?{center:[0,n*5],radius:15,startAngle:0,endAngle:90}:{point:[n*5,10]};
+        next.entities.push({id,kind,construction:false,geometry});sketchSelection={id,kind,point:kind==='line'?'end':kind==='point'?'point':'center'};commitSketch(next);showToast('已添加'+sketchKindLabels[kind]);
+      }
+      function appendSketchRectangle(){
+        const sketch=currentSketch();if(!sketch||sketchBusy||sketch.entities.length>508)return;const next=clone(sketch),points=[[-30,-20],[30,-20],[30,20],[-30,20]],entities=points.map((start,i)=>({id:sketchId(),kind:'line',construction:false,geometry:{start,end:points[(i+1)%4]}}));
+        entities.forEach((e,i)=>{next.entities.push(e);next.constraints.push({id:sketchId(),kind:i%2?'vertical':'horizontal',entities:[e.id]},{id:sketchId(),kind:'coincident',entities:[e.id,entities[(i+1)%4].id],subElements:['end','start']});});sketchSelection={id:entities[0].id,kind:'line',point:'end'};commitSketch(next);showToast('已创建矩形，可修改四条边的坐标或添加尺寸约束');
+      }
+      function parseSketchScalar(value){const raw=String(value).trim();if(/^\$[A-Za-z][A-Za-z0-9_-]{0,63}$/.test(raw)){if(!Object.hasOwn(resolveSketchParameters(),raw.slice(1)))throw new Error('先添加对应的源参数');return raw;}const number=Number(raw);if(!raw||!Number.isFinite(number))throw new Error('请输入有限数值或 $参数');return number;}
+      async function applySketchGeometry(){
+        const selected=currentSketch()?.entities.find(e=>e.id===sketchSelection?.id);if(!selected)return;try{const geometry=clone(selected.geometry);$('sketchGeometryFields').querySelectorAll('input').forEach(input=>{const value=parseSketchScalar(input.value);if(input.dataset.index==='')geometry[input.dataset.field]=value;else geometry[input.dataset.field][Number(input.dataset.index)]=value;});await editSketchCommand({kind:'update_entity',entityId:selected.id,geometry});}catch(error){showToast(error.message);}
+      }
+      async function editSketchCommand(command){
+        const source=sketchSource(),sketch=currentSketch();if(!sketch||sketchBusy)return;
+        cancelSketchRequest();const serial=sketchSerial,part=activePartId,controller=new AbortController();sketchController=controller;sketchBusy=true;sketchHeaders(sketch);const timer=setTimeout(()=>controller.abort(),15000);
+        try{const result=await fetchJson('/api/parametric/sketch/edit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sketch,command,parameters:source.parameters||{},parameterExpressions:source.parameterExpressions||{}}),signal:controller.signal});if(serial!==sketchSerial||part!==activePartId)return;commitSketch(result.sketch);showToast('草图编辑已校验并提交');}
+        catch(error){if(serial===sketchSerial&&part===activePartId){sketchError=error.name==='AbortError'?'校验超时，原始几何已保留，请重试。':'编辑未提交：'+error.message;sketchHeaders(currentSketch());}}
+        finally{clearTimeout(timer);if(serial===sketchSerial){sketchBusy=false;sketchController=null;sketchHeaders(currentSketch());}}
+      }
+      function deleteSketchEntity(){const selected=currentSketch()?.entities.find(e=>e.id===sketchSelection?.id);if(!selected)return;return editSketchCommand({kind:'delete_entity',entityId:selected.id});}
+      function copySketchEntity(){const selected=currentSketch()?.entities.find(e=>e.id===sketchSelection?.id);if(!selected)return;const entity=clone(selected);entity.id=sketchId();return editSketchCommand({kind:'add_entity',entity});}
+      function toggleSketchConstruction(){const selected=currentSketch()?.entities.find(e=>e.id===sketchSelection?.id);if(!selected)return;return editSketchCommand({kind:'update_entity',entityId:selected.id,construction:!selected.construction});}
+      function deleteSketchConstraint(id){return editSketchCommand({kind:'delete_constraint',constraintId:id});}
+      function addSketchConstraint(kind){
+        const sketch=currentSketch(),item=sketch?.entities.find(e=>e.id===sketchSelection?.id);if(!item||sketchBusy)return;const constraint={id:sketchId(),kind,entities:[item.id]};if(kind==='radius')constraint.value=item.geometry.radius;return editSketchCommand({kind:'add_constraint',constraint});
+      }
+      async function addSelectedSketchConstraint(){
+        try{const kind=$('sketchConstraintKind').value,constraint={id:sketchId(),kind,entities:[],subElements:[]};const selectors=[$('sketchConstraintFirst').value,$('sketchConstraintSecond').value];if(kind==='symmetry')selectors.push($('sketchConstraintAxis').value);selectors.filter(Boolean).forEach(value=>{const [id,point]=value.split('|');constraint.entities.push(id);constraint.subElements.push(point);});if(['distance','horizontalDistance','verticalDistance','radius','diameter','angle'].includes(kind))constraint.value=parseSketchScalar($('sketchConstraintValue').value);await editSketchCommand({kind:'add_constraint',constraint});}catch(error){showToast(error.message);}
+      }
+      async function setSketchParameter(){
+        const source=sketchSource();if(!source||sketchBusy)return;const name=$('sketchParameterName').value.trim(),raw=$('sketchParameterValue').value,number=Number(raw);
+        if(!/^[A-Za-z][A-Za-z0-9_-]{0,63}$/.test(name)||String(raw).trim()===''||!Number.isFinite(number)){showToast('参数名称须以字母开头，参数值须为有限数');return;}
+        if(Object.hasOwn(source.parameterExpressions||{},name)||(source.readOnlyParameters||[]).includes(name)){showToast('派生值或只读参数不能直接修改');return;}
+        pushHistory();cancelSketchRequest();source.parameters[name]=number;source.sketches.forEach(sketch=>sketch.solver=resetSketchSolver());state.revision++;source.revision=state.revision;syncSketchEdits();renderAll();await solveSketchEditor();
+      }
+      function makeParametricExtrudeDocument(){
+        const workspace=clone(currentSketchWorkspace),sketch=workspace.sketches?.[0];
+        if(!sketch)throw new Error('没有可用于拉伸的草图');
+        const raw=Number($('extrudeLengthInput').value),length=Number.isFinite(raw)&&raw>0?raw:0;
+        if(!length)throw new Error('拉伸长度必须是大于 0 的数值');
+        const featureId=crypto.randomUUID();
+        return {schemaVersion:'2.1',documentId:workspace.documentId,name:workspace.name||'参数化零件',units:'mm',coordinateSystem:'RH_Z_UP',tolerance:.01,revision:(workspace.revision||0)+1,parameters:clone(workspace.parameters||{}),parameterExpressions:clone(workspace.parameterExpressions||{}),readOnlyParameters:clone(workspace.readOnlyParameters||[]),sketches:[sketch],features:[{id:featureId,type:'sketch.extrude',name:'拉伸 1',params:{length,symmetric:!!$('extrudeSymmetricInput').checked},inputFeatureIds:[],inputSketchIds:[sketch.id],inputReferenceIds:[],suppressed:false}],references:[],history:[],retiredIds:[],outputFeatureId:featureId};
+      }
+      async function buildSketchExtrude(){
+        if(!currentSketchWorkspace||buildBusy)return;
+        let document;try{document=makeParametricExtrudeDocument();}catch(error){$('parametricBuildStatus').textContent=error.message;showToast(error.message);return;}
+        const serial=++requestSerial,controller=new AbortController();activeController=controller;buildBusy=true;buildError=null;$('parametricBuildStatus').textContent='正在求解草图并生成真实实体…';$('pipelineText').textContent='正在构建参数化拉伸…';renderAll();
+        try{const result=await fetchJson('/api/parametric/build',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(document),signal:controller.signal});if(serial!==requestSerial)return;currentSketchWorkspace=null;adoptDocument(document);buildResult={...result,document};displayedDocument=clone(document);buildBusy=false;state.features.forEach(f=>{if(f.type==='body'||f.type==='sketch'||f.type==='extrude')f.status='succeeded';});$('parametricBuildStatus').textContent='实体已生成，可修改拉伸参数后重新构建。';$('pipelineText').textContent='参数化拉伸已通过 OCCT 实体验证。';$('statusMessage').textContent='实体有效 · '+Number(result.stats?.volumeMm3||0).toFixed(2)+' mm³';renderAll();fitView();showToast('真实拉伸实体已生成');}
+        catch(error){if(serial!==requestSerial)return;buildBusy=false;buildError={message:error.message,diagnostics:error.diagnostics||[]};$('parametricBuildStatus').textContent='构建未通过：'+error.message;$('pipelineText').textContent=error.message;renderAll();}
+        finally{if(serial===requestSerial){buildBusy=false;activeController=null;}}
+      }
+      async function buildParametricDocument(document){
+        if(!document||buildBusy)return;
+        const serial=++requestSerial,controller=new AbortController();activeController=controller;buildBusy=true;buildError=null;renderAll();
+        try{const result=await fetchJson('/api/parametric/build',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(document),signal:controller.signal});if(serial!==requestSerial)return;currentParametricDocument=clone(document);currentDocument=clone(document);buildResult={...result,document:clone(document)};displayedDocument=clone(document);buildBusy=false;const states=new Map((result.featureStates||[]).map(x=>[x.featureId||x.id,x.state]));state.features.forEach(f=>{if(states.has(f.id))f.status=states.get(f.id);});$('parametricBuildStatus').textContent='实体已更新，可继续修改参数。';$('pipelineText').textContent='参数化特征已通过 OCCT 实体验证。';$('statusMessage').textContent='实体有效 · '+Number(result.stats?.volumeMm3||0).toFixed(2)+' mm³';renderAll();fitView();}
+        catch(error){if(serial!==requestSerial)return;buildBusy=false;buildError={message:error.message,diagnostics:error.diagnostics||[]};$('parametricBuildStatus').textContent='构建未通过：'+error.message;$('pipelineText').textContent=error.message;renderAll();}
+        finally{if(serial===requestSerial){buildBusy=false;activeController=null;}}
+      }
+      function sketchCanvasPoint(event){const rect=$('sketchCanvas').getBoundingClientRect();return [(event.clientX-rect.left-rect.width/2)/sketchCanvasScale,(rect.height/2-(event.clientY-rect.top))/sketchCanvasScale];}
+      function sketchScreen(point){const rect=$('sketchCanvas').getBoundingClientRect();return [rect.width/2+point[0]*sketchCanvasScale,rect.height/2-point[1]*sketchCanvasScale];}
+      function drawSketchCanvas(sketch){
+        const canvas=$('sketchCanvas');if(!canvas?.getContext||!canvas.getBoundingClientRect)return;const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;const ratio=window.devicePixelRatio||1;canvas.width=Math.round(rect.width*ratio);canvas.height=Math.round(rect.height*ratio);const ctx=canvas.getContext('2d');if(!ctx)return;ctx.setTransform(ratio,0,0,ratio,0,0);const w=rect.width,h=rect.height;ctx.clearRect(0,0,w,h);ctx.strokeStyle='#c7d9d1';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(w/2,0);ctx.lineTo(w/2,h);ctx.moveTo(0,h/2);ctx.lineTo(w,h/2);ctx.stroke();
+        const preview=sketchDrag?.preview||sketch;try{preview.entities.forEach(source=>{const entity=numericEntity(source),selected=sketchSelection?.id===entity.id,failed=preview.constraints.some(c=>preview.solver?.failedConstraintIds?.includes(c.id)&&c.entities.includes(entity.id));ctx.strokeStyle=failed?'#b2413f':selected?'#087f76':entity.construction?'#887340':'#225c53';ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=selected?3:2;ctx.setLineDash(entity.construction?[5,4]:[]);if(entity.kind==='line'){const a=sketchScreen(entity.geometry.start),b=sketchScreen(entity.geometry.end);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();[a,b].forEach(p=>{ctx.beginPath();ctx.arc(...p,4,0,Math.PI*2);ctx.fill();});}else if(['circle','arc'].includes(entity.kind)){const c=sketchScreen(entity.geometry.center),start=entity.kind==='arc'?-entity.geometry.startAngle*Math.PI/180:0,end=entity.kind==='arc'?-entity.geometry.endAngle*Math.PI/180:Math.PI*2;ctx.beginPath();ctx.arc(...c,entity.geometry.radius*sketchCanvasScale,start,end,entity.kind==='arc');ctx.stroke();ctx.beginPath();ctx.arc(...c,4,0,Math.PI*2);ctx.fill();}else{const p=sketchScreen(entity.geometry.point);ctx.beginPath();ctx.arc(...p,4,0,Math.PI*2);ctx.fill();}});ctx.setLineDash([]);}catch{sketchError='草图参数未解析，请检查源参数和派生表达式。';}
+      }
+      function updateSketchFromCanvas(point){
+        if(!sketchDrag||point.some(v=>!Number.isFinite(v)||Math.abs(v)>2000))return;const entity=sketchDrag.preview.entities.find(e=>e.id===sketchDrag.id),field=sketchDrag.point;
+        if(!entity||!Array.isArray(entity.geometry[field]))return;if(entity.geometry[field].some(v=>typeof v==='string')){showToast('此坐标绑定参数，请修改源参数');return;}
+        entity.geometry[field]=point.map(v=>Math.round(v*100)/100);if(entity.kind==='line'&&Math.hypot(entity.geometry.end[0]-entity.geometry.start[0],entity.geometry.end[1]-entity.geometry.start[1])<.01)return;sketchDrag.changed=true;drawSketchCanvas(currentSketch());
+      }
+      function finishSketchDrag(commit=true){
+        const drag=sketchDrag;if(!drag)return;sketchDrag=null;if(commit&&drag.changed)void editSketchCommand({kind:'update_entity',entityId:drag.id,geometry:drag.preview.entities.find(e=>e.id===drag.id).geometry});else drawSketchCanvas(currentSketch());
+      }
+      function setupSketchCanvas(){
+        const canvas=$('sketchCanvas');if(!canvas||canvas.dataset.bound)return;canvas.dataset.bound='1';
+        canvas.addEventListener('pointerdown',event=>{const sketch=currentSketch();if(!sketch||sketchBusy)return;const point=sketchCanvasPoint(event);let nearest=null,best=8/sketchCanvasScale;try{sketch.entities.forEach(source=>{const entity=numericEntity(source),candidates=entity.kind==='line'?[['start',entity.geometry.start],['end',entity.geometry.end]]:entity.kind==='point'?[['point',entity.geometry.point]]:[['center',entity.geometry.center]];candidates.forEach(([name,position])=>{const d=Math.hypot(position[0]-point[0],position[1]-point[1]);if(d<best){best=d;nearest={id:entity.id,kind:entity.kind,point:name};}});});}catch{return;}if(nearest){sketchSelection=nearest;sketchDrag={...nearest,preview:clone(sketch),changed:false};canvas.setPointerCapture?.(event.pointerId);canvas.focus();}else sketchSelection=null;sketchHeaders(sketch);});
+        canvas.addEventListener('pointermove',event=>{if(sketchDrag)updateSketchFromCanvas(sketchCanvasPoint(event));});canvas.addEventListener('pointerup',()=>finishSketchDrag());canvas.addEventListener('pointercancel',()=>finishSketchDrag(false));canvas.addEventListener('lostpointercapture',()=>finishSketchDrag(false));canvas.addEventListener('keydown',event=>{if(event.key==='Escape'){finishSketchDrag(false);sketchSelection=null;sketchHeaders(currentSketch());return;}if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)&&sketchSelection){event.preventDefault();const item=currentSketch().entities.find(e=>e.id===sketchSelection.id),field=sketchSelection.point;if(!item||item.geometry[field]?.some?.(v=>typeof v==='string'))return;const geometry=clone(item.geometry),step=event.shiftKey?10:1;geometry[field][0]+=event.key==='ArrowLeft'?-step:event.key==='ArrowRight'?step:0;geometry[field][1]+=event.key==='ArrowDown'?-step:event.key==='ArrowUp'?step:0;void editSketchCommand({kind:'update_entity',entityId:item.id,geometry});}});
+        if(typeof window.addEventListener==='function')window.addEventListener('resize',()=>{if(currentSketch())drawSketchCanvas(currentSketch());});
+      }
+      async function solveSketchEditor(){
+        const sketch=currentSketch(),source=sketchSource();if(!sketch||sketchBusy)return;cancelSketchRequest();const serial=sketchSerial,part=activePartId,controller=new AbortController();sketchController=controller;sketchBusy=true;sketchHeaders(sketch);const timer=setTimeout(()=>controller.abort(),30000);
+        try{const data=await fetchJson('/api/parametric/sketch/solve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sketch,parameters:source.parameters||{},parameterExpressions:source.parameterExpressions||{},tolerance:source.tolerance||.01}),signal:controller.signal});if(serial!==sketchSerial||part!==activePartId||controller.signal.aborted)return;const failed=['inconsistent','over_constrained','failed'].includes(data.status);const next=failed?{...clone(sketch),solver:data.sketch.solver}:data.sketch;commitSketch(next,{history:!failed,solved:true});sketchDiagnostics=data.diagnostics||[];sketchError=failed?'求解未通过：'+(sketchStatusLabels[data.status]||data.status)+'。原始几何已保留，请检查标记的约束。':'';sketchHeaders(currentSketch());showToast(sketchStatusLabels[data.status]||data.status);}
+        catch(error){if(serial===sketchSerial&&part===activePartId){sketchError=error.name==='AbortError'?'草图求解超时，原始几何已保留，请重试。':'草图求解失败：'+error.message;}}
+        finally{clearTimeout(timer);if(serial===sketchSerial){sketchBusy=false;sketchController=null;sketchHeaders(currentSketch());}}
+      }
+      function saveSketchWorkspace(){
+        const source=sketchSource();if(!source?.sketches?.length||sketchBusy){showToast('请先创建草图或等待求解完成');return;}
+        const workspace=currentSketchWorkspace?clone(currentSketchWorkspace):{schemaVersion:'sketch-1.0',documentId:source.documentId,name:source.name||'草图设计',units:'mm',revision:source.revision||0,parameters:clone(source.parameters||{}),parameterExpressions:clone(source.parameterExpressions||{}),readOnlyParameters:clone(source.readOnlyParameters||[]),sketches:clone(source.sketches)};
+        const blob=new Blob([JSON.stringify(workspace,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sketch-rev-'+workspace.revision+'.aegis-sketch.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);showToast('草图工作区已保存，实体和约束 ID 保留');
+      }
+      async function openSketchWorkspace(event){
+        const file=event.target.files[0];if(!file)return;invalidatePlan();cancelSketchRequest();const serial=sketchSerial,part=activePartId;
+        try{if(file.size>2*1024*1024)throw new Error('草图文件超过 2 MiB');const workspace=JSON.parse(await file.text());const validated=await fetchJson('/api/parametric/sketch/workspace/validate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(workspace)});if(serial!==sketchSerial||part!==activePartId)return;beginPart();currentSketchWorkspace=clone(validated.workspace);currentDocument=null;delete state.genericDocument;state.name=currentSketchWorkspace.name||'草图设计';state.revision=currentSketchWorkspace.revision;state.template=null;state.model={};state.features=[{id:'body-1',type:'body',name:state.name,subtype:'草图工作区',status:'pending'}];state.selected='body-1';sketchSelection=null;renderAll();showToast('草图已打开，可继续编辑');}
+        catch(error){if(serial===sketchSerial&&part===activePartId)showToast('打开草图失败：'+(error instanceof SyntaxError?'JSON 格式错误':error.message));}finally{event.target.value='';}
+      }
+
+      function downloadState(){if(!currentDocument||!buildResult){showToast('先成功构建再保存设计');return;}const blob=new Blob([JSON.stringify(currentDocument,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(state.template||'generated-part')+'-rev-'+state.revision+'.aegis.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);showToast('版本化设计文件已保存');}
+      function adjustViewScale(max){camera.near=Math.max(.001,max/10000);camera.far=Math.max(2000,max*25);camera.updateProjectionMatrix();controls.maxDistance=max*12;scene.fog.near=max*6;scene.fog.far=max*15;gridHelper.scale.setScalar(Math.max(1,max/180));}
+      function fitView(){if(!modelGroup?.children.length)return;const box=new THREE.Box3().setFromObject(modelGroup),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3()),max=Math.max(size.x,size.y,size.z);adjustViewScale(max);camera.position.set(center.x+max*2.15,center.y+max*1.6,center.z+max*2.15);controls.target.copy(center);camera.lookAt(center);controls.update();}
+      function setView(kind){if(!modelGroup?.children.length)return;const box=new THREE.Box3().setFromObject(modelGroup),c=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3()),d=Math.max(size.x,size.y,size.z)*3.1;camera.position.copy(c);if(kind==='front')camera.position.z+=d;if(kind==='top'){camera.position.y+=d;camera.position.z+=.01;}controls.target.copy(c);camera.lookAt(c);controls.update();}
+      let toastTimer; function showToast(text){const el=$('toast');el.textContent=text;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2200);}
+
+      const screwControlIds=['screwMode','screwSpec','screwDiameter','screwLength','screwPitch','screwHand','screwExtent','screwThreadLength','screwProfile','screwHeadDiameter','screwHeadHeight'];
+      function isEditableScrew(doc){return !!doc?.parameters?.screwDiameter&&doc.features?.length>=3&&doc.features.length<=4&&doc.features.every(f=>['screw_shaft','screw_thread','screw_head','screw_union'].includes(f.id));}
+      function readScrewSettings(){return Object.fromEntries(screwControlIds.map(id=>[id,$(id).value]));}
+      function syncScrewControls(){
+        const real=$('screwMode').value==='real';$('screwDiameter').disabled=$('screwSpec').value!=='custom';
+        ['screwPitch','screwHand','screwExtent','screwProfile'].forEach(id=>$(id).disabled=!real);
+        $('screwThreadLength').disabled=!real||$('screwExtent').value!=='partial';
+        $('screwOptionsHint').textContent=real?'填写的选项优先于描述。真实螺纹最多 64 圈；公制 60° 单线近似牙型，支持外六角头，未包含配合公差和退刀槽。':'简化模式仅生成光杆与六角头，导出文件不含螺纹。';
+        renderGenerationSource();
+      }
+      function restoreScrewSettings(settings,open=false){
+        const defaults={screwMode:'real',screwSpec:'auto',screwHand:'right',screwExtent:'full',screwProfile:'metric60'};
+        screwControlIds.forEach(id=>$(id).value=settings?.[id]??defaults[id]??'');
+        $('screwOptions').hidden=!open;$('screwOptionsBtn').setAttribute('aria-expanded',String(!!open));syncScrewControls();
+      }
+      function openScrewOptions(){
+        invalidatePlan();ensureCommandInput();
+        if($('screwOptions').hidden){
+          const doc=state.genericDocument;
+          if(isEditableScrew(doc)){
+            const p=doc.parameters,thread=doc.features.find(f=>f.op==='external_thread');
+            restoreScrewSettings({screwMode:thread?'real':'simplified',screwSpec:'custom',screwDiameter:String(p.screwDiameter),screwLength:String(p.screwLength),screwPitch:String(p.threadPitch||''),screwHand:thread?.params.handedness||'right',screwExtent:doc.parameterExpressions?.threadLength?'full':'partial',screwThreadLength:String(p.threadLength||''),screwHeadDiameter:String(p.headDiameter),screwHeadHeight:String(p.headHeight)},true);
+          }else restoreScrewSettings(readScrewSettings(),true);
+        }
+        if(!$('commandInput').value.trim())$('commandInput').value='生成一个六角头螺丝';
+        $('screwMode').focus();
+      }
+      function collectScrewOptions(){
+        const limits={screwDiameter:[1,100],screwLength:[1,500],screwPitch:[.2,10],screwThreadLength:[.2,500],screwHeadDiameter:[1,200],screwHeadHeight:[.5,100]};
+        const number=(id,label,required=false)=>{const input=$(id);if(input.value===''){if(required)throw new Error('请填写'+label);return null;}const value=Number(input.value),[min,max]=limits[id];if(!Number.isFinite(value)||value<min||value>max)throw new Error('请检查'+label+'，范围为 '+min+'–'+max+' mm');return value;};
+        const spec=$('screwSpec').value,mode=$('screwMode').value,extent=$('screwExtent').value;
+        return {mode,diameter:spec==='custom'?number('screwDiameter','公称直径',true):spec==='auto'?null:Number(spec),length:number('screwLength','头下杆长'),pitch:mode==='real'?number('screwPitch','螺距'):null,handedness:$('screwHand').value,threadExtent:extent,threadLength:mode==='real'&&extent==='partial'?number('screwThreadLength','螺纹长度',true):null,profile:'metric60',headDiameter:number('screwHeadDiameter','头部外接圆直径'),headHeight:number('screwHeadHeight','头高')};
+      }
+      async function requestConcept(){
+        const prompt=$('commandInput').value.trim();
+        if(!prompt){showToast('先描述想要的模型，例如“一台 1:10 的电动轿车模型”');return;}
+        ensureCommandInput();
+        const button=$('conceptBtn');
+        button.disabled=true;button.textContent='生成中…';
+        $('statusMessage').textContent='正在按典型比例生成概念模型（自动修复最多 3 轮），通常 20–60 秒。';
+        try{
+          const data=await fetchJson('/api/concept/build',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,export:['mesh','step','stl','glb','3mf','svg']})});
+          const document=data?.plan?.document;
+          if(!document)throw new Error((data?.trace||[]).slice(-1)[0]?.error||'没有生成可构建的操作图');
+          beginPart();adoptDocument(document);
+          const warnings=data?.plan?.warnings||[];
+          const served=data?.result;
+          if(served&&served.status==='ok'){
+            buildResult=served;buildBusy=false;buildError=null;displayedDocument=clone(document);
+            const featureStates=new Map((served.featureStates||[]).map(f=>[f.id,f.state]));
+            state.features.forEach(f=>f.status=featureStates.get(f.id)||'ok');
+            renderAll();
+            const parts=served.parts?.length||0;
+            const regression=data?.regression;
+            const repaired=regression&&regression.status!=='unknown'?`；修复前后比对：${regression.summary}`:'';
+            showToast(warnings.length?'概念模型已生成 · '+warnings[0]:'概念模型已生成');
+            $('statusMessage').textContent=`概念模型已生成（${(data.trace||[]).length} 轮构建${parts?'，'+parts+' 个实体':''}）${warnings.length?'；'+warnings.join('；'):''}${repaired}`;
+            if(regression&&regression.status==='changed')$('referenceError').textContent=regression.summary;
+            return;
+          }
+          renderAll();
+          showToast(warnings.length?'概念模型已生成 · '+warnings[0]:'概念模型已生成');
+          await buildWithBackend({document});
+          const rounds=(data.trace||[]).length;
+          $('statusMessage').textContent=`概念模型已生成（${rounds} 轮构建）${warnings.length?'；'+warnings.join('；'):''}`;
+        }catch(error){
+          const message=error.name==='AbortError'?'请求超时，请简化描述后重试':error.message;
+          showToast('概念生成失败：'+message);
+          $('referenceError').textContent=message;
+          $('statusMessage').textContent='概念生成失败 · '+message;
+        }finally{
+          button.disabled=false;button.textContent='一句话概念模型';
+        }
+      }
+      async function requestPlan(template){
+        const prompt=$('commandInput').value.trim();if(!prompt){showToast('先描述零件');return;}
+        ensureCommandInput();
+        const provider=$('providerSelect').value||'auto';
+        invalidatePlan();$('referenceError').textContent='';clearTimeout(toastTimer);$('toast').classList.remove('show');const serial=planSerial,controller=new AbortController();planController=controller;const timeout=template?15000:180000;const timer=setTimeout(()=>controller.abort(),timeout);$('planBtn').disabled=true;$('planBtn').textContent='正在生成…';$('cancelPlanBtn').hidden=false;$('statusMessage').textContent='正在解析需求并规划几何；可随时取消。';
+        const waitingTimer=setTimeout(()=>{if(serial===planSerial)$('statusMessage').textContent='AI 仍在规划复杂几何，最长等待 180 秒；可取消后简化描述重试。';},10000);
+        const generationInput={prompt,image:referenceImageData,provider};
+        const useScrewOptions=!template&&!$('screwOptions').hidden;
+        try{
+          let data;
+            if(useScrewOptions){
+            if(referenceImageData)throw new Error('螺丝选项不读取参考图；请移除图片，或点击“使用自由描述”进行图文生成。');
+            const options=collectScrewOptions();
+            data=await fetchJson('/api/screws/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,options,...(isEditableScrew(state.genericDocument)?{documentId:state.genericDocument.documentId}:{})}),signal:controller.signal});
+          } else if(!template&&selectedTopology&&state.genericDocument){
+            data=await fetchJson('/api/edit/selection-plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({document:state.genericDocument,selection:selectedTopology,prompt}),signal:controller.signal});
+            if(serial!==planSerial)return;
+            data={...data,provider:'local',_selectionEdit:true};
+          } else {
+            data=await fetchJson(template?'/api/plan':'/api/generate/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(template?{prompt,template}:{prompt,image:generationInput.image,provider,hints:{}}),signal:controller.signal});
+          }
+          if(serial!==planSerial)return;$('referenceError').textContent='';clearTimeout(toastTimer);$('toast').classList.remove('show');showPlan({...data,prompt,_generationInput:template||data._selectionEdit?null:{...generationInput,provider:data.provider||provider}});$('statusMessage').textContent=data.needsClarification?'需要补充信息后才能构建':data._selectionEdit?'已生成局部编辑预览，请确认后提交':'建模步骤已生成，检查后构建实体。';
+        }
+        catch(error){if(serial!==planSerial)return;const message=error.name==='AbortError'?'计划请求超过 '+(timeout/1000)+' 秒，请检查本地服务后重试':error instanceof TypeError?'本地服务未连接，请启动后重试':error.message;showToast(message);$('statusMessage').textContent='计划未生成 · '+message;$('referenceError').textContent=message;}
+        finally{clearTimeout(timer);clearTimeout(waitingTimer);if(serial===planSerial){planController=null;$('planBtn').disabled=false;$('planBtn').textContent='生成计划';$('cancelPlanBtn').hidden=true;}}
+      }
+      async function openDesign(event){
+        const file=event.target.files[0];if(!file)return;
+        invalidatePlan();const serial=planSerial;
+        try{
+          if(file.size>1000000)throw new Error('设计文件超过 1 MB，请检查文件');
+          const document=JSON.parse(await file.text());
+          const endpoint=document?.schemaVersion==='2.1'?'/api/parametric/validate':'/api/document/validate';
+          const validated=await fetchJson(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(document)});
+          if(serial!==planSerial)return;
+          beginPart();adoptDocument(validated.document);renderAll();buildWithBackend({document:validated.document});
+        }catch(error){if(serial===planSerial)showToast('打开失败：'+error.message);}finally{event.target.value='';}
+      }
+      function editFeatures(){
+        const doc=currentDocument||state.genericDocument;if(!doc)return;
+        $('featureJson').value=JSON.stringify(doc,null,2);$('featureEditorMessage').textContent='';$('featureEditor').classList.add('show');$('featureJson').focus();
+      }
+      async function validateFeatureEdit(){
+        invalidatePlan();const serial=planSerial;$('validateFeaturesBtn').disabled=true;$('featureEditorMessage').textContent='';
+        try{
+          const candidate=JSON.parse($('featureJson').value);const endpoint=candidate?.schemaVersion==='2.1'?'/api/parametric/validate':'/api/document/validate';const validated=await fetchJson(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(candidate)});
+          if(serial!==planSerial)return;pushHistory();invalidateBuild();delete state.documentId;adoptDocument(validated.document);state.revision++;renderAll();$('featureEditor').classList.remove('show');buildWithBackend({document:validated.document});
+        }catch(error){if(serial===planSerial)$('featureEditorMessage').textContent='校验未通过：'+(error instanceof SyntaxError?'JSON 格式错误，请检查逗号、括号和引号。':error.message);}
+        finally{$('validateFeaturesBtn').disabled=false;}
+      }
+      let libraryCatalog=null,libraryFamilyId=null,librarySerial=0,libraryInserting=false,libraryController=null,libraryThreadBusy=false;
+      function canAddLibraryThread(doc){return !!doc?.parameters?.threadPitch&&doc.features?.some(f=>f.id==='std_shaft'&&f.op==='cylinder'&&!f.suppressed)&&((doc.features.some(f=>f.id==='std_head')&&doc.features.some(f=>f.id==='std_body'))||(!doc.parameters.headHeight&&doc.features.some(f=>f.id==='std_socket')&&doc.features.some(f=>f.id==='std_socket_tool')))&&!doc.features.some(f=>f.id==='std_thread'||f.op==='external_thread');}
+      async function addCurrentLibraryThread(){
+        if(libraryThreadBusy||buildBusy||!canAddLibraryThread(state.genericDocument))return;
+        invalidatePlan();const serial=planSerial,partId=activePartId,original=clone(state.genericDocument),controller=new AbortController();planController=controller;const timer=setTimeout(()=>controller.abort(),15000);
+        libraryThreadBusy=true;renderInspector();
+        try{
+          const plan=await fetchJson('/api/library/thread',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({document:original}),signal:controller.signal});
+          if(serial!==planSerial||partId!==activePartId||JSON.stringify(original)!==JSON.stringify(state.genericDocument))return;
+          pushHistory();invalidateBuild();adoptDocument(plan.document);state.revision++;if(state.libraryPart)state.libraryPart.thread='real';
+          state.generationReview={...(state.generationReview||{}),warnings:plan.warnings};
+          if($('commandInput').value===original.name)$('commandInput').value=plan.document.name;
+          libraryThreadBusy=false;renderAll();await buildWithBackend(plan);
+        }catch(error){if(serial===planSerial&&partId===activePartId){const message=error.name==='AbortError'?'螺纹请求超时，请重试。':error.message;showToast(message);$('statusMessage').textContent='未添加螺纹 · '+message;}}
+        finally{clearTimeout(timer);if(planController===controller)planController=null;libraryThreadBusy=false;renderInspector();}
+      }
+      const selectedLibraryFamily=()=>libraryCatalog?.families.find(f=>f.id===libraryFamilyId);
+      const selectedLibrarySize=()=>selectedLibraryFamily()?.sizes.find(s=>s.id===$('librarySize').value);
+      function renderLibraryFamilies(){
+        const search=$('librarySearch').value.toLowerCase().replace(/\s+/g,''),category=$('libraryCategory').value;
+        const list=$('libraryFamilies');list.replaceChildren();
+        const families=(libraryCatalog?.families||[]).filter(f=>(!category||f.category===category)&&(!search||(f.name+f.standard+f.id).toLowerCase().replace(/\s+/g,'').includes(search)||f.sizes.some(s=>(s.label+' '+s.id).toLowerCase().replace(/\s+/g,'').includes(search))));
+        for(const f of families){const button=document.createElement('button');button.className='library-family';button.type='button';button.dataset.family=f.id;button.setAttribute('aria-pressed',String(f.id===libraryFamilyId));const name=document.createElement('span');name.textContent=f.name;const standard=document.createElement('small');standard.textContent=f.standard;button.append(name,standard);button.addEventListener('click',()=>selectLibraryFamily(f.id));list.appendChild(button);}
+        if(!families.length){const empty=document.createElement('p');empty.className='library-note';empty.textContent=libraryCatalog?'没有匹配系列，请修改搜索条件。':'正在读取离线目录…';list.appendChild(empty);}
+        if(libraryFamilyId&&!families.some(f=>f.id===libraryFamilyId)){libraryFamilyId=null;$('librarySelection').hidden=true;}
+        $('insertLibraryPartBtn').disabled=!selectedLibrarySize()||libraryInserting;
+        if(selectedLibrarySize())updateLibraryDetails();
+      }
+      function selectLibraryFamily(id){
+        libraryFamilyId=id;const f=selectedLibraryFamily();if(!f)return;
+        $('libraryPartTitle').textContent=f.standard+' · '+f.name;$('librarySelection').hidden=false;$('librarySize').replaceChildren();
+        const search=$('librarySearch').value.toLowerCase().replace(/\s+/g,'');
+        for(const s of f.sizes){const option=document.createElement('option');option.value=s.id;option.textContent=s.label;$('librarySize').appendChild(option);}
+        $('librarySize').value=(search?f.sizes.find(s=>(s.label+' '+s.id).toLowerCase().replace(/\s+/g,'').includes(search))?.id:null)||f.sizes.find(s=>s.diameter===8)?.id||f.sizes[0]?.id||'';
+        $('libraryLengthField').hidden=!f.hasLength;$('libraryThreadField').hidden=!f.realExternalThread;
+        renderLibraryFamilies();updateLibrarySize();
+      }
+      function updateLibrarySize(){
+        const s=selectedLibrarySize();if(!s)return;$('libraryLength').replaceChildren();
+        for(const length of s.lengths||[]){const option=document.createElement('option');option.value=String(length);option.textContent=String(length);$('libraryLength').appendChild(option);}
+        if(s.lengths?.includes(20))$('libraryLength').value='20';updateLibraryDetails();
+      }
+      function updateLibraryDetails(){
+        const f=selectedLibraryFamily(),s=selectedLibrarySize();if(!f||!s)return;
+        const labels={k:'头高',s:'对边',dk:'头径',dl:'顶部直径',dc:'法兰直径',c:'法兰厚度',n:'一字槽宽',t:'凹槽深',m:'厚度',d1:'内径',d2:'外径',d:'内径',D:'外径',B:'宽度',T:'总宽',h:'厚度',a:'沉头角'};
+        $('libraryDimensions').textContent=Object.entries(s.dimensions).filter(([k])=>!['short','long'].includes(k)).map(([k,v])=>(labels[k]||k)+' '+v+(k==='a'?'°':' mm')).join(' · ');
+        const real=f.hasLength&&$('libraryThread').value==='real';const shaftLength=Number($('libraryLength').value)-(f.kind==='countersunk'?s.dimensions.k:0);
+        const supported=!real||(shaftLength/s.pitch>=1&&shaftLength/s.pitch<=64);
+        $('libraryGeometryNote').textContent=f.category==='螺母'?'装配包络：公称直径光孔，无真实内螺纹。':f.kind==='washer'?'按数据表生成内径、外径和厚度。':f.kind==='bearing'?'仅为内径、外径和总宽的单实体装配包络，不含滚动体、分体套圈、保持架和滚道，体积不代表实际轴承质量。':(f.kind==='countersunk'?'长度包含沉头。':f.kind==='set_screw'?'长度为螺钉总长。':'长度为头下杆长。')+(['button','collar_button'].includes(f.kind)?'圆头轮廓为采样近似。':'')+(real?'公制 60° 近似外螺纹，构建需要更长时间。':'简化光杆，不含螺旋牙。');
+        $('libraryMessage').textContent=supported?'':'所选真实螺纹超过 1–64 圈范围，请缩短长度或选择简化光杆。';
+        $('insertLibraryPartBtn').disabled=!supported||libraryInserting;
+      }
+      async function openStandardLibrary(){
+        $('standardLibrary').hidden=false;$('standardLibraryBtn').setAttribute('aria-expanded','true');$('librarySearch').focus();
+        if(libraryCatalog){renderLibraryFamilies();return;}
+        const serial=++librarySerial,controller=new AbortController();libraryController=controller;const timer=setTimeout(()=>controller.abort(),15000);$('libraryMessage').textContent='正在读取标准件库…';
+        try{const data=await fetchJson('/api/library/catalog',{signal:controller.signal});if(serial!==librarySerial)return;libraryCatalog=data;$('libraryCatalogSummary').textContent=data.familyCount+' 个系列 · '+data.sizeCount+' 条规格 · '+data.variantCount+' 种规格与长度组合';$('libraryMessage').textContent='';renderLibraryFamilies();selectLibraryFamily(data.families[0]?.id);}
+        catch(error){if(serial===librarySerial){$('libraryMessage').textContent='读取失败：'+error.message+'。关闭后重试。';$('insertLibraryPartBtn').disabled=true;}}
+        finally{clearTimeout(timer);if(libraryController===controller)libraryController=null;}
+      }
+      function closeStandardLibrary(){librarySerial++;libraryController?.abort();libraryController=null;$('standardLibrary').hidden=true;$('standardLibraryBtn').setAttribute('aria-expanded','false');$('standardLibraryBtn').focus();}
+      async function insertLibraryPart(){
+        const f=selectedLibraryFamily(),s=selectedLibrarySize();if(!f||!s||libraryInserting)return;
+        const choice={family:f.id,size:s.id,thread:f.hasLength?$('libraryThread').value:'simplified',...(f.hasLength?{length:Number($('libraryLength').value)}:{})};
+        invalidatePlan();const planToken=planSerial,partToken=activePartId,serial=++librarySerial,controller=new AbortController();libraryController=controller;const timer=setTimeout(()=>controller.abort(),15000);
+        libraryInserting=true;$('insertLibraryPartBtn').disabled=true;$('insertLibraryPartBtn').textContent='正在校验规格…';$('libraryMessage').textContent='';
+        try{
+          const plan=await fetchJson('/api/library/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(choice),signal:controller.signal});
+          if(serial!==librarySerial||planToken!==planSerial||partToken!==activePartId)return;
+          if(f.id!==libraryFamilyId||s.id!==$('librarySize').value||(f.hasLength&&(choice.length!==Number($('libraryLength').value)||choice.thread!==$('libraryThread').value))){$('libraryMessage').textContent='选项已变化，请重新插入。';return;}
+          clearTimeout(timer);libraryController=null;
+          beginPart();adoptDocument(plan.document);state.libraryPart=clone(plan.libraryPart);state.generationReview={warnings:[...plan.warnings,'尺寸表来源：Gumyr / cq_warehouse · Apache-2.0 · '+plan.libraryPart.source.commit.slice(0,12)],assumptions:[],parameters:[],provider:'standard-library'};
+          $('commandInput').value=plan.summary;closeStandardLibrary();renderAll();await buildWithBackend(plan);
+        }catch(error){if(serial===librarySerial)$('libraryMessage').textContent='插入失败：'+error.message;}
+        finally{clearTimeout(timer);if(libraryController===controller)libraryController=null;libraryInserting=false;$('insertLibraryPartBtn').textContent='插入为新零件';if(selectedLibrarySize()){const message=$('libraryMessage').textContent;updateLibraryDetails();if(message)$('libraryMessage').textContent=message;}}
+      }
+      $('standardLibraryBtn').addEventListener('click',()=>{if($('standardLibrary').hidden)openStandardLibrary();else closeStandardLibrary();});
+      $('closeLibraryBtn').addEventListener('click',closeStandardLibrary);
+      $('standardLibrary').addEventListener('keydown',event=>{if(event.key==='Escape'){event.stopPropagation();closeStandardLibrary();}});
+      $('librarySearch').addEventListener('input',renderLibraryFamilies);$('libraryCategory').addEventListener('change',renderLibraryFamilies);
+      $('librarySize').addEventListener('change',updateLibrarySize);$('libraryLength').addEventListener('change',updateLibraryDetails);$('libraryThread').addEventListener('change',updateLibraryDetails);
+      $('insertLibraryPartBtn').addEventListener('click',insertLibraryPart);
+      restoreScrewSettings(null,false);
+      $('screwOptionsBtn').addEventListener('click',()=>openScrewOptions());
+      $('closeScrewOptionsBtn').addEventListener('click',()=>{invalidatePlan();restoreScrewSettings(readScrewSettings(),false);});
+      screwControlIds.forEach(id=>$(id).addEventListener('change',()=>{invalidatePlan();syncScrewControls();}));
+      $('conceptBtn').addEventListener('click',()=>requestConcept());
+ $('planBtn').addEventListener('click',()=>requestPlan());
+      $('cancelPlanBtn').addEventListener('click',()=>{invalidatePlan();$('statusMessage').textContent='已取消生成，可修改需求后重试。';});
+      $('addPartBtn').addEventListener('click',newDesign);$('collapsePartsBtn').addEventListener('click',toggleAllParts);
+      $('applyPlanBtn').addEventListener('click',applyPlan); $('closePlanBtn').addEventListener('click',invalidatePlan); $('editPlanBtn').addEventListener('click',()=>{invalidatePlan();$('commandInput').focus();});
+      $('undoBtn').addEventListener('click',undo); $('redoBtn').addEventListener('click',redo); $('newBtn').addEventListener('click',newDesign); $('saveBtn').addEventListener('click',downloadState);$('openBtn').addEventListener('click',()=>$('openFile').click());$('openFile').addEventListener('change',openDesign); $('fitBtn').addEventListener('click',fitView); $('frontBtn').addEventListener('click',()=>setView('front')); $('topBtn').addEventListener('click',()=>setView('top')); $('moreBtn').textContent='↻';$('moreBtn').title='重新构建';$('moreBtn').setAttribute('aria-label','重新构建');$('moreBtn').addEventListener('click',()=>buildWithBackend());
+      $('uploadImageBtn').addEventListener('click',()=>$('referenceFile').click());$('referenceFile').addEventListener('change',uploadReferenceImage);$('removeImageBtn').addEventListener('click',removeReferenceImage);$('providerSelect').addEventListener('change',()=>{invalidatePlan();renderGenerationSource();});$('editFeaturesBtn').addEventListener('click',editFeatures);$('validateFeaturesBtn').addEventListener('click',validateFeatureEdit);$('closeFeaturesBtn').addEventListener('click',()=>$('featureEditor').classList.remove('show'));
+      $('connectModelBtn').addEventListener('click',()=>toggleModelConnection(!$('modelConnection').classList.contains('show')));$('closeModelBtn').addEventListener('click',()=>toggleModelConnection(false));$('saveModelBtn').addEventListener('click',()=>saveModelConnection());$('disconnectModelBtn').addEventListener('click',()=>saveModelConnection(true));
+      $('cancelBuildBtn').addEventListener('click',cancelBuild);
+      $('newSketchBtn').addEventListener('click',()=>createSketchEditor());$('solveSketchBtn').addEventListener('click',()=>solveSketchEditor());$('addSketchLineBtn').addEventListener('click',()=>appendSketchEntity('line'));$('addSketchCircleBtn').addEventListener('click',()=>appendSketchEntity('circle'));$('horizontalSketchBtn').addEventListener('click',()=>addSketchConstraint('horizontal'));$('radiusSketchBtn').addEventListener('click',()=>addSketchConstraint('radius'));$('saveSketchBtn').addEventListener('click',saveSketchWorkspace);$('openSketchBtn').addEventListener('click',()=>$('openSketchFile').click());$('openSketchFile').addEventListener('change',openSketchWorkspace);setupSketchCanvas();
+      $('addSketchArcBtn').addEventListener('click',()=>appendSketchEntity('arc'));$('addSketchPointBtn').addEventListener('click',()=>appendSketchEntity('point'));$('addSketchRectangleBtn').addEventListener('click',appendSketchRectangle);$('applySketchGeometryBtn').addEventListener('click',applySketchGeometry);$('copySketchEntityBtn').addEventListener('click',copySketchEntity);$('deleteSketchEntityBtn').addEventListener('click',deleteSketchEntity);$('addSketchConstraintBtn').addEventListener('click',addSelectedSketchConstraint);$('setSketchParameterBtn').addEventListener('click',setSketchParameter);
+      $('buildSketchExtrudeBtn').addEventListener('click',buildSketchExtrude);
+      $('toggleSketchConstructionBtn').addEventListener('click',toggleSketchConstruction);
+
+      $('commandInput').addEventListener('keydown',(e)=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('planBtn').click();}});
+      $('commandInput').addEventListener('input',(e)=>{invalidatePlan();e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,84)+'px';});
+      document.addEventListener('keydown',(e)=>{if(!(e.ctrlKey||e.metaKey))return;const key=e.key.toLowerCase();if(key==='s'){e.preventDefault();currentSketch()?saveSketchWorkspace():downloadState();return;}if(e.target.matches('input,textarea,select')||e.target.isContentEditable)return;if(key==='z'){e.preventDefault();e.shiftKey?redo():undo();}if(key==='y'){e.preventDefault();redo();}});
+      try { initScene(); } catch (error) { console.error(error); $('engineBadge').textContent='视口不可用'; showToast('3D 引擎未加载'); } renderAll();buildWithBackend();
+    })();
+  </script>
+</body>
+</html>
+
+
+

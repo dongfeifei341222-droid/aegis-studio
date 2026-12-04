@@ -1,0 +1,105 @@
+{
+  "id": "bracket-single-hole",
+  "suite": "extended-geometry",
+  "request": {
+    "template": "bracket",
+    "model": {
+      "width": 120.0,
+      "depth": 80.0,
+      "height": 8.0,
+      "wallHeight": 90.0,
+      "wallThickness": 8.0,
+      "radius": 0.0,
+      "holeDiameter": 10.0,
+      "holeCount": 1,
+      "spacingX": 80.0,
+      "spacingY": 40.0,
+      "ribCount": 0
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "solidCount": 1,
+    "bboxMm": {
+      "x": 120.0,
+      "y": 80.0,
+      "z": 98.0
+    },
+    "meshBBoxToleranceMm": 0.1,
+    "stepBBoxToleranceMm": 0.05,
+    "stepVolumeRelativeTolerance": 0.001,
+    "volumeMm3": 133771.68146928205,
+    "volumeAbsoluteToleranceMm3": 0.05,
+    "probes": [
+      {
+        "label": "base material",
+        "pointMm": [
+          59.0,
+          0,
+          4.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "upright material",
+        "pointMm": [
+          -56.0,
+          0,
+          53.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "rectangular bore 1",
+        "pointMm": [
+          -40.0,
+          -20.0,
+          4.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "rectangular bore 2",
+        "pointMm": [
+          40.0,
+          -20.0,
+          4.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "rectangular bore 3",
+        "pointMm": [
+          -40.0,
+          20.0,
+          4.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "rectangular bore 4",
+        "pointMm": [
+          40.0,
+          20.0,
+          4.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "absent reinforcement space",
+        "pointMm": [
+          -44.35,
+          0,
+          21.049999999999997
+        ],
+        "inside": false
+      }
+    ],
+    "meshVolumeRelativeTolerance": 0.005
+  },
+  "purpose": "One of the four defined positions is cut; the other three stay filled."
+}

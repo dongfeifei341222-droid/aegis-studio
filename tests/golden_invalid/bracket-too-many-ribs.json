@@ -1,0 +1,23 @@
+{
+  "id": "bracket-too-many-ribs",
+  "request": {
+    "template": "bracket",
+    "model": {
+      "ribCount": 17
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "kind": "schema",
+    "httpStatus": 422,
+    "status": "error",
+    "diagnosticCode": "PARAM_OUT_OF_RANGE",
+    "requireFeatureId": true,
+    "operation": "rib",
+    "field": "model.ribCount"
+  }
+}

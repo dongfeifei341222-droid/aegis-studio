@@ -1,0 +1,53 @@
+{
+  "id": "revolve-profile-02",
+  "document": {
+    "schemaVersion": "2.0",
+    "documentId": "5ed40320-8064-4021-955a-119dae1d10cc",
+    "name": "generated turned profile",
+    "units": "mm",
+    "coordinateSystem": "RH_Z_UP",
+    "tolerance": 0.01,
+    "parameters": {},
+    "features": [
+      {
+        "id": "body",
+        "op": "revolve_profile",
+        "label": "body",
+        "params": {
+          "points": [
+            [
+              18,
+              0
+            ],
+            [
+              28,
+              0
+            ],
+            [
+              28,
+              20
+            ],
+            [
+              24,
+              20
+            ],
+            [
+              24,
+              30
+            ],
+            [
+              18,
+              30
+            ]
+          ]
+        },
+        "inputs": [],
+        "suppressed": false
+      }
+    ],
+    "outputId": "body"
+  },
+  "expected": {
+    "volumeMm3": 36819.46590007238
+  }
+}

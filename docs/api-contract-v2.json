@@ -1,0 +1,245 @@
+{
+  "version": "0.3.0",
+  "units": "mm",
+  "operations": {
+    "schemaVersion": "2.0",
+    "units": "mm",
+    "coordinateSystem": "RH_Z_UP",
+    "numericLeaves": "finite number or $parameterName; code/expression strings forbidden",
+    "parameterExpressions": {
+      "location": "document.parameterExpressions[name]",
+      "leaf": "finite number or $name (source or derived)",
+      "node": "exactly {op,args}; args list",
+      "operations": {
+        "add": {
+          "argsMin": 1,
+          "argsMax": 8
+        },
+        "subtract": {
+          "argsMin": 2,
+          "argsMax": 2
+        },
+        "multiply": {
+          "argsMin": 1,
+          "argsMax": 8
+        },
+        "divide": {
+          "argsMin": 2,
+          "argsMax": 2
+        },
+        "min": {
+          "argsMin": 1,
+          "argsMax": 8
+        },
+        "max": {
+          "argsMin": 1,
+          "argsMax": 8
+        },
+        "negate": {
+          "argsMin": 1,
+          "argsMax": 1
+        }
+      },
+      "maxDerived": 64,
+      "maxDepth": 8,
+      "maxNodes": 256,
+      "rules": "derived names cannot collide with source parameters; all references exist; acyclic; finite result; division by zero rejected; recalculate each build"
+    },
+    "readOnlyParameters": "unique existing source parameter names; UI advisory for values derived from sampled geometry; not an API authorization restriction",
+    "limits": {
+      "nodes": 64,
+      "patternCount": 32,
+      "work": 128,
+      "extentMm": 2000,
+      "coordinateAbsMm": 2000,
+      "profilePoints": 512
+    },
+    "operations": {
+      "box": {
+        "requiredParams": [
+          "depth",
+          "height",
+          "width"
+        ],
+        "optionalParams": [
+          "position"
+        ],
+        "inputsMin": 0,
+        "inputsMax": 0
+      },
+      "cylinder": {
+        "requiredParams": [
+          "diameter",
+          "height"
+        ],
+        "optionalParams": [
+          "axis",
+          "position"
+        ],
+        "inputsMin": 0,
+        "inputsMax": 0
+      },
+      "polygon_extrude": {
+        "requiredParams": [
+          "height",
+          "points"
+        ],
+        "optionalParams": [
+          "position"
+        ],
+        "inputsMin": 0,
+        "inputsMax": 0
+      },
+      "revolve_profile": {
+        "requiredParams": [
+          "points"
+        ],
+        "optionalParams": [
+          "position"
+        ],
+        "inputsMin": 0,
+        "inputsMax": 0
+      },
+      "union": {
+        "requiredParams": [],
+        "optionalParams": [],
+        "inputsMin": 2,
+        "inputsMax": 64
+      },
+      "cut": {
+        "requiredParams": [],
+        "optionalParams": [],
+        "inputsMin": 2,
+        "inputsMax": 2
+      },
+      "intersect": {
+        "requiredParams": [],
+        "optionalParams": [],
+        "inputsMin": 2,
+        "inputsMax": 2
+      },
+      "transform": {
+        "requiredParams": [],
+        "optionalParams": [
+          "rotation",
+          "translation"
+        ],
+        "inputsMin": 1,
+        "inputsMax": 1
+      },
+      "fillet": {
+        "requiredParams": [
+          "radius",
+          "selector"
+        ],
+        "optionalParams": [],
+        "inputsMin": 1,
+        "inputsMax": 1
+      },
+      "chamfer": {
+        "requiredParams": [
+          "distance",
+          "selector"
+        ],
+        "optionalParams": [],
+        "inputsMin": 1,
+        "inputsMax": 1
+      },
+      "shell": {
+        "requiredParams": [
+          "openFace",
+          "thickness"
+        ],
+        "optionalParams": [],
+        "inputsMin": 1,
+        "inputsMax": 1
+      },
+      "linear_pattern": {
+        "requiredParams": [
+          "count",
+          "step"
+        ],
+        "optionalParams": [],
+        "inputsMin": 1,
+        "inputsMax": 1
+      },
+      "circular_pattern": {
+        "requiredParams": [
+          "axis",
+          "center",
+          "count"
+        ],
+        "optionalParams": [
+          "angle"
+        ],
+        "inputsMin": 1,
+        "inputsMax": 1
+      }
+    },
+    "semantics": {
+      "box": "XY centered; Z starts at position.z; position default [0,0,0]",
+      "cylinder": "positive X/Y/Z from position; axis defaults Z; position defaults [0,0,0]",
+      "polygon_extrude": "simple closed XY polygon without repeating first point, positive Z extrusion",
+      "revolve_profile": "simple closed [radius,z] polygon, nonnegative radii, revolve 360 degrees about Z",
+      "transform": "rotate X then Y then Z about world origin in degrees, then translate",
+      "selector": "explicit whitelist vertical | all | top | bottom; top/bottom are extreme Z faces",
+      "shell": "positive thickness offsets inward; openFace top | bottom",
+      "linear_pattern": "union source with count-1 copies spaced by step",
+      "circular_pattern": "axis X | Y | Z, center XYZ, angle default 360; full circle excludes duplicate endpoint; partial includes endpoint",
+      "booleans": "union any 2+ inputs; cut first minus second; intersect two inputs; params={}",
+      "graph": "arbitrary acyclic dependencies; every active node must lead to output; suppressed nodes cannot feed active nodes"
+    }
+  },
+  "endpoints": {
+    "POST /api/generate/plan": {
+      "request": {
+        "prompt": "string",
+        "image": "dataURI or mimeType/dataBase64 or null",
+        "provider": "auto|deepseek|openai|local",
+        "hints": "numeric map"
+      },
+      "response": "document or clarification, sources, assumptions, imageEvidence, resolvedParameters"
+    },
+    "POST /api/generate/repair": {
+      "request": {
+        "prompt": "original nonempty string, max 10000 characters",
+        "image": "original dataURI or mimeType/dataBase64 or null; same validation as generation",
+        "provider": "deepseek|openai; configured remote provider required",
+        "hints": "optional finite numeric map, max 64 entries",
+        "document": "complete schemaVersion 2.0 document; validated before feedback",
+        "diagnostics": "max 16 objects; only code, featureId, operation, message, suggestion; code/message required; optional remaining fields; each text max 1000 characters without control characters"
+      },
+      "feedback": "canonical old document max 32000 characters and diagnostic JSON max 12000 characters; low-priority read-only data; original prompt and image retained",
+      "response": "complete validated replacement document or clarification; same envelope as /api/generate/plan; does not execute geometry",
+      "featureRetentionGate": {
+        "protectedOperations": ["cut", "fillet", "chamfer", "shell", "linear_pattern", "circular_pattern"],
+        "rule": "count active, unsuppressed nodes per operation in old and replacement documents; reject if any count decreases; names and labels are not compared",
+        "error": "HTTP 422 REPAIR_FEATURE_LOSS",
+        "limitations": "conservative gate may reject equivalent geometry expressed with fewer operations; unchanged counts do not establish preservation of positions, dimensions, hole counts or complete user intent"
+      },
+      "errors": {
+        "REPAIR_INPUT_INVALID": "HTTP 422; invalid old graph, diagnostic fields or feedback size",
+        "REPAIR_FEATURE_LOSS": "HTTP 422; rejected replacement reduces protected active operation counts; regenerate and inspect complete plan"
+      },
+      "workbenchPolicy": "one geometry feedback repair per first execution of a new remote AI plan; text or image inputs eligible; no automatic repair for local, opened or manually edited documents; no recursive geometry retry",
+      "requestLimits": "geometry repair may use one additional JSON/schema correction request inside the planner; cancelling the workbench aborts its wait and ignores stale responses, but does not guarantee cancellation of an already-issued provider request"
+    },
+    "POST /api/jobs": {
+      "request": {
+        "document": "v1|v2",
+        "export": [
+          "mesh",
+          "step",
+          "stl"
+        ],
+        "timeoutSeconds": 60
+      },
+      "response": "queued record id"
+    },
+    "GET /api/jobs/{id}": "state + result/diagnostics",
+    "POST /api/jobs/{id}/cancel": "cancel process and suppress files",
+    "POST /api/document/validate": "canonical document",
+    "GET /api/export/{id}?format=step|stl": "successful published files only",
+    "POST /api/build": "synchronous compatibility endpoint, no job watchdog"
+  }
+}

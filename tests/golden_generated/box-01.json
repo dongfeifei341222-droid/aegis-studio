@@ -1,0 +1,30 @@
+{
+  "id": "box-01",
+  "document": {
+    "schemaVersion": "2.0",
+    "documentId": "aeb76972-44af-4538-845c-1146da53c128",
+    "name": "generated box",
+    "units": "mm",
+    "coordinateSystem": "RH_Z_UP",
+    "tolerance": 0.01,
+    "parameters": {},
+    "features": [
+      {
+        "id": "body",
+        "op": "box",
+        "label": "body",
+        "params": {
+          "width": 24,
+          "depth": 18,
+          "height": 6
+        },
+        "inputs": [],
+        "suppressed": false
+      }
+    ],
+    "outputId": "body"
+  },
+  "expected": {
+    "volumeMm3": 2592
+  }
+}

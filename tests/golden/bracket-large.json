@@ -1,0 +1,121 @@
+{
+  "id": "bracket-large",
+  "request": {
+    "template": "bracket",
+    "model": {
+      "width": 180,
+      "depth": 120,
+      "height": 12,
+      "wallHeight": 120,
+      "wallThickness": 12,
+      "radius": 0,
+      "holeDiameter": 12,
+      "holeCount": 4,
+      "spacingX": 120,
+      "spacingY": 60,
+      "ribCount": 3
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "solidCount": 1,
+    "bboxMm": {
+      "x": 180,
+      "y": 120,
+      "z": 132
+    },
+    "meshBBoxToleranceMm": 0.1,
+    "stepBBoxToleranceMm": 0.05,
+    "stepVolumeRelativeTolerance": 0.001,
+    "probes": [
+      {
+        "label": "base material",
+        "pointMm": [
+          89.0,
+          0,
+          6.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "upright material",
+        "pointMm": [
+          -84.0,
+          0,
+          72.0
+        ],
+        "inside": true
+      },
+      {
+        "label": "rectangular bore 1",
+        "pointMm": [
+          -60.0,
+          -30.0,
+          6.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "rectangular bore 2",
+        "pointMm": [
+          60.0,
+          -30.0,
+          6.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "rectangular bore 3",
+        "pointMm": [
+          -60.0,
+          30.0,
+          6.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "rectangular bore 4",
+        "pointMm": [
+          60.0,
+          30.0,
+          6.0
+        ],
+        "inside": false
+      },
+      {
+        "label": "rib 1 above base",
+        "pointMm": [
+          -67.8,
+          -30.0,
+          29.4
+        ],
+        "inside": true
+      },
+      {
+        "label": "rib 2 above base",
+        "pointMm": [
+          -67.8,
+          0.0,
+          29.4
+        ],
+        "inside": true
+      },
+      {
+        "label": "rib 3 above base",
+        "pointMm": [
+          -67.8,
+          30.0,
+          29.4
+        ],
+        "inside": true
+      }
+    ],
+    "meshVolumeRelativeTolerance": 0.005
+  },
+  "purpose": "Larger bracket with three ribs and thick plates.",
+  "suite": "phase1-initial"
+}

@@ -1,0 +1,225 @@
+{
+  "status": "passed",
+  "inserted": [
+    {
+      "name": "ISO 4762 内六角圆柱头螺钉 M8 × 1.25 × 16（真实牙）",
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 1637.2669761724376,
+        "bboxMm": {
+          "x": 13.2700002,
+          "y": 13.2700002,
+          "z": 24.0000001
+        },
+        "viewportBBoxMm": {
+          "x": 13.2700002,
+          "y": 24.0000001,
+          "z": 13.2700002
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 4226.229745001292,
+        "areaMm2": 1313.3822619584219,
+        "centerOfMassMm": {
+          "x": -0.001087409018746037,
+          "y": 0.0020130460492012417,
+          "z": 15.042919898735967
+        },
+        "cadBoundsMm": {
+          "min": [
+            -6.6350001,
+            -6.6350001,
+            -1.0000000013183898e-7
+          ],
+          "max": [
+            6.6350001,
+            6.6350001,
+            24
+          ]
+        },
+        "buildMs": 3003.119,
+        "vertices": 8284,
+        "triangles": 8230,
+        "tolerance": 0.01,
+        "designHash": "7f7f9c855833677209160f0872c9fa96de80573f835d2ec02ddc18ba0e90fdbe",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 6,
+        "timings": {
+          "featureGraphMs": 2244.821,
+          "validationMs": 105.777,
+          "meshMs": 376.376,
+          "exportMs": 275.962
+        }
+      }
+    },
+    {
+      "name": "ISO 7089 平垫圈 M8",
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 262.159623756761,
+        "bboxMm": {
+          "x": 16,
+          "y": 16,
+          "z": 1.8
+        },
+        "viewportBBoxMm": {
+          "x": 16,
+          "y": 1.8,
+          "z": 16
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 460.8,
+        "areaMm2": 429.2672201865091,
+        "centerOfMassMm": {
+          "x": 4.87861901096887e-16,
+          "y": 1.3641464611700065e-16,
+          "z": 0.9
+        },
+        "cadBoundsMm": {
+          "min": [
+            -8,
+            -8,
+            0
+          ],
+          "max": [
+            8,
+            8,
+            1.8
+          ]
+        },
+        "buildMs": 61.915,
+        "vertices": 508,
+        "triangles": 504,
+        "tolerance": 0.01,
+        "designHash": "f3ec5f109165b83bf3a7fb9e77ca2aaa9ff3371de3dbe1fd79f99744394f9a86",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 3,
+        "timings": {
+          "featureGraphMs": 20.324,
+          "validationMs": 1.669,
+          "meshMs": 19.018,
+          "exportMs": 20.715
+        }
+      }
+    },
+    {
+      "name": "ISO 4032 六角螺母 M8 × 1.25（简化光孔）",
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 653.4311133185076,
+        "bboxMm": {
+          "x": 15.011106998930272,
+          "y": 13.000000000000002,
+          "z": 6.8
+        },
+        "viewportBBoxMm": {
+          "x": 15.011106998930272,
+          "y": 6.8,
+          "z": 13.000000000000002
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 1326.981858705436,
+        "areaMm2": 669.3148446977292,
+        "centerOfMassMm": {
+          "x": 1.522363734735808e-16,
+          "y": 1.6845815033654524e-16,
+          "z": 3.4000000000000012
+        },
+        "cadBoundsMm": {
+          "min": [
+            -7.505553499465136,
+            -6.5,
+            0
+          ],
+          "max": [
+            7.505553499465136,
+            6.500000000000002,
+            6.8
+          ]
+        },
+        "buildMs": 93.858,
+        "vertices": 290,
+        "triangles": 276,
+        "tolerance": 0.01,
+        "designHash": "fb0def9d1f382230938293e934d370613d57b21c399790c732f0b9d190ad02a3",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 3,
+        "timings": {
+          "featureGraphMs": 38.16,
+          "validationMs": 3.445,
+          "meshMs": 24.502,
+          "exportMs": 27.539
+        }
+      }
+    },
+    {
+      "name": "ISO 4762 内六角圆柱头螺钉 M8 × 1.25 × 16（简化光杆）",
+      "stats": {
+        "valid": true,
+        "solidCount": 1,
+        "volumeMm3": 1785.9643831526714,
+        "bboxMm": {
+          "x": 13.27,
+          "y": 13.27,
+          "z": 24
+        },
+        "viewportBBoxMm": {
+          "x": 13.27,
+          "y": 24,
+          "z": 13.27
+        },
+        "units": "mm",
+        "outerEnvelopeVolumeMm3": 4226.2296,
+        "areaMm2": 1095.3798550225533,
+        "centerOfMassMm": {
+          "x": -5.729014246568425e-16,
+          "y": -2.4545463047070067e-17,
+          "z": 14.456559133255999
+        },
+        "cadBoundsMm": {
+          "min": [
+            -6.635,
+            -6.635,
+            0
+          ],
+          "max": [
+            6.635,
+            6.635,
+            24
+          ]
+        },
+        "buildMs": 134.854,
+        "vertices": 544,
+        "triangles": 524,
+        "tolerance": 0.01,
+        "designHash": "4792212bf4a5740bb36e4d42ded9002ea7f93c901e9378a8d657838b5aed95dc",
+        "meshLinearToleranceMm": 0.1,
+        "meshAngularToleranceRad": 0.2,
+        "cacheHits": 0,
+        "cacheEntries": 5,
+        "timings": {
+          "featureGraphMs": 66.715,
+          "validationMs": 3.163,
+          "meshMs": 34.441,
+          "exportMs": 30.327
+        }
+      }
+    }
+  ],
+  "defaultRealThread": true,
+  "existingSmoothConversion": true,
+  "partPreservation": true,
+  "parameterEditing": true,
+  "rejectionPreservesPart": true,
+  "staleResponseIgnored": true,
+  "mobile": true,
+  "pageErrors": []
+}

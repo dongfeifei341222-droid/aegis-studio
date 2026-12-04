@@ -1,0 +1,23 @@
+{
+  "id": "bracket-hole-crosses-wall",
+  "request": {
+    "template": "bracket",
+    "model": {
+      "spacingX": 100
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "kind": "schema",
+    "httpStatus": 422,
+    "status": "error",
+    "diagnosticCode": "PARAM_OUT_OF_RANGE",
+    "requireFeatureId": true,
+    "operation": "hole_wizard",
+    "field": "model.spacingX"
+  }
+}

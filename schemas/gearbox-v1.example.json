@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.0",
+  "documentId": "b4b60c70-568c-5956-8d36-dd2a460fa56d",
+  "units": "mm",
+  "coordinateSystem": "RH_Z_UP",
+  "tolerance": 0.01,
+  "template": "gearbox",
+  "model": {
+    "width": 160.0,
+    "depth": 120.0,
+    "height": 80.0,
+    "wallThicknessBox": 6.0,
+    "radius": 3.0,
+    "holeDiameter": 10.0
+  },
+  "features": [
+    {
+      "id": "f2b82c93-d77f-5c7a-b7f9-182ad7d880fe",
+      "op": "create_sketch",
+      "label": "壳体矩形轮廓（模板参数）",
+      "parentIds": [],
+      "parameters": {
+        "profile": "rectangle",
+        "width": 160.0,
+        "depth": 120.0
+      },
+      "references": [],
+      "state": "active"
+    },
+    {
+      "id": "bd5894b8-70e4-55eb-a349-397655e2bfad",
+      "op": "extrude",
+      "label": "拉伸壳体包络",
+      "parentIds": [
+        "f2b82c93-d77f-5c7a-b7f9-182ad7d880fe"
+      ],
+      "parameters": {
+        "distance": 80.0
+      },
+      "references": [],
+      "state": "active"
+    },
+    {
+      "id": "bcf6811b-7ef7-5ae8-8513-e0e4151dc364",
+      "op": "shell",
+      "label": "切出顶部开口内腔",
+      "parentIds": [
+        "bd5894b8-70e4-55eb-a349-397655e2bfad"
+      ],
+      "parameters": {
+        "thickness": 6.0
+      },
+      "references": [],
+      "state": "active"
+    },
+    {
+      "id": "494d68b2-4a99-5d3b-bc75-985df7955ec3",
+      "op": "boss",
+      "label": "融合四个安装座并打通孔",
+      "parentIds": [
+        "bcf6811b-7ef7-5ae8-8513-e0e4151dc364"
+      ],
+      "parameters": {
+        "count": 4,
+        "diameter": 10.0
+      },
+      "references": [],
+      "state": "active"
+    },
+    {
+      "id": "78c9f465-a917-55e3-a393-d48eca2c267d",
+      "op": "fillet",
+      "label": "壳体竖直边圆角",
+      "parentIds": [
+        "494d68b2-4a99-5d3b-bc75-985df7955ec3"
+      ],
+      "parameters": {
+        "radius": 3.0
+      },
+      "references": [],
+      "state": "active"
+    }
+  ]
+}

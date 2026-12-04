@@ -1,0 +1,688 @@
+{
+  "provider": "deepseek",
+  "pricing": {
+    "status": "unpriced",
+    "reason": "No dated verified rate table configured"
+  },
+  "manifestSha256": "7f21ad68bde8c1ba6c8fa9cbdef093fe0bcbd2242a4128ade7c952ca40391627",
+  "repairLimit": 1,
+  "status": "completed",
+  "cases": [
+    {
+      "id": "blind-pocket",
+      "status": "passed",
+      "source": {
+        "kind": "synthetic-text",
+        "rights": "project-authored"
+      },
+      "engineerApproved": false,
+      "inputSha256": "9c8ad4d4956b641e4e65a49830382c041eba13a569c7421fc913315f4bd007ca",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "elapsedMs": 3346.234,
+          "status": "error",
+          "errorCode": "MODEL_OUTPUT_INVALID",
+          "inputTokens": 2895,
+          "outputTokens": 584,
+          "totalTokens": 3479,
+          "cachedInputTokens": 2688
+        },
+        {
+          "provider": "deepseek",
+          "elapsedMs": 2061.518,
+          "status": "ok",
+          "inputTokens": 2932,
+          "outputTokens": 417,
+          "totalTokens": 3349,
+          "cachedInputTokens": 2688
+        }
+      ],
+      "attempts": [
+        {
+          "state": "succeeded",
+          "jobMs": 4658.908,
+          "queueMs": 7.0,
+          "resources": {
+            "peakRssBytes": 357679104,
+            "cpuSeconds": 1.281,
+            "wallSeconds": 3.266,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "stats": {
+            "valid": true,
+            "solidCount": 1,
+            "volumeMm3": 18240.0,
+            "bboxMm": {
+              "x": 60.0,
+              "y": 40.0,
+              "z": 8.0
+            },
+            "viewportBBoxMm": {
+              "x": 60.0,
+              "y": 8.0,
+              "z": 40.0
+            },
+            "units": "mm",
+            "outerEnvelopeVolumeMm3": 19200.0,
+            "areaMm2": 6656.0,
+            "centerOfMassMm": {
+              "x": 4.565061778886334e-20,
+              "y": 1.1813162533950132e-16,
+              "z": 3.8947368421052633
+            },
+            "cadBoundsMm": {
+              "min": [
+                -30.0,
+                -20.0,
+                0.0
+              ],
+              "max": [
+                30.0,
+                20.0,
+                8.0
+              ]
+            },
+            "buildMs": 125.906,
+            "vertices": 48,
+            "triangles": 28,
+            "tolerance": 0.01,
+            "designHash": "d9652ba6ba1d4d9a7a6af184f6220c705d5e5dfafa5a51caac2c2535475cef71",
+            "meshLinearToleranceMm": 0.1,
+            "meshAngularToleranceRad": 0.2,
+            "cacheHits": 0,
+            "cacheEntries": 3,
+            "timings": {
+              "featureGraphMs": 50.522,
+              "validationMs": 3.726,
+              "meshMs": 16.142,
+              "exportMs": 55.346
+            }
+          },
+          "diagnostics": [],
+          "startupAndSupervisorMs": 3140.094
+        }
+      ],
+      "planningMs": 5514.421,
+      "exports": {
+        "step": {
+          "bytes": 29697,
+          "sha256": "91224d207d0d69822f060a9f22b5fbb2b61c1742fdef255971089e535084cab8"
+        },
+        "stl": {
+          "bytes": 1484,
+          "sha256": "0d1c544c466a168ae0e34918d7f19293c762401e828943ef2ec9718e554ef04f"
+        }
+      },
+      "downloadMs": 67.553,
+      "geometry": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "valid single solid",
+            "passed": true,
+            "actual": 1
+          },
+          {
+            "name": "bbox x",
+            "passed": true,
+            "actual": 60.0
+          },
+          {
+            "name": "bbox y",
+            "passed": true,
+            "actual": 40.0
+          },
+          {
+            "name": "bbox z",
+            "passed": true,
+            "actual": 8.0
+          },
+          {
+            "name": "volume",
+            "passed": true,
+            "actual": 18240.0
+          },
+          {
+            "name": "material probe 0 at [0, 0, 6]",
+            "passed": true,
+            "actual": false
+          },
+          {
+            "name": "material probe 1 at [0, 0, 2]",
+            "passed": true,
+            "actual": true
+          },
+          {
+            "name": "material probe 2 at [15, 0, 6]",
+            "passed": true,
+            "actual": true
+          }
+        ],
+        "readbackKernel": "CadQuery/OCCT (same family, not independent CAD)"
+      },
+      "totalMs": 12380.081,
+      "tokenUsage": {
+        "inputTokens": 5827,
+        "outputTokens": 1001,
+        "cachedInputTokens": 5376,
+        "complete": true
+      }
+    },
+    {
+      "id": "three-stage-shaft",
+      "status": "passed",
+      "source": {
+        "kind": "synthetic-text",
+        "rights": "project-authored"
+      },
+      "engineerApproved": false,
+      "inputSha256": "390f013f4bf6a7c72ca26c68c00955e1e53c9b37bf850954061c9e9e29ce0598",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "elapsedMs": 3357.063,
+          "status": "ok",
+          "inputTokens": 2907,
+          "outputTokens": 832,
+          "totalTokens": 3739,
+          "cachedInputTokens": 2688
+        }
+      ],
+      "attempts": [
+        {
+          "state": "succeeded",
+          "jobMs": 5787.06,
+          "queueMs": 8.0,
+          "resources": {
+            "peakRssBytes": 358957056,
+            "cpuSeconds": 0.938,
+            "wallSeconds": 3.0,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "stats": {
+            "valid": true,
+            "solidCount": 1,
+            "volumeMm3": 72696.45400406781,
+            "bboxMm": {
+              "x": 40.0,
+              "y": 40.0,
+              "z": 125.0
+            },
+            "viewportBBoxMm": {
+              "x": 40.0,
+              "y": 125.0,
+              "z": 40.0
+            },
+            "units": "mm",
+            "outerEnvelopeVolumeMm3": 200000.0,
+            "areaMm2": 12817.698026646354,
+            "centerOfMassMm": {
+              "x": 2.5522141582214647e-15,
+              "y": 6.434472512977616e-16,
+              "z": 45.812445980985316
+            },
+            "cadBoundsMm": {
+              "min": [
+                -20.0,
+                -20.0,
+                0.0
+              ],
+              "max": [
+                20.0,
+                20.0,
+                125.0
+              ]
+            },
+            "buildMs": 71.534,
+            "vertices": 762,
+            "triangles": 752,
+            "tolerance": 0.01,
+            "designHash": "db4d749ca6a0af204f94c7d167580c49a3f2514055915b9a45e176c1d5aa503f",
+            "meshLinearToleranceMm": 0.1,
+            "meshAngularToleranceRad": 0.2,
+            "cacheHits": 0,
+            "cacheEntries": 4,
+            "timings": {
+              "featureGraphMs": 30.029,
+              "validationMs": 2.252,
+              "meshMs": 19.776,
+              "exportMs": 19.328
+            }
+          },
+          "diagnostics": [],
+          "startupAndSupervisorMs": 2928.466
+        }
+      ],
+      "planningMs": 3368.23,
+      "exports": {
+        "step": {
+          "bytes": 13421,
+          "sha256": "2c5b18fa4fb679e9ba14febe8ae3ccb2a4ffc3e236e899e5cb9c7a83f0633520"
+        },
+        "stl": {
+          "bytes": 37684,
+          "sha256": "64e35dd23946a955c3eb078b078bdf0adccca8a970ef2b3012dc61d93e6d2f57"
+        }
+      },
+      "downloadMs": 59.739,
+      "geometry": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "valid single solid",
+            "passed": true,
+            "actual": 1
+          },
+          {
+            "name": "bbox x",
+            "passed": true,
+            "actual": 40.0
+          },
+          {
+            "name": "bbox y",
+            "passed": true,
+            "actual": 40.0
+          },
+          {
+            "name": "bbox z",
+            "passed": true,
+            "actual": 125.0
+          },
+          {
+            "name": "volume",
+            "passed": true,
+            "actual": 72696.45400406793
+          },
+          {
+            "name": "material probe 0 at [18, 0, 10]",
+            "passed": true,
+            "actual": true
+          },
+          {
+            "name": "material probe 1 at [18, 0, 50]",
+            "passed": true,
+            "actual": false
+          },
+          {
+            "name": "material probe 2 at [11, 0, 50]",
+            "passed": true,
+            "actual": true
+          },
+          {
+            "name": "material probe 3 at [11, 0, 115]",
+            "passed": true,
+            "actual": false
+          },
+          {
+            "name": "material probe 4 at [8, 0, 115]",
+            "passed": true,
+            "actual": true
+          }
+        ],
+        "readbackKernel": "CadQuery/OCCT (same family, not independent CAD)"
+      },
+      "totalMs": 9260.82,
+      "tokenUsage": {
+        "inputTokens": 2907,
+        "outputTokens": 832,
+        "cachedInputTokens": 2688,
+        "complete": true
+      }
+    },
+    {
+      "id": "four-hole-boss",
+      "status": "passed",
+      "source": {
+        "kind": "synthetic-text",
+        "rights": "project-authored"
+      },
+      "engineerApproved": false,
+      "inputSha256": "23a6046776ed0d0729807e972822d206a6d254f938e5d8d33331792354f29804",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "elapsedMs": 5597.202,
+          "status": "ok",
+          "inputTokens": 2948,
+          "outputTokens": 1664,
+          "totalTokens": 4612,
+          "cachedInputTokens": 2688
+        }
+      ],
+      "attempts": [
+        {
+          "state": "succeeded",
+          "jobMs": 6347.94,
+          "queueMs": 8.0,
+          "resources": {
+            "peakRssBytes": 361992192,
+            "cpuSeconds": 0.828,
+            "wallSeconds": 3.265,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "stats": {
+            "valid": true,
+            "solidCount": 1,
+            "volumeMm3": 108692.03432050276,
+            "bboxMm": {
+              "x": 120.0,
+              "y": 80.0,
+              "z": 25.0
+            },
+            "viewportBBoxMm": {
+              "x": 120.0,
+              "y": 25.0,
+              "z": 80.0
+            },
+            "units": "mm",
+            "outerEnvelopeVolumeMm3": 240000.0,
+            "areaMm2": 26467.2563597334,
+            "centerOfMassMm": {
+              "x": 1.3137178733567496e-15,
+              "y": -4.992802831254049e-17,
+              "z": 6.820927710236286
+            },
+            "cadBoundsMm": {
+              "min": [
+                -60.0,
+                -40.0,
+                0.0
+              ],
+              "max": [
+                60.0,
+                40.0,
+                25.0
+              ]
+            },
+            "buildMs": 181.885,
+            "vertices": 1548,
+            "triangles": 1544,
+            "tolerance": 0.01,
+            "designHash": "0ea1be5c24726f652b3b89cd96a68aca21d96b40d5c4e28598d9cb7b2557d798",
+            "meshLinearToleranceMm": 0.1,
+            "meshAngularToleranceRad": 0.2,
+            "cacheHits": 0,
+            "cacheEntries": 13,
+            "timings": {
+              "featureGraphMs": 100.072,
+              "validationMs": 5.447,
+              "meshMs": 41.645,
+              "exportMs": 34.536
+            }
+          },
+          "diagnostics": [],
+          "startupAndSupervisorMs": 3083.115
+        }
+      ],
+      "planningMs": 5631.133,
+      "exports": {
+        "step": {
+          "bytes": 37494,
+          "sha256": "c4a9911b1bc55e0c98e84b62cc4d27c0c2f00568a8b16306cca2182c529ed418"
+        },
+        "stl": {
+          "bytes": 77284,
+          "sha256": "c6276516617987bd43ff679eceebc010565471f033da00d2e1024e9d1bd2081d"
+        }
+      },
+      "downloadMs": 61.652,
+      "geometry": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "valid single solid",
+            "passed": true,
+            "actual": 1
+          },
+          {
+            "name": "bbox x",
+            "passed": true,
+            "actual": 120.0
+          },
+          {
+            "name": "bbox y",
+            "passed": true,
+            "actual": 80.0
+          },
+          {
+            "name": "bbox z",
+            "passed": true,
+            "actual": 25.0
+          },
+          {
+            "name": "volume",
+            "passed": true,
+            "actual": 108692.03432050331
+          },
+          {
+            "name": "material probe 0 at [0, 0, 5]",
+            "passed": true,
+            "actual": false
+          },
+          {
+            "name": "material probe 1 at [0, 0, 18]",
+            "passed": true,
+            "actual": false
+          },
+          {
+            "name": "material probe 2 at [15, 0, 18]",
+            "passed": true,
+            "actual": true
+          },
+          {
+            "name": "material probe 3 at [30, 0, 18]",
+            "passed": true,
+            "actual": false
+          },
+          {
+            "name": "material probe 4 at [-45, -25, 5]",
+            "passed": true,
+            "actual": false
+          },
+          {
+            "name": "material probe 5 at [-45, 25, 5]",
+            "passed": true,
+            "actual": false
+          },
+          {
+            "name": "material probe 6 at [45, -25, 5]",
+            "passed": true,
+            "actual": false
+          },
+          {
+            "name": "material probe 7 at [45, 25, 5]",
+            "passed": true,
+            "actual": false
+          }
+        ],
+        "readbackKernel": "CadQuery/OCCT (same family, not independent CAD)"
+      },
+      "totalMs": 12118.475,
+      "tokenUsage": {
+        "inputTokens": 2948,
+        "outputTokens": 1664,
+        "cachedInputTokens": 2688,
+        "complete": true
+      }
+    },
+    {
+      "id": "reference-l-profile",
+      "status": "passed",
+      "source": {
+        "kind": "synthetic-contour",
+        "rights": "project-authored"
+      },
+      "engineerApproved": false,
+      "inputSha256": "73dea40c11803553340089b87b20545e3f7f434fcf1a627d27ef53482b558cb1",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "elapsedMs": 2937.982,
+          "status": "ok",
+          "inputTokens": 3118,
+          "outputTokens": 523,
+          "totalTokens": 3641,
+          "cachedInputTokens": 2816
+        }
+      ],
+      "attempts": [
+        {
+          "state": "succeeded",
+          "jobMs": 7346.098,
+          "queueMs": 471.0,
+          "resources": {
+            "peakRssBytes": 358670336,
+            "cpuSeconds": 0.188,
+            "wallSeconds": 3.672,
+            "limitMode": "watchdog",
+            "memoryLimitBytes": 1073741824,
+            "cpuLimitSeconds": 60
+          },
+          "stats": {
+            "valid": true,
+            "solidCount": 1,
+            "volumeMm3": 49164.24796047381,
+            "bboxMm": {
+              "x": 100.0,
+              "y": 100.0,
+              "z": 8.0
+            },
+            "viewportBBoxMm": {
+              "x": 100.0,
+              "y": 8.0,
+              "z": 100.0
+            },
+            "units": "mm",
+            "outerEnvelopeVolumeMm3": 80000.0,
+            "areaMm2": 15943.451332235383,
+            "centerOfMassMm": {
+              "x": 39.526384310237056,
+              "y": 37.04195451747848,
+              "z": 4.000000000000001
+            },
+            "cadBoundsMm": {
+              "min": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "max": [
+                100.0,
+                100.0,
+                8.0
+              ]
+            },
+            "buildMs": 81.145,
+            "vertices": 290,
+            "triangles": 276,
+            "tolerance": 0.01,
+            "designHash": "2cb4be97cae82e1b396b23caaf8fa8db03aea1432455519592259ad01aa68280",
+            "meshLinearToleranceMm": 0.1,
+            "meshAngularToleranceRad": 0.2,
+            "cacheHits": 0,
+            "cacheEntries": 3,
+            "timings": {
+              "featureGraphMs": 38.535,
+              "validationMs": 3.359,
+              "meshMs": 15.348,
+              "exportMs": 23.73
+            }
+          },
+          "diagnostics": [],
+          "startupAndSupervisorMs": 3590.855
+        }
+      ],
+      "imageSha256": "be3b61bb4e3b1c211ec1d91cec008364bbc7c60bc6820e1ca5d1c997cb595331",
+      "planningMs": 2981.558,
+      "exports": {
+        "step": {
+          "bytes": 25748,
+          "sha256": "eef3b750c87b0859f7340e93a7a6a7cf9fd17fac308924ce652e5e961427901e"
+        },
+        "stl": {
+          "bytes": 13884,
+          "sha256": "d4f0a834bf51bb7009d23ce4b8f61e3ef5a9222867c617a0c5a4df505c4e9e8e"
+        }
+      },
+      "downloadMs": 57.722,
+      "geometry": {
+        "passed": true,
+        "checks": [
+          {
+            "name": "valid single solid",
+            "passed": true,
+            "actual": 1
+          },
+          {
+            "name": "bbox x",
+            "passed": true,
+            "actual": 100.0
+          },
+          {
+            "name": "bbox y",
+            "passed": true,
+            "actual": 100.0
+          },
+          {
+            "name": "bbox z",
+            "passed": true,
+            "actual": 8.0
+          },
+          {
+            "name": "volume",
+            "passed": true,
+            "actual": 49164.24796047396
+          },
+          {
+            "name": "material probe 0 at [20, 80, 4]",
+            "passed": true,
+            "actual": false
+          },
+          {
+            "name": "material probe 1 at [35, 80, 4]",
+            "passed": true,
+            "actual": true
+          },
+          {
+            "name": "material probe 2 at [80, 80, 4]",
+            "passed": true,
+            "actual": false
+          },
+          {
+            "name": "material probe 3 at [80, 20, 4]",
+            "passed": true,
+            "actual": true
+          }
+        ],
+        "readbackKernel": "CadQuery/OCCT (same family, not independent CAD)"
+      },
+      "totalMs": 10440.452,
+      "tokenUsage": {
+        "inputTokens": 3118,
+        "outputTokens": 523,
+        "cachedInputTokens": 2816,
+        "complete": true
+      }
+    }
+  ],
+  "summary": {
+    "count": 4,
+    "passed": 4,
+    "engineerApprovedRealCases": 0,
+    "p50Ms": 10440.452,
+    "p95Ms": 12380.081,
+    "tokens": {
+      "inputTokens": 14800,
+      "outputTokens": 4020,
+      "cachedInputTokens": 13568,
+      "complete": true
+    }
+  }
+}

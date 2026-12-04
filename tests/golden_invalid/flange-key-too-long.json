@@ -1,0 +1,23 @@
+{
+  "id": "flange-key-too-long",
+  "request": {
+    "template": "flange",
+    "model": {
+      "keyLength": 170
+    },
+    "export": [
+      "mesh",
+      "step",
+      "stl"
+    ]
+  },
+  "expected": {
+    "kind": "schema",
+    "httpStatus": 422,
+    "status": "error",
+    "diagnosticCode": "PARAM_OUT_OF_RANGE",
+    "requireFeatureId": true,
+    "operation": "keyway",
+    "field": "model.keyLength"
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "artifact": "C:\\Users\\win\\Documents\\ChatGPT\\工业设计软件\\reports\\deepseek-parametric-l-part.step",
+  "checkedAtUtc": "2026-10-12T04:43:33.946558+00:00",
+  "scope": "Measured STEP geometry against the fixed image-plus-description L-part request",
+  "limitation": "STEP read-back uses the same OCCT kernel family; independent CAD interoperability remains unverified.",
+  "units": "mm",
+  "request": {
+    "width": 100,
+    "height": 100,
+    "verticalArmWidth": 40,
+    "horizontalArmHeight": 40,
+    "plateThickness": 8,
+    "plateHole": {
+      "diameter": 18,
+      "centerFromLowerLeft": [
+        20,
+        80
+      ]
+    },
+    "boss": {
+      "diameter": 24,
+      "heightAbovePlate": 12,
+      "centerFromLowerLeft": [
+        80,
+        20
+      ]
+    },
+    "bossHole": {
+      "diameter": 8,
+      "throughHeight": 20
+    },
+    "outerVerticalEdgeChamfer": 1,
+    "alignment": "L arms point upward and rightward in XY; translation is allowed, rotation is not"
+  },
+  "tolerances": {
+    "dimensionsMm": 0.03,
+    "pointClassifierMm": 1e-06
+  },
+  "checks": [
+    {
+      "id": "valid-single-solid",
+      "passed": true,
+      "valid": true,
+      "solidCount": 1
+    },
+    {
+      "id": "overall-envelope",
+      "passed": true,
+      "expected": [
+        100,
+        100,
+        20
+      ],
+      "actual": [
+        100.0,
+        100.0,
+        20.0
+      ]
+    },
+    {
+      "id": "plate-cross-section-grid",
+      "passed": true,
+      "sampleCount": 100,
+      "failures": []
+    },
+    {
+      "id": "forty-millimetre-arm-boundaries",
+      "passed": true,
+      "sampleCount": 20,
+      "failures": []
+    },
+    {
+      "id": "plate-thickness-and-boss-height",
+      "passed": true,
+      "sampleCount": 7,
+      "failures": []
+    },
+    {
+      "id": "eighteen-millimetre-hole-through-plate",
+      "passed": true,
+      "sampleCount": 144,
+      "failures": []
+    },
+    {
+      "id": "eight-millimetre-hole-through-boss-and-plate",
+      "passed": true,
+      "sampleCount": 288,
+      "failures": []
+    },
+    {
+      "id": "twenty-four-millimetre-boss-cross-sections",
+      "passed": true,
+      "sampleCount": 144,
+      "failures": []
+    },
+    {
+      "id": "plate-hole-cylinder",
+      "passed": true,
+      "radius": 9,
+      "centerFromBoundingBoxMinimum": [
+        20,
+        80
+      ],
+      "expectedZRange": [
+        0,
+        8
+      ],
+      "actualZRange": [
+        0.0,
+        8.0
+      ],
+      "expectedWallAreaMm2": 452.3893421169302,
+      "actualWallAreaMm2": 452.38934211696017,
+      "matchingFaces": 1
+    },
+    {
+      "id": "boss-outer-cylinder",
+      "passed": true,
+      "radius": 12,
+      "centerFromBoundingBoxMinimum": [
+        80,
+        20
+      ],
+      "expectedZRange": [
+        8,
+        20
+      ],
+      "actualZRange": [
+        8.0,
+        20.0
+      ],
+      "expectedWallAreaMm2": 904.7786842338604,
+      "actualWallAreaMm2": 904.7786842339199,
+      "matchingFaces": 1
+    },
+    {
+      "id": "boss-hole-cylinder",
+      "passed": true,
+      "radius": 4,
+      "centerFromBoundingBoxMinimum": [
+        80,
+        20
+      ],
+      "expectedZRange": [
+        0,
+        20
+      ],
+      "actualZRange": [
+        0.0,
+        20.0
+      ],
+      "expectedWallAreaMm2": 502.6548245743669,
+      "actualWallAreaMm2": 502.6548245744,
+      "matchingFaces": 1
+    },
+    {
+      "id": "six-one-millimetre-vertical-corner-chamfers",
+      "passed": true,
+      "corners": [
+        {
+          "minimumFromBoundingBoxMinimum": [
+            0,
+            0,
+            0
+          ],
+          "faceCount": 1
+        },
+        {
+          "minimumFromBoundingBoxMinimum": [
+            99,
+            0,
+            0
+          ],
+          "faceCount": 1
+        },
+        {
+          "minimumFromBoundingBoxMinimum": [
+            99,
+            39,
+            0
+          ],
+          "faceCount": 1
+        },
+        {
+          "minimumFromBoundingBoxMinimum": [
+            40,
+            40,
+            0
+          ],
+          "faceCount": 1
+        },
+        {
+          "minimumFromBoundingBoxMinimum": [
+            39,
+            99,
+            0
+          ],
+          "faceCount": 1
+        },
+        {
+          "minimumFromBoundingBoxMinimum": [
+            0,
+            99,
+            0
+          ],
+          "faceCount": 1
+        }
+      ]
+    },
+    {
+      "id": "analytical-volume-with-six-corner-chamfers",
+      "passed": true,
+      "formula": "6400*8 - pi*9^2*8 + pi*12^2*12 - pi*4^2*20 - 16",
+      "unchamferedVolumeMm3": 53587.61041672824,
+      "expectedVolumeMm3": 53571.61041672824,
+      "actualVolumeMm3": 53571.61041672891,
+      "toleranceMm3": 0.5
+    }
+  ],
+  "sha256": "4728a0fd69efe34e800ffe9566cd7d42b1d131612e3e03789450e588f74fefe8",
+  "fileBytes": 54851,
+  "measured": {
+    "boundingBoxMinimum": [
+      -1.1102230246251565e-16,
+      -1.1102230246251565e-16,
+      0.0
+    ],
+    "boundingBoxSize": [
+      100.0,
+      100.0,
+      20.0
+    ],
+    "volumeMm3": 53571.61041672891,
+    "faceCount": 18,
+    "cylindricalFaces": [
+      {
+        "radius": 4.0,
+        "axisXYFromBoundingBoxMinimum": [
+          80.0,
+          20.0
+        ],
+        "axisDirection": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "zRange": [
+          0.0,
+          20.0
+        ],
+        "areaMm2": 502.6548245744
+      },
+      {
+        "radius": 9.0,
+        "axisXYFromBoundingBoxMinimum": [
+          20.0,
+          80.0
+        ],
+        "axisDirection": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "zRange": [
+          0.0,
+          8.0
+        ],
+        "areaMm2": 452.38934211696017
+      },
+      {
+        "radius": 12.0,
+        "axisXYFromBoundingBoxMinimum": [
+          80.0,
+          20.0
+        ],
+        "axisDirection": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "zRange": [
+          8.0,
+          20.0
+        ],
+        "areaMm2": 904.7786842339199
+      }
+    ]
+  },
+  "passed": true,
+  "failedChecks": []
+}
